@@ -2,8 +2,11 @@ import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ConfigProvider, Spin } from 'antd';
 import viVN from 'antd/locale/vi_VN';
+import enUS from 'antd/locale/en_US';
+import { useTranslation } from 'react-i18next';
 import { useAdminStore } from '../store/useAdminStore';
-import { darkTheme } from './theme';
+import { darkTheme, lightTheme } from './theme';
+import { useTheme } from '../contexts/ThemeContext';
 import AdminLayout from './components/Layout/AdminLayout';
 
 // Eagerly load Login (always the first page for unauthenticated users)
@@ -70,10 +73,16 @@ const AppRoutes = () => {
     </Suspense>
   );
 };
-const App = () => (
-  <ConfigProvider locale={viVN} theme={darkTheme}>
-    <AppRoutes />
-  </ConfigProvider>
-);
+const App = () => {
+  const { theme } = useTheme();
+  const { i18n } = useTranslation();
+  const locale = i18n.language === 'en' ? enUS : viVN;
+
+  return (
+    <ConfigProvider locale={locale} theme={theme === 'dark' ? darkTheme : lightTheme}>
+      <AppRoutes />
+    </ConfigProvider>
+  );
+};
 
 export default App;

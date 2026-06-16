@@ -5,7 +5,16 @@
     "students": "Students",
     "contact": "Contact",
     "login": "Sign In",
-    "register": "Sign Up"
+    "register": "Sign Up",
+    "logout": "Sign Out",
+    "profile": "My Profile",
+    "my_courses": "My Courses",
+    "home": "Home",
+    "toggle_language": "Toggle Language"
+  },
+  "logo": {
+    "title": "Programming Course",
+    "subtitle": "Easy to learn – Practical applications"
   },
   "hero": {
     "badge": "🚀 Unlock your coding potential",
@@ -16,7 +25,10 @@
     "view_roadmap": "View Roadmap",
     "students": "Students",
     "lessons": "Lessons",
-    "rating": "Rating"
+    "rating": "Rating",
+    "badge_learn_anytime": "✅ Learn anytime, anywhere",
+    "badge_certificate": "🎓 Completion certificate",
+    "badge_job_support": "💼 Career support"
   },
   "features": {
     "title": "Why Choose Us?",
@@ -33,15 +45,263 @@
   },
   "courses": {
     "title": "Featured Courses",
+    "subtitle": "Over 50 well-structured courses, constantly updated to the latest technology trends",
     "all_categories": "All Categories",
     "free": "Free",
     "lessons": "Lessons",
-    "view_detail": "View Detail"
+    "view_detail": "View Detail",
+    "enroll_now": "Enroll Now",
+    "featured_badge": "⭐ Featured",
+    "reviews": "reviews",
+    "students": "students",
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "duration": {
+      "minutes": "min",
+      "hours": "hr"
+    }
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty.",
+    "enroll": "Enroll",
+    "total": "Total:",
+    "clear": "Clear All",
+    "remove": "Remove from cart",
+    "add": "Add to cart"
+  },
+  "courseDetail": {
+    "overview": "Overview",
+    "lessons": "Lessons",
+    "quizzes": "Quizzes",
+    "what_you_learn": "🎯 What you will learn",
+    "description": "📖 Course Description",
+    "collapse": "▲ Collapse",
+    "show_more": "▼ Show more {{count}} lessons",
+    "completed": "Completed",
+    "reviews_tab": "Reviews"
+  },
+  "login": {
+    "subtitle": "Welcome back!",
+    "password": "Password",
+    "admin_login": "Admin Portal",
+    "forgot_password": "Forgot password?",
+    "submitting": "Signing in...",
+    "no_account": "Don't have an account?",
+    "register_now": "Register now",
+    "error_failed": "Login failed"
+  },
+  "register": {
+    "title": "Create Account",
+    "subtitle": "Start your learning journey today",
+    "password_placeholder": "At least 6 characters",
+    "confirm_password": "Confirm Password",
+    "confirm_password_placeholder": "Retype password",
+    "error_mismatch": "Confirm password does not match",
+    "error_length": "Password must be at least 6 characters",
+    "error_failed": "Registration failed",
+    "submitting": "Creating account...",
+    "has_account": "Already have an account?"
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "subtitle": "Enter your email to receive password reset instructions",
+    "back_to_login": "Back to login",
+    "sending": "Sending...",
+    "send_instructions": "Send instructions"
+  },
+  "resetPassword": {
+    "title": "Reset Password",
+    "subtitle": "Enter your new password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm Password",
+    "invalid_token": "Invalid password reset link",
+    "invalid_link_alert": "Invalid link. Please request a new link at the forgot password page.",
+    "error_failed": "An error occurred, please try again",
+    "submitting": "Processing...",
+    "submit": "Reset Password",
+    "redirecting": "Redirecting to login page..."
+  },
+  "common": {
+    "error_occurred": "An error occurred",
+    "toggle_theme_light": "Switch to light theme",
+    "toggle_theme_dark": "Switch to dark theme"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "desc": "Sorry, we couldn't find the page you are looking for.",
+    "subDesc": "The page might have been removed or the URL is incorrect.",
+    "goHome": "Go to Home",
+    "goBack": "Go Back",
+    "helpLinks": "Or explore popular pages:",
+    "coursesLink": "📚 Courses",
+    "profileLink": "👤 Account",
+    "myCoursesLink": "🎓 My Courses"
+  },
+  "dashboard": {
+    "title": "Learning Dashboard",
+    "subtitle": "Track your learning progress",
+    "stat_enrolled": "Enrolled Courses",
+    "stat_completed": "Completed",
+    "stat_lessons": "Total Lessons",
+    "stat_progress": "Avg. Progress",
+    "in_progress": "In Progress",
+    "in_progress_desc": "Courses currently in progress",
+    "lessons_done": "Lessons Completed",
+    "not_started": "Not Started",
+    "not_started_desc": "Courses not yet begun",
+    "view_my_courses": "View My Courses →",
+    "error_load": "Unable to load stats. Please try again."
+  },
+  "quiz": {
+    "loading": "Loading quizzes...",
+    "login_required": "Please sign in to take the quiz.",
+    "load_failed": "Unable to load quiz.",
+    "answer_all": "Please answer all questions.",
+    "error": "An error occurred",
+    "back": "Back",
+    "submit": "Submit Quiz",
+    "question": "Question",
+    "passed": "🎉 CONGRATULATIONS! YOU PASSED!",
+    "failed": "❌ YOU DID NOT MEET THE REQUIRED SCORE",
+    "correct_count": "Correct {{correct}} / {{total}}",
+    "back_to_list": "Back to list",
+    "review_answers": "Review Answers",
+    "explanation": "Explanation:",
+    "no_quizzes": "No quizzes available for this course.",
+    "passing_score": "Passing score",
+    "questions_count": "questions",
+    "your_best": "Your best score:",
+    "passed_label": "Passed",
+    "failed_label": "Not passed",
+    "take_quiz": "Take Quiz"
+  },
+  "myCourses": {
+    "title": "My Courses",
+    "subtitle": "Manage and continue your learning",
+    "filter": {
+      "all": "All",
+      "in_progress": "In Progress",
+      "completed": "Completed"
+    },
+    "empty": {
+      "title": "No courses yet",
+      "no_completed": "You haven't completed any courses yet. Keep learning!",
+      "start_now": "Start your learning journey today!"
+    },
+    "explore": "Explore Courses",
+    "error": "Unable to load courses. Please try again."
+  },
+  "mockPayment": {
+    "invalid_token": "Invalid token!",
+    "error": "An error occurred while processing payment!",
+    "desc": "This is a simulated payment gateway (VNPay/Momo).",
+    "choose_status": "Please choose a simulated status:",
+    "processing": "Processing...",
+    "success_btn": "✅ Transaction SUCCESSFUL",
+    "failed_btn": "❌ Transaction FAILED / CANCELLED",
+    "footer_note": "In production, this would be the VNPay QR scan screen."
+  },
+
+  "errorBoundary": {
+    "title": "An error occurred",
+    "desc": "The page encountered an unexpected error. Please try reloading or go back to the homepage.",
+    "retry": "Try again",
+    "go_home": "Go to Home"
+  },
+  "uploader": {
+    "file_too_large": "File too large. Maximum 5MB.",
+    "invalid_file_type": "Only JPEG, PNG, WEBP or GIF images are accepted.",
+    "upload_failed": "Upload failed. Please try again.",
+    "change_image": "Change image",
+    "choose_image": "Choose image",
+    "loading": "Loading..."
+  },
+  "profile": {
+    "my_account": "My Account",
+    "manage_info": "Manage personal information and courses",
+    "courses_count": "📚 {{count}} courses",
+    "tab_profile": "Profile",
+    "tab_courses": "Courses",
+    "tab_messages": "Messages",
+    "tab_password": "Password",
+    "logout": "Sign Out",
+    "personal_info": "👤 Personal Information",
+    "avatar": "Avatar",
+    "bio": "Biography",
+    "bio_placeholder": "Share a bit about yourself...",
+    "save_changes": "Save Changes",
+    "saving": "Saving...",
+    "update_success": "Profile updated successfully!",
+    "no_courses": "You haven't enrolled in any courses yet",
+    "explore_courses": "Explore Courses",
+    "chat_admin": "💬 Message Admin",
+    "chat_subtitle": "Send questions — admin will reply here",
+    "loading": "Loading...",
+    "no_messages": "No messages yet. Send your first question!",
+    "you": "You",
+    "admin": "Admin",
+    "message_sent_ok": "Message sent! Admin will reply soon.",
+    "send_failed": "Send failed, please try again",
+    "enter_message_placeholder": "Type your question here...",
+    "ctrl_enter_note": "Ctrl + Enter to send quickly",
+    "change_password": "🔒 Change Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_new_password": "Confirm New Password",
+    "password_mismatch": "Confirm password does not match",
+    "password_min_length": "New password must be at least 6 characters",
+    "password_change_success": "Password changed successfully!",
+    "changing": "Changing...",
+    "continue_learning": "Continue learning →"
+  },
+  "enroll": {
+    "success": "Registration Successful!",
+    "thank_you": "Thank you for registering for",
+    "added": "The course has been added to your account!",
+    "contact_confirm": "We will contact you to confirm payment within 24 hours.",
+    "close": "Close",
+    "title": "Course Registration",
+    "logged_in_auto": "✓ Signed in — info filled automatically",
+    "full_name": "Full Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "payment_method": "Payment Method",
+    "bank_transfer": "Bank Transfer",
+    "note": "Note",
+    "note_placeholder": "Questions or special requests...",
+    "submit_loading": "Processing...",
+    "submit": "Confirm Registration",
+    "email_auto_note": "Account email — cannot be changed to ensure course is assigned correctly"
+  },
+  "payment": {
+    "success_title": "Payment Successful!",
+    "failed_title": "Payment Failed",
+    "success_desc": "Thank you for registering. Your course enrollment has been successfully activated.",
+    "failed_desc": "An error occurred or the transaction was cancelled. Please try again later.",
+    "start_learning": "Start Learning Now",
+    "go_home": "Go to Home"
   },
   "contact": {
     "title": "Ready to Start?",
     "desc": "Join thousands of students and start your coding journey today.",
-    "start_now": "Get Started Now"
+    "start_now": "Get Started Now",
+    "form_title": "Send us a message",
+    "form_name": "Full Name",
+    "form_name_placeholder": "John Doe",
+    "form_phone": "Phone Number",
+    "form_email": "Email",
+    "form_message": "Message",
+    "form_message_placeholder": "What course do you want to ask about?",
+    "form_submit": "Send Message",
+    "form_sending": "Sending...",
+    "success_title": "Sent successfully!",
+    "success_desc": "We will contact you within 24 hours.",
+    "address": "Address",
+    "error_failed": "Failed to send message, please try again."
   },
   "footer": {
     "desc": "Leading online coding platform, helping you build a solid career in the IT industry.",
@@ -54,10 +314,26 @@
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
     "refund": "Refund Policy",
+    "web_development": "Web Development",
+    "mobile_development": "Mobile App",
+    "data_science": "Data Science",
+    "devops": "DevOps",
+    "ai_ml": "AI & Machine Learning",
+    "support_center": "Support Center",
     "subscribe": "Subscribe",
     "subscribe_desc": "Get the latest news about courses and offers.",
     "email_placeholder": "Your email",
     "subscribe_btn": "Subscribe",
-    "copyright": "Copyright Khóa Lập Trình. All rights reserved."
+    "copyright": "Copyright Programming Courses. All rights reserved."
+  },
+  "categories": {
+    "lap-trinh-web": "Web Development",
+    "mobile-app": "Mobile App",
+    "data-science": "Data Science",
+    "devops-cloud": "DevOps & Cloud",
+    "ui-ux-design": "UI/UX Design",
+    "co-so-du-lieu": "Databases",
+    "lap-trinh-tre-em": "Coding for Kids",
+    "ngon-ngu-khac": "Other Languages"
   }
 }

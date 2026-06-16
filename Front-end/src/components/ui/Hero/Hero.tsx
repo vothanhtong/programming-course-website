@@ -28,7 +28,7 @@ const codeLines: { text: string; color: string }[] = codeSnippet
   .map((line) => ({ text: line, color: getLineColor(line) }));
 
 interface BadgeConfig {
-  text: string;
+  tKey: string;
   pos: React.CSSProperties;
   delay: string;
   color: string;
@@ -38,7 +38,7 @@ interface BadgeConfig {
 
 const badges: BadgeConfig[] = [
   {
-    text: '✅ Học mọi lúc, mọi nơi',
+    tKey: 'hero.badge_learn_anytime',
     pos: { top: '-18px', left: '-20px' },
     delay: '0s',
     color: 'rgba(16,185,129,0.15)',
@@ -46,7 +46,7 @@ const badges: BadgeConfig[] = [
     textColor: '#34d399',
   },
   {
-    text: '🎓 Chứng chỉ hoàn thành',
+    tKey: 'hero.badge_certificate',
     pos: { bottom: '70px', left: '-30px' },
     delay: '1.5s',
     color: 'rgba(139,92,246,0.15)',
@@ -54,7 +54,7 @@ const badges: BadgeConfig[] = [
     textColor: '#a78bfa',
   },
   {
-    text: '💼 Hỗ trợ tìm việc',
+    tKey: 'hero.badge_job_support',
     pos: { top: '38%', right: '-20px' },
     delay: '3s',
     color: 'rgba(59,130,246,0.15)',
@@ -253,7 +253,7 @@ const Hero: React.FC = () => {
             {/* Floating badges */}
             {badges.map((badge) => (
               <div
-                key={badge.text}
+                key={badge.tKey}
                 className="absolute px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap animate-bounce"
                 style={{
                   ...badge.pos,
@@ -265,7 +265,7 @@ const Hero: React.FC = () => {
                   animationDuration: '3s',
                 }}
               >
-                {badge.text}
+                {t(badge.tKey)}
               </div>
             ))}
           </div>

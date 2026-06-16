@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import logger from './config/logger';
+import { langMiddleware } from './middlewares/lang.middleware';
 import { MAX_SIZE_JSON_REQUEST } from './constants';
 import routes from './routes';
 import { globalLimiter } from './middlewares/rateLimiter';
@@ -32,6 +33,7 @@ app.use(helmet({
 }));
 
 app.use(sanitizeMiddleware);
+app.use(langMiddleware);
 
 const allowedOrigins = [
   'http://localhost:8080',

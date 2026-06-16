@@ -5,7 +5,16 @@
     "students": "Học viên",
     "contact": "Liên hệ",
     "login": "Đăng nhập",
-    "register": "Đăng ký"
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "profile": "Hồ sơ của tôi",
+    "my_courses": "Khóa học của tôi",
+    "home": "Trang chủ",
+    "toggle_language": "Đổi ngôn ngữ"
+  },
+  "logo": {
+    "title": "Khóa Học Lập Trình",
+    "subtitle": "Học dễ hiểu – Ứng dụng thực tế"
   },
   "hero": {
     "badge": "🚀 Khai phóng tiềm năng lập trình của bạn",
@@ -16,7 +25,10 @@
     "view_roadmap": "Xem lộ trình",
     "students": "Học viên",
     "lessons": "Bài học",
-    "rating": "Đánh giá"
+    "rating": "Đánh giá",
+    "badge_learn_anytime": "✅ Học mọi lúc, mọi nơi",
+    "badge_certificate": "🎓 Chứng chỉ hoàn thành",
+    "badge_job_support": "💼 Hỗ trợ tìm việc"
   },
   "features": {
     "title": "Tại sao chọn chúng tôi?",
@@ -33,15 +45,190 @@
   },
   "courses": {
     "title": "Khóa học nổi bật",
+    "subtitle": "Hơn 50 khóa học được thiết kế bài bản, cập nhật liên tục theo xu hướng công nghệ mới nhất",
     "all_categories": "Tất cả danh mục",
     "free": "Miễn phí",
     "lessons": "Bài học",
-    "view_detail": "Xem chi tiết"
+    "view_detail": "Xem chi tiết",
+    "enroll_now": "Đăng ký ngay",
+    "featured_badge": "⭐ Nổi bật",
+    "reviews": "đánh giá",
+    "students": "học viên",
+    "level": {
+      "beginner": "Cơ bản",
+      "intermediate": "Trung cấp",
+      "advanced": "Nâng cao"
+    },
+    "duration": {
+      "minutes": "phút",
+      "hours": "giờ"
+    }
+  },
+  "cart": {
+    "title": "Giỏ hàng",
+    "empty": "Giỏ hàng của bạn đang trống.",
+    "enroll": "Đăng ký",
+    "total": "Tổng cộng:",
+    "clear": "Xóa tất cả",
+    "remove": "Xóa khỏi giỏ hàng",
+    "add": "Thêm vào giỏ hàng"
+  },
+  "courseDetail": {
+    "overview": "Tổng quan",
+    "lessons": "Bài học",
+    "quizzes": "Trắc nghiệm",
+    "what_you_learn": "🎯 Bạn sẽ học được gì?",
+    "description": "📖 Mô tả khóa học",
+    "collapse": "▲ Thu gọn",
+    "show_more": "▼ Xem thêm {{count}} bài học"
+  },
+  "login": {
+    "subtitle": "Chào mừng bạn trở lại!",
+    "password": "Mật khẩu",
+    "admin_login": "Đăng nhập Quản trị viên",
+    "forgot_password": "Quên mật khẩu?",
+    "submitting": "Đang đăng nhập...",
+    "no_account": "Chưa có tài khoản?",
+    "register_now": "Đăng ký ngay",
+    "error_failed": "Đăng nhập thất bại"
+  },
+  "register": {
+    "title": "Tạo tài khoản",
+    "subtitle": "Bắt đầu hành trình học tập của bạn",
+    "password_placeholder": "Ít nhất 6 ký tự",
+    "confirm_password": "Xác nhận mật khẩu",
+    "confirm_password_placeholder": "Nhập lại mật khẩu",
+    "error_mismatch": "Mật khẩu xác nhận không khớp",
+    "error_length": "Mật khẩu phải ít nhất 6 ký tự",
+    "error_failed": "Đăng ký thất bại",
+    "submitting": "Đang tạo tài khoản...",
+    "has_account": "Đã có tài khoản?"
+  },
+  "forgotPassword": {
+    "title": "Quên mật khẩu",
+    "subtitle": "Nhập email để nhận hướng dẫn đặt lại mật khẩu",
+    "back_to_login": "Quay lại đăng nhập",
+    "sending": "Đang gửi...",
+    "send_instructions": "Gửi hướng dẫn"
+  },
+  "resetPassword": {
+    "title": "Đặt lại mật khẩu",
+    "subtitle": "Nhập mật khẩu mới của bạn",
+    "new_password": "Mật khẩu mới",
+    "confirm_password": "Xác nhận mật khẩu",
+    "invalid_token": "Link đặt lại mật khẩu không hợp lệ",
+    "invalid_link_alert": "Link không hợp lệ. Yêu cầu lại tại trang quên mật khẩu.",
+    "error_failed": "Có lỗi xảy ra, vui lòng thử lại",
+    "submitting": "Đang xử lý...",
+    "submit": "Đặt lại mật khẩu",
+    "redirecting": "Đang chuyển hướng đến trang đăng nhập..."
+  },
+  "common": {
+    "error_occurred": "Có lỗi xảy ra",
+    "toggle_theme_light": "Chuyển sang giao diện sáng",
+    "toggle_theme_dark": "Chuyển sang giao diện tối"
+  },
+  "notFound": {
+    "title": "Trang không tồn tại",
+    "desc": "Rất tiếc, chúng tôi không thể tìm thấy trang bạn đang tìm kiếm.",
+    "subDesc": "Có thể trang đã bị xóa hoặc đường dẫn không chính xác.",
+    "goHome": "Về trang chủ",
+    "goBack": "Quay lại",
+    "helpLinks": "Hoặc khám phá các trang phổ biến:",
+    "coursesLink": "📚 Khóa học",
+    "profileLink": "👤 Tài khoản",
+    "myCoursesLink": "🎓 Khóa học của tôi"
+  },
+  "uploader": {
+    "file_too_large": "Tệp quá lớn. Tối đa 5MB.",
+    "invalid_file_type": "Chỉ chấp nhận ảnh JPG, PNG, WEBP hoặc GIF.",
+    "upload_failed": "Upload thất bại. Vui lòng thử lại.",
+    "change_image": "Thay đổi ảnh",
+    "choose_image": "Chọn ảnh",
+    "loading": "Đang tải..."
+  },
+  "profile": {
+    "my_account": "Tài khoản của tôi",
+    "manage_info": "Quản lý thông tin cá nhân và khóa học",
+    "courses_count": "📚 {{count}} khóa học",
+    "tab_profile": "Hồ sơ",
+    "tab_courses": "Khóa học",
+    "tab_messages": "Tin nhắn",
+    "tab_password": "Mật khẩu",
+    "logout": "Đăng xuất",
+    "personal_info": "👤 Thông tin cá nhân",
+    "avatar": "Ảnh đại diện",
+    "bio": "Giới thiệu bản thân",
+    "bio_placeholder": "Chia sẻ đôi điều về bạn...",
+    "save_changes": "Lưu thay đổi",
+    "saving": "Đang lưu...",
+    "update_success": "Cập nhật thành công!",
+    "no_courses": "Bạn chưa đăng ký khóa học nào",
+    "explore_courses": "Khám phá khóa học",
+    "chat_admin": "💬 Tin nhắn với Admin",
+    "chat_subtitle": "Gửi câu hỏi — admin sẽ trả lời tại đây",
+    "loading": "Đang tải...",
+    "no_messages": "Chưa có tin nhắn nào. Hãy gửi câu hỏi đầu tiên!",
+    "you": "Bạn",
+    "admin": "Admin",
+    "message_sent_ok": "Tin nhắn đã gửi! Admin sẽ trả lời sớm.",
+    "send_failed": "Gửi thất bại, vui lòng thử lại",
+    "enter_message_placeholder": "Nhập câu hỏi của bạn...",
+    "ctrl_enter_note": "Ctrl + Enter để gửi nhanh",
+    "change_password": "🔒 Đổi mật khẩu",
+    "current_password": "Mật khẩu hiện tại",
+    "new_password": "Mật khẩu mới",
+    "confirm_new_password": "Xác nhận mật khẩu mới",
+    "password_mismatch": "Mật khẩu xác nhận không khớp",
+    "password_min_length": "Mật khẩu mới phải ít nhất 6 ký tự",
+    "password_change_success": "Đổi mật khẩu thành công!",
+    "changing": "Đang đổi...",
+    "continue_learning": "Tiếp tục học →"
+  },
+  "enroll": {
+    "success": "Đăng ký thành công!",
+    "thank_you": "Cảm ơn bạn đã đăng ký",
+    "added": "Khóa học đã được thêm vào tài khoản của bạn!",
+    "contact_confirm": "Chúng tôi sẽ liên hệ xác nhận thanh toán trong vòng 24 giờ.",
+    "close": "Đóng",
+    "title": "Đăng ký khóa học",
+    "logged_in_auto": "✓ Đã đăng nhập — thông tin được điền tự động",
+    "full_name": "Họ và tên",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "payment_method": "Phương thức thanh toán",
+    "bank_transfer": "Chuyển khoản ngân hàng",
+    "note": "Ghi chú",
+    "note_placeholder": "Câu hỏi hoặc yêu cầu đặc biệt...",
+    "submit_loading": "Đang xử lý...",
+    "submit": "Xác nhận đăng ký",
+    "email_auto_note": "Email tài khoản — không thể thay đổi để đảm bảo khóa học được cấp đúng"
+  },
+  "payment": {
+    "success_title": "Thanh toán thành công!",
+    "failed_title": "Thanh toán thất bại",
+    "success_desc": "Cảm ơn bạn đã đăng ký khóa học. Tài khoản của bạn đã được kích hoạt thành công.",
+    "failed_desc": "Đã có lỗi xảy ra hoặc bạn đã hủy giao dịch. Vui lòng thử lại sau.",
+    "start_learning": "Vào học ngay",
+    "go_home": "Về trang chủ"
   },
   "contact": {
     "title": "Sẵn sàng bắt đầu chưa?",
     "desc": "Tham gia cùng hàng nghìn học viên và bắt đầu hành trình lập trình của bạn ngay hôm nay.",
-    "start_now": "Bắt đầu ngay"
+    "start_now": "Bắt đầu ngay",
+    "form_title": "Gửi tin nhắn cho chúng tôi",
+    "form_name": "Họ và tên",
+    "form_name_placeholder": "Nguyễn Văn A",
+    "form_phone": "Số điện thoại",
+    "form_email": "Email",
+    "form_message": "Tin nhắn",
+    "form_message_placeholder": "Bạn muốn hỏi về khóa học nào?",
+    "form_submit": "Gửi tin nhắn",
+    "form_sending": "Đang gửi...",
+    "success_title": "Gửi thành công!",
+    "success_desc": "Chúng tôi sẽ liên hệ lại trong vòng 24 giờ.",
+    "address": "Địa chỉ",
+    "error_failed": "Gửi thất bại, vui lòng thử lại."
   },
   "footer": {
     "desc": "Nền tảng học lập trình trực tuyến hàng đầu, giúp bạn xây dựng sự nghiệp vững chắc trong ngành công nghệ thông tin.",
@@ -54,10 +241,26 @@
     "terms": "Điều khoản sử dụng",
     "privacy": "Chính sách bảo mật",
     "refund": "Chính sách hoàn tiền",
+    "web_development": "Lập trình Web",
+    "mobile_development": "Mobile App",
+    "data_science": "Data Science",
+    "devops": "DevOps",
+    "ai_ml": "AI & Machine Learning",
+    "support_center": "Trung tâm hỗ trợ",
     "subscribe": "Đăng ký nhận tin",
     "subscribe_desc": "Nhận thông tin mới nhất về các khóa học và ưu đãi.",
     "email_placeholder": "Email của bạn",
     "subscribe_btn": "Đăng ký",
     "copyright": "Bản quyền thuộc về Khóa Lập Trình. Tất cả các quyền được bảo lưu."
+  },
+  "categories": {
+    "lap-trinh-web": "Lập trình Web",
+    "mobile-app": "Mobile App",
+    "data-science": "Data Science",
+    "devops-cloud": "DevOps & Cloud",
+    "ui-ux-design": "UI/UX Design",
+    "co-so-du-lieu": "Cơ sở dữ liệu",
+    "lap-trinh-tre-em": "Lập trình Trẻ em",
+    "ngon-ngu-khac": "Ngôn ngữ khác"
   }
 }

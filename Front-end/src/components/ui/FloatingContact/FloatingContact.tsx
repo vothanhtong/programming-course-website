@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const PHONE = '0917772494';
 const ZALO_URL = `https://zalo.me/${PHONE}`;
 const FACEBOOK_URL = 'https://www.facebook.com/thanh.tong.378542';
 
 const FloatingContact: React.FC = () => {
+  const location = useLocation();
   const [hovered, setHovered] = useState<string | null>(null);
+
+  // Chỉ hiển thị ở các trang công khai: Trang chủ (/) và Trang chi tiết khóa học (/courses/...)
+  const isPublicPage = location.pathname === '/' || location.pathname.startsWith('/courses/');
+  if (!isPublicPage) return null;
 
   const buttons = [
     {

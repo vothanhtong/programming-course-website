@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema, Types } from 'mongoose';
+import { LocalizedString } from './course.model';
 
 interface IResource {
   name?: string;
@@ -8,8 +9,8 @@ interface IResource {
 
 export interface ILesson extends Document {
   courseId: Types.ObjectId;
-  title: string;
-  description: string;
+  title: LocalizedString;
+  description: LocalizedString;
   videoUrl: string;
   duration: number;
   order: number;
@@ -21,8 +22,8 @@ export interface ILesson extends Document {
 const lessonSchema = new Schema<ILesson>(
   {
     courseId:    { type: Schema.Types.ObjectId, ref: 'course', required: true },
-    title:       { type: String, required: true, trim: true },
-    description: { type: String, default: '' },
+    title: { vi: { type: String, required: true, default: '' }, en: { type: String, default: '' } },
+    description: { vi: { type: String, default: '' }, en: { type: String, default: '' } },
     videoUrl:    { type: String, default: '' },
     duration:    { type: Number, default: 0, min: 0 },
     order:       { type: Number, required: true, min: 1 },

@@ -3,6 +3,7 @@ import { getStudentId } from '../types';
 import { isValidId } from '../utils/validators';
 import { progressService } from '../services/progress.service';
 import { initializeProgressForEnrollment } from '../services/progress.service';
+import { localize } from '../helpers/localize';
 
 export { initializeProgressForEnrollment };
 
@@ -15,7 +16,7 @@ export const getMyEnrolledCourses = async (req: Request, res: Response, next: Ne
     }
 
     const result = await progressService.getMyEnrolledCourses(studentId);
-    res.json(result);
+    res.json(localize(result, req.lang));
   } catch (err) { next(err); }
 };
 
@@ -33,7 +34,7 @@ export const getCourseProgress = async (req: Request, res: Response, next: NextF
     }
 
     const result = await progressService.getCourseProgress(studentId, courseId);
-    res.json(result);
+    res.json(localize(result, req.lang));
   } catch (err) { next(err); }
 };
 

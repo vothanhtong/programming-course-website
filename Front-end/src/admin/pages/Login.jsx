@@ -3,6 +3,7 @@ import { Form, Input, Button, Card, Typography, Alert } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useAdminStore } from '../../store/useAdminStore';
+import { useTheme } from '../../contexts/ThemeContext';
 
 const { Title, Text } = Typography;
 
@@ -11,6 +12,8 @@ const Login = () => {
   const [error, setError] = useState('');
   const { login  } = useAdminStore();
   const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const onFinish = async (values) => {
     setLoading(true);
@@ -28,13 +31,16 @@ const Login = () => {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#020817',
-      backgroundImage: `
+      background: isDark ? '#020817' : '#f8fafc',
+      backgroundImage: isDark ? `
         linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px),
         radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.15), transparent 50%),
         radial-gradient(ellipse at 0% 100%, rgba(16,185,129,0.1), transparent 50%),
         radial-gradient(ellipse at 100% 100%, rgba(236,72,153,0.1), transparent 50%)
+      ` : `
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px)
       `,
       backgroundSize: '40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%',
       backgroundPosition: '0 0, 0 0, center, center, center',
@@ -50,9 +56,9 @@ const Login = () => {
           width: '100%',
           maxWidth: 420,
           borderRadius: 16,
-          boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
-          border: '1px solid rgba(59,130,246,0.2)',
-          background: 'rgba(15,23,42,0.95)',
+          boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 10px 30px rgba(0,0,0,0.05)',
+          border: isDark ? '1px solid rgba(59,130,246,0.2)' : '1px solid rgba(59,130,246,0.15)',
+          background: isDark ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.96)',
           backdropFilter: 'blur(12px)',
         }}
         bodyStyle={{ padding: '40px' }}
@@ -87,14 +93,13 @@ const Login = () => {
               <rect x="62" y="8"  width="3" height="3" fill="#60a5fa" opacity="0.5" />
             </svg>
           </div>
-          <Title level={3} style={{ margin: 0, color: '#60a5fa' }}>
+          <Title level={3} style={{ margin: '0 0 4px', color: isDark ? '#f1f5f9' : '#0f172a', fontWeight: 800 }}>
             Khóa Học Lập Trình
           </Title>
-          <Text type="secondary" style={{ fontSize: 13, color: '#1a56db', fontWeight: 600, letterSpacing: '0.04em' }}>
+          <Text style={{ fontSize: 13, color: isDark ? '#3b82f6' : '#1d4ed8', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>
             ADMIN DASHBOARD
           </Text>
-          <br />
-          <Text type="secondary" style={{ fontSize: 11, letterSpacing: '0.03em' }}>
+          <Text type="secondary" style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#475569' }}>
             Học dễ hiểu – Ứng dụng thực tế – Đi xa cùng CODE
           </Text>
         </div>
@@ -142,15 +147,36 @@ const Login = () => {
                 borderRadius: 8,
                 fontSize: 16,
                 fontWeight: 700,
-                background: 'linear-gradient(135deg, #1a56db, #0f2057)',
+                background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
                 border: 'none',
                 color: '#fff',
+                boxShadow: '0 4px 12px rgba(59,130,246,0.3)',
               }}
             >
               Đăng nhập
             </Button>
           </Form.Item>
         </Form>
+
+        <div style={{ textAlign: 'center', marginTop: 24 }}>
+          <Button
+            type="link"
+            onClick={() => navigate('/')}
+            style={{
+              color: isDark ? '#94a3b8' : '#475569',
+              fontSize: 14,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: 0,
+              height: 'auto',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.color = isDark ? '#3b82f6' : '#1d4ed8'; }}
+            onMouseLeave={e => { e.currentTarget.style.color = isDark ? '#94a3b8' : '#475569'; }}
+          >
+            ← Quay về trang chủ
+          </Button>
+        </div>
       </Card>
     </div>
   );

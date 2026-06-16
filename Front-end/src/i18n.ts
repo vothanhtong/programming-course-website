@@ -22,4 +22,9 @@ i18n
     },
   });
 
+// Lưu ngôn ngữ mới vào localStorage mỗi khi thay đổi
+i18n.on('languageChanged', (lng) => {
+  localStorage.setItem(STORAGE_KEYS.I18N_LANGUAGE, lng);
+});
+
 export default i18n;

@@ -1,12 +1,17 @@
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import mongoose from 'mongoose';
 import StudentModel from '../models/student.model';
 import CourseModel from '../models/course.models/course.model';
 import EnrollmentModel from '../models/course.models/enrollment.model';
 import ProgressModel from '../models/course.models/progress.model';
+import QuizResultModel from '../models/course.models/quizResult.model';
+import MessageModel from '../models/course.models/message.model';
 import { sendMail, newStudentAccountTemplate } from '../utils/mailer';
 import { escapeRegex } from '../utils/validators';
 import { invalidateAdminStatsCache } from '../utils/cache';
+import logger from '../config/logger';
 
 export const studentService = {
   async adminGetStudents(query: any) {
@@ -113,7 +118,7 @@ export const studentService = {
       let courseName: string | undefined;
       if (data.validCourseIds.length) {
         const course = await CourseModel.findById(data.validCourseIds[0]).select('title').lean();
-        courseName = course?.title;
+        courseName = course?.title ? (course.title as any).vi : undefined;
       }
       await sendMail({
         to: student.email,
@@ -275,10 +280,23 @@ export const studentService = {
           throw err;
         }
 
+        // Xóa tất cả dữ liệu liên quan đến học viên trong database
         await Promise.all([
           EnrollmentModel.deleteMany({ studentEmail: student.email }, { session }),
           ProgressModel.deleteMany({ studentId: id }, { session }),
+          QuizResultModel.deleteMany({ studentId: id }, { session }),
+          MessageModel.deleteMany({ email: student.email }, { session }),
         ]);
+
+        // Xóa tệp ảnh đại diện vật lý trên đĩa nếu được lưu nội bộ (/uploads/...)
+        if (student.avatar && student.avatar.startsWith('/uploads/')) {
+          const filename = path.basename(student.avatar);
+          const filepath = path.join(process.cwd(), 'uploads', filename);
+          fs.promises.unlink(filepath).catch((err) => {
+            logger.error(`[delete student avatar] Không thể xóa tệp ${filepath}: ${err.message}`);
+          });
+        }
+
         invalidateAdminStatsCache();
       });
     } finally {

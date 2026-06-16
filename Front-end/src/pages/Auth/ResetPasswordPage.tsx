@@ -4,8 +4,10 @@ import authApi from '../../api/authApi';
 import AuthLayout from '../../components/ui/Auth/AuthLayout';
 import AuthInput from '../../components/ui/Auth/AuthInput';
 import { AuthAlert } from './LoginPage';
+import { useTranslation } from 'react-i18next';
 
 const ResetPasswordPage: React.FC = () => {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const token = searchParams.get('token') || '';
@@ -19,39 +21,39 @@ const ResetPasswordPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(''); setMsg('');
-    if (form.newPassword !== form.confirm) { setError('Mật khẩu xác nhận không khớp'); return; }
-    if (form.newPassword.length < 6) { setError('Mật khẩu phải ít nhất 6 ký tự'); return; }
-    if (!token) { setError('Link đặt lại mật khẩu không hợp lệ'); return; }
+    if (form.newPassword !== form.confirm) { setError(t('register.error_mismatch')); return; }
+    if (form.newPassword.length < 6) { setError(t('register.error_length')); return; }
+    if (!token) { setError(t('resetPassword.invalid_token')); return; }
     setLoading(true);
     try {
       const res = await authApi.resetPassword({ token, newPassword: form.newPassword });
       setMsg(res.message);
       setTimeout(() => navigate('/login'), 2500);
     } catch (err: any) {
-      setError(err?.message || 'Có lỗi xảy ra, vui lòng thử lại');
+      setError(err?.message || t('resetPassword.error_failed'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthLayout title="Đặt lại mật khẩu" subtitle="Nhập mật khẩu mới của bạn" glowPosition="bottom-left">
+    <AuthLayout title={t('resetPassword.title')} subtitle={t('resetPassword.subtitle')} glowPosition="bottom-left">
       {msg ? (
         <div className="text-center py-4">
           <div className="text-5xl mb-4">✅</div>
           <p className="font-semibold mb-2" style={{ color: '#34d399' }}>{msg}</p>
-          <p className="text-sm" style={{ color: '#475569' }}>Đang chuyển hướng đến trang đăng nhập...</p>
+          <p className="text-sm" style={{ color: '#475569' }}>{t('resetPassword.redirecting')}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           {!token && (
-            <AuthAlert message="Link không hợp lệ. Yêu cầu lại tại trang quên mật khẩu." />
+            <AuthAlert message={t('resetPassword.invalid_link_alert')} />
           )}
 
           <AuthInput
-            label="Mật khẩu mới"
+            label={t('resetPassword.new_password')}
             type={showPw ? 'text' : 'password'}
-            placeholder="Ít nhất 6 ký tự"
+            placeholder={t('register.password_placeholder')}
             value={form.newPassword}
             onChange={e => setForm(f => ({ ...f, newPassword: e.target.value }))}
             required
@@ -65,9 +67,9 @@ const ResetPasswordPage: React.FC = () => {
           />
 
           <AuthInput
-            label="Xác nhận mật khẩu"
+            label={t('register.confirm_password')}
             type="password"
-            placeholder="Nhập lại mật khẩu"
+            placeholder={t('register.confirm_password_placeholder')}
             value={form.confirm}
             onChange={e => setForm(f => ({ ...f, confirm: e.target.value }))}
             required
@@ -80,11 +82,11 @@ const ResetPasswordPage: React.FC = () => {
           {error && <AuthAlert message={error} />}
 
           <button type="submit" disabled={loading || !token} className="btn btn-primary w-full py-3 text-base font-semibold">
-            {loading ? 'Đang xử lý...' : 'Đặt lại mật khẩu'}
+            {loading ? t('resetPassword.submitting') : t('resetPassword.submit')}
           </button>
 
           <p className="text-center text-sm" style={{ color: '#475569' }}>
-            <Link to="/login" className="no-underline" style={{ color: '#60a5fa' }}>← Quay lại đăng nhập</Link>
+            <Link to="/login" className="no-underline" style={{ color: '#60a5fa' }}>← {t('forgotPassword.back_to_login')}</Link>
           </p>
         </form>
       )}

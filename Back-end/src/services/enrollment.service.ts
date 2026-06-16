@@ -1,5 +1,6 @@
 import EnrollmentModel from '../models/course.models/enrollment.model';
 import CourseModel from '../models/course.models/course.model';
+import { localize } from '../helpers/localize';
 import StudentModel from '../models/student.model';
 import { initializeProgressForEnrollment } from './progress.service';
 import { sendMail, enrollmentRequestTemplate, enrollmentApprovedTemplate } from '../utils/mailer';
@@ -10,7 +11,8 @@ import logger from '../config/logger';
 
 export const enrollmentService = {
   async postEnroll(data: any, studentId?: string) {
-    const course = await CourseModel.findById(data.courseId).select('title isPublished isFree price salePrice').lean();
+    const rawCourse = await CourseModel.findById(data.courseId).select('title isPublished isFree price salePrice').lean();
+    const course = rawCourse ? localize(rawCourse, 'vi') : undefined;
     if (!course?.isPublished) {
       const err: any = new Error('Khóa học không tồn tại');
       err.status = 404;
@@ -89,13 +91,13 @@ export const enrollmentService = {
           sendMail({
             to: enrollment[0].studentEmail,
             subject: `🎉 Yêu cầu đăng ký được phê duyệt`,
-            html: enrollmentApprovedTemplate(enrollment[0].studentName, course.title, `${frontendUrl}/login`)
+            html: enrollmentApprovedTemplate(enrollment[0].studentName, course.title as any, `${frontendUrl}/login`)
           }).catch((err: Error) => logger.error('Email send failed (free enroll):', { error: err.message, to: enrollment[0].studentEmail }));
         } else {
           sendMail({
             to: enrollment[0].studentEmail,
             subject: `📄 Xác nhận yêu cầu đăng ký khóa học`,
-            html: enrollmentRequestTemplate(enrollment[0].studentName, course.title, amount)
+            html: enrollmentRequestTemplate(enrollment[0].studentName, course.title as any, amount)
           }).catch((err: Error) => logger.error('Email send failed (pending enroll):', { error: err.message, to: enrollment[0].studentEmail }));
         }
       }
@@ -193,10 +195,12 @@ export const enrollmentService = {
 
       if (shouldSendEmail && enrollment && course) {
         const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8080';
+        // Ensure course title is localized
+        const locCourse = localize(course, 'vi');
         sendMail({
           to: enrollment.studentEmail,
           subject: `🎉 Yêu cầu đăng ký được phê duyệt`,
-          html: enrollmentApprovedTemplate(enrollment.studentName, course.title, `${frontendUrl}/login`)
+          html: enrollmentApprovedTemplate(enrollment.studentName, locCourse.title, `${frontendUrl}/login`)
         }).catch((err: Error) => logger.error('Email send failed (admin approve):', { error: err.message, to: enrollment.studentEmail }));
       }
 

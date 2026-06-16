@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
   Table, Button, Space, Tag, Modal, Form, Input, InputNumber,
-  Select, Switch, Typography, Popconfirm, message, Card, Row, Col, Tooltip,
+  Select, Switch, Typography, Popconfirm, message, Card, Row, Col, Tooltip, Tabs,
 } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined, BookOutlined } from '@ant-design/icons';
 import adminApi from '../api/adminApi';
-import ImageUploader from '../../components/ui/ImageUploader/ImageUploader';
+import ImageUploader from '../components/ImageUploader/ImageUploader';
+import { getImageUrl } from '../../utils';
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -54,13 +55,26 @@ const Courses = () => {
     setModalOpen(true);
   };
 
+  const renderTitle = (title) => {
+    if (title && typeof title === 'object') {
+      return title.vi || title.en || '';
+    }
+    return title || '';
+  };
+
   const openEdit = (course) => {
     setEditingCourse(course);
     setThumbnailUrl(course.thumbnail || '');
-    form.setFieldsValue({
+    
+    const normalizedCourse = {
       ...course,
+      title: typeof course.title === 'object' ? course.title : { vi: course.title || '', en: course.title || '' },
+      shortDescription: typeof course.shortDescription === 'object' ? course.shortDescription : { vi: course.shortDescription || '', en: course.shortDescription || '' },
+      description: typeof course.description === 'object' ? course.description : { vi: course.description || '', en: course.description || '' },
       category: course.category?._id || course.category,
-    });
+    };
+
+    form.setFieldsValue(normalizedCourse);
     setModalOpen(true);
   };
 
@@ -101,11 +115,11 @@ const Courses = () => {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
             {record.thumbnail
-              ? <img src={record.thumbnail} alt={record.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              ? <img src={getImageUrl(record.thumbnail)} alt={renderTitle(record.title)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               : <span style={{ fontSize: 20 }}>📚</span>}
           </div>
           <div>
-            <div style={{ fontWeight: 600 }}>{record.title}</div>
+            <div style={{ fontWeight: 600 }}>{renderTitle(record.title)}</div>
             <div style={{ fontSize: 12, color: '#8c8c8c' }}>{record.slug}</div>
           </div>
         </div>
@@ -222,91 +236,123 @@ const Courses = () => {
         destroyOnClose
       >
         <Form form={form} layout="vertical" onFinish={handleSubmit} style={{ marginTop: 16 }}>
-          <Row gutter={16}>
-            <Col span={16}>
-              <Form.Item name="title" label="Tên khóa học" rules={[{ required: true }]}>
-                <Input placeholder="VD: Lập trình React từ cơ bản đến nâng cao" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item name="category" label="Danh mục" rules={[{ required: true }]}>
-                <Select placeholder="Chọn danh mục">
-                  {categories.map((c) => (
-                    <Option key={c._id} value={c._id}>{c.name}</Option>
-                  ))}
-                </Select>
-              </Form.Item>
-            </Col>
-          </Row>
+          <Tabs defaultActiveKey="1" items={[
+            {
+              key: '1',
+              label: 'Tiếng Việt',
+              children: (
+                <div style={{ padding: '12px 4px 0' }}>
+                  <Form.Item name={['title', 'vi']} label="Tên khóa học (Tiếng Việt)" rules={[{ required: true, message: 'Vui lòng nhập tên khóa học' }]}>
+                    <Input placeholder="VD: Lập trình React từ cơ bản đến nâng cao" />
+                  </Form.Item>
+                  <Form.Item name={['shortDescription', 'vi']} label="Mô tả ngắn (Tiếng Việt)">
+                    <Input placeholder="Mô tả ngắn hiển thị trên card khóa học" />
+                  </Form.Item>
+                  <Form.Item name={['description', 'vi']} label="Mô tả chi tiết (Tiếng Việt)">
+                    <TextArea rows={5} placeholder="Nội dung chi tiết về khóa học..." />
+                  </Form.Item>
+                </div>
+              ),
+            },
+            {
+              key: '2',
+              label: 'English',
+              children: (
+                <div style={{ padding: '12px 4px 0' }}>
+                  <Form.Item name={['title', 'en']} label="Course Title (English)">
+                    <Input placeholder="e.g. React Programming from Beginner to Advanced" />
+                  </Form.Item>
+                  <Form.Item name={['shortDescription', 'en']} label="Short Description (English)">
+                    <Input placeholder="Short description displayed on course card" />
+                  </Form.Item>
+                  <Form.Item name={['description', 'en']} label="Detailed Description (English)">
+                    <TextArea rows={5} placeholder="Detailed content about the course..." />
+                  </Form.Item>
+                </div>
+              ),
+            },
+            {
+              key: '3',
+              label: 'Cấu hình chung',
+              children: (
+                <div style={{ padding: '12px 4px 0' }}>
+                  <Row gutter={16}>
+                    <Col span={12}>
+                      <Form.Item name="category" label="Danh mục" rules={[{ required: true, message: 'Vui lòng chọn danh mục' }]}>
+                        <Select placeholder="Chọn danh mục">
+                          {categories.map((c) => (
+                            <Option key={c._id} value={c._id}>{c.name}</Option>
+                          ))}
+                        </Select>
+                      </Form.Item>
+                    </Col>
+                    <Col span={12}>
+                      <Form.Item name="level" label="Cấp độ" initialValue="beginner">
+                        <Select>
+                          <Option value="beginner">Cơ bản</Option>
+                          <Option value="intermediate">Trung cấp</Option>
+                          <Option value="advanced">Nâng cao</Option>
+                        </Select>
+                      </Form.Item>
+                    </Col>
+                  </Row>
 
-          <Form.Item name="shortDescription" label="Mô tả ngắn">
-            <Input placeholder="Mô tả ngắn hiển thị trên card khóa học" />
-          </Form.Item>
+                  <Row gutter={16}>
+                    <Col span={12}>
+                      <Form.Item name="price" label="Giá (VNĐ)" rules={[{ required: true, message: 'Vui lòng nhập giá' }]} initialValue={0}>
+                        <InputNumber min={0} style={{ width: '100%' }} formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')} />
+                      </Form.Item>
+                    </Col>
+                    <Col span={12}>
+                      <Form.Item name="salePrice" label="Giá khuyến mãi">
+                        <InputNumber min={0} style={{ width: '100%' }} formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')} />
+                      </Form.Item>
+                    </Col>
+                  </Row>
 
-          <Form.Item name="description" label="Mô tả chi tiết">
-            <TextArea rows={4} placeholder="Nội dung chi tiết về khóa học..." />
-          </Form.Item>
+                  <Row gutter={24}>
+                    <Col span={8}>
+                      <Form.Item label="Ảnh thumbnail">
+                        <ImageUploader
+                          value={thumbnailUrl}
+                          onChange={setThumbnailUrl}
+                          shape="square"
+                          size={140}
+                          placeholder="Chọn ảnh thumbnail"
+                        />
+                      </Form.Item>
+                    </Col>
 
-          <Row gutter={16}>
-            <Col span={8}>
-              <Form.Item name="level" label="Cấp độ" initialValue="beginner">
-                <Select>
-                  <Option value="beginner">Cơ bản</Option>
-                  <Option value="intermediate">Trung cấp</Option>
-                  <Option value="advanced">Nâng cao</Option>
-                </Select>
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item name="price" label="Giá (VNĐ)" rules={[{ required: true }]} initialValue={0}>
-                <InputNumber min={0} style={{ width: '100%' }} formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')} />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item name="salePrice" label="Giá khuyến mãi">
-                <InputNumber min={0} style={{ width: '100%' }} formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')} />
-              </Form.Item>
-            </Col>
-          </Row>
+                    <Col span={16}>
+                      <Form.Item name="previewVideo" label="Video giới thiệu (URL)">
+                        <Input placeholder="https://youtube.com/..." />
+                      </Form.Item>
 
-          <Row gutter={16}>
-            <Col span={12}>
-              <Form.Item label="Ảnh thumbnail">
-                <ImageUploader
-                  value={thumbnailUrl}
-                  onChange={setThumbnailUrl}
-                  shape="square"
-                  size={140}
-                  placeholder="Chọn ảnh thumbnail"
-                />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item name="previewVideo" label="Video giới thiệu (URL)">
-                <Input placeholder="https://youtube.com/..." />
-              </Form.Item>
-            </Col>
-          </Row>
+                      <Row gutter={16} style={{ marginTop: 16 }}>
+                        <Col span={8}>
+                          <Form.Item name="isPublished" label="Xuất bản" valuePropName="checked" initialValue={false}>
+                            <Switch checkedChildren="Có" unCheckedChildren="Không" />
+                          </Form.Item>
+                        </Col>
+                        <Col span={8}>
+                          <Form.Item name="isFeatured" label="Nổi bật" valuePropName="checked" initialValue={false}>
+                            <Switch checkedChildren="Có" unCheckedChildren="Không" />
+                          </Form.Item>
+                        </Col>
+                        <Col span={8}>
+                          <Form.Item name="isFree" label="Miễn phí" valuePropName="checked" initialValue={false}>
+                            <Switch checkedChildren="Có" unCheckedChildren="Không" />
+                          </Form.Item>
+                        </Col>
+                      </Row>
+                    </Col>
+                  </Row>
+                </div>
+              ),
+            }
+          ]} />
 
-          <Row gutter={16}>
-            <Col span={8}>
-              <Form.Item name="isPublished" label="Xuất bản" valuePropName="checked" initialValue={false}>
-                <Switch checkedChildren="Có" unCheckedChildren="Không" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item name="isFeatured" label="Nổi bật" valuePropName="checked" initialValue={false}>
-                <Switch checkedChildren="Có" unCheckedChildren="Không" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item name="isFree" label="Miễn phí" valuePropName="checked" initialValue={false}>
-                <Switch checkedChildren="Có" unCheckedChildren="Không" />
-              </Form.Item>
-            </Col>
-          </Row>
-
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 8 }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16 }}>
             <Button onClick={() => setModalOpen(false)}>Hủy</Button>
             <Button type="primary" htmlType="submit">
               {editingCourse ? 'Cập nhật' : 'Thêm mới'}

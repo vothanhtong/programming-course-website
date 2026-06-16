@@ -4,6 +4,7 @@ import { UserOutlined, LockOutlined, SaveOutlined, EyeOutlined, EyeInvisibleOutl
 import { useAdminStore } from '../../store/useAdminStore';
 import adminApi from '../api/adminApi';
 import ImageUploader from '../../components/ui/ImageUploader/ImageUploader';
+import { getImageUrl } from '../../utils';
 
 // ── Dark theme shared styles ──────────────────────────────
 const cardStyle = {
@@ -145,7 +146,7 @@ const AdminProfile = () => {
           color: '#fff', fontSize: 28, fontWeight: 700, overflow: 'hidden',
         }}>
           {admin?.avatar
-            ? <img src={admin.avatar} alt={admin.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ? <img src={getImageUrl(admin.avatar)} alt={admin.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             : (admin?.fullName?.[0] || <UserOutlined />)}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>

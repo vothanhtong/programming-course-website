@@ -7,6 +7,7 @@ import {
   UsergroupAddOutlined, SettingOutlined, MessageOutlined, CheckSquareOutlined
 } from '@ant-design/icons';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAdminStore } from '../../../store/useAdminStore';
 
 const { Sider, Content } = Layout;
@@ -59,7 +60,6 @@ const LogoSVG = ({ size = 36 }) => (
     <rect x="62" y="8"  width="3" height="3" fill="#60a5fa" opacity="0.5" />
   </svg>
 );
-
 const AdminLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [isMobile, setIsMobile]   = useState(false);
@@ -67,6 +67,9 @@ const AdminLayout = () => {
   const navigate  = useNavigate();
   const location  = useLocation();
   const { admin, logout  } = useAdminStore();
+  const { i18n } = useTranslation();
+  
+  const isEn = !i18n.language?.startsWith('vi');
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 992px)');
@@ -80,11 +83,30 @@ const AdminLayout = () => {
 
   const userMenu = {
     items: [
-      { key: 'profile', icon: <UserOutlined />, label: 'Hồ sơ của tôi', onClick: () => navigate('/admin/profile') },
+      { key: 'profile', icon: <UserOutlined />, label: isEn ? 'My Profile' : 'Hồ sơ của tôi', onClick: () => navigate('/admin/profile') },
       { type: 'divider' },
-      { key: 'logout', icon: <LogoutOutlined />, label: 'Đăng xuất', danger: true, onClick: handleLogout },
+      { key: 'logout', icon: <LogoutOutlined />, label: isEn ? 'Logout' : 'Đăng xuất', danger: true, onClick: handleLogout },
     ],
   };
+
+  const localizedMenuItems = menuItems.map(item => {
+    if (item.type === 'divider') return item;
+    
+    let label = item.label;
+    if (isEn) {
+      switch (item.key) {
+        case '/admin': label = 'Dashboard'; break;
+        case '/admin/courses': label = 'Courses'; break;
+        case '/admin/students': label = 'Students'; break;
+        case '/admin/enrollments': label = 'Enrollments'; break;
+        case '/admin/categories': label = 'Categories'; break;
+        case '/admin/quizzes': label = 'Quizzes'; break;
+        case '/admin/messages': label = 'Messages'; break;
+        default: break;
+      }
+    }
+    return { ...item, label };
+  });
 
   const sideW = isMobile ? 0 : (collapsed ? 72 : 240);
 
@@ -116,7 +138,7 @@ const AdminLayout = () => {
         {(isDrawer || !collapsed) && (
           <div style={{ lineHeight: 1.25, overflow: 'hidden', minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.04em', whiteSpace: 'nowrap', color: '#60a5fa' }}>
-              Khóa Học Lập Trình
+              {isEn ? 'Programming Course' : 'Khóa Học Lập Trình'}
             </div>
             <div style={{ fontSize: 8.5, color: DARK.textMuted, whiteSpace: 'nowrap' }}>
               Admin Dashboard
@@ -127,7 +149,7 @@ const AdminLayout = () => {
 
       {/* Menu */}
       <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 0' }}>
-        {menuItems.map(item => {
+        {localizedMenuItems.map(item => {
           const isActive = location.pathname === item.key;
           return (
             <div
@@ -188,7 +210,7 @@ const AdminLayout = () => {
               <div style={{ fontSize: 13, fontWeight: 600, color: DARK.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {admin?.fullName || admin?.userName}
               </div>
-              <div style={{ fontSize: 11, color: DARK.textMuted }}>Quản trị viên</div>
+              <div style={{ fontSize: 11, color: DARK.textMuted }}>{isEn ? 'Administrator' : 'Quản trị viên'}</div>
             </div>
             <SettingOutlined style={{ color: DARK.textMuted, fontSize: 14, flexShrink: 0 }} />
           </>
@@ -289,33 +311,50 @@ const AdminLayout = () => {
               {(isMobile ? drawerOpen : collapsed) ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
             </button>
 
-            <Dropdown menu={userMenu} placement="bottomRight" trigger={['click']}>
-              <div
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              {/* Language Switcher Button */}
+              <Button
+                type="text"
+                onClick={() => i18n.changeLanguage(i18n.language?.startsWith('vi') ? 'en' : 'vi')}
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 10,
-                  cursor: 'pointer', padding: '6px 10px', borderRadius: 10,
-                  border: `1px solid ${DARK.border}`,
-                  background: 'rgba(59,130,246,0.06)',
+                  fontWeight: 'bold',
+                  color: DARK.textSub,
                   transition: 'all 0.15s',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background = DARK.blueHover; e.currentTarget.style.borderColor = DARK.borderHover; }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(59,130,246,0.06)'; e.currentTarget.style.borderColor = DARK.border; }}
+                onMouseEnter={e => e.currentTarget.style.color = '#60a5fa'}
+                onMouseLeave={e => e.currentTarget.style.color = DARK.textSub}
               >
-                <Avatar
-                  size={32}
-                  src={admin?.avatar}
-                  icon={!admin?.avatar && <UserOutlined />}
-                  style={{ background: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' }}
-                />
-                <div style={{ lineHeight: 1.3 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: DARK.text }}>
-                    {admin?.fullName || admin?.userName}
+                {i18n.language?.startsWith('vi') ? 'EN' : 'VI'}
+              </Button>
+
+              <Dropdown menu={userMenu} placement="bottomRight" trigger={['click']}>
+                <div
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 10,
+                    cursor: 'pointer', padding: '6px 10px', borderRadius: 10,
+                    border: `1px solid ${DARK.border}`,
+                    background: 'rgba(59,130,246,0.06)',
+                    transition: 'all 0.15s',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = DARK.blueHover; e.currentTarget.style.borderColor = DARK.borderHover; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(59,130,246,0.06)'; e.currentTarget.style.borderColor = DARK.border; }}
+                >
+                  <Avatar
+                    size={32}
+                    src={admin?.avatar}
+                    icon={!admin?.avatar && <UserOutlined />}
+                    style={{ background: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' }}
+                  />
+                  <div style={{ lineHeight: 1.3 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: DARK.text }}>
+                      {admin?.fullName || admin?.userName}
+                    </div>
+                    <div style={{ fontSize: 11, color: DARK.textMuted }}>{isEn ? 'Administrator' : 'Quản trị viên'}</div>
                   </div>
-                  <div style={{ fontSize: 11, color: DARK.textMuted }}>Quản trị viên</div>
+                  <span style={{ color: DARK.textMuted, fontSize: 10 }}>▾</span>
                 </div>
-                <span style={{ color: DARK.textMuted, fontSize: 10 }}>▾</span>
-              </div>
-            </Dropdown>
+              </Dropdown>
+            </div>
           </div>
 
           {/* Content */}

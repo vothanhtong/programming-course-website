@@ -87,7 +87,8 @@ export const courseService = {
   },
 
   async adminAddCourse(data: any) {
-    if (!data.slug) data.slug = makeSlug(data.title as string) + '-' + Date.now();
+    const titleStr = typeof data.title === 'object' ? (data.title?.vi || data.title?.en || '') : (data.title || '');
+    if (!data.slug) data.slug = makeSlug(titleStr) + '-' + Date.now();
     const course = await CourseModel.create(data);
     invalidateAdminStatsCache();
     return course;

@@ -5,6 +5,12 @@ const mockRes = () => ({ status: vi.fn().mockReturnThis(), json: vi.fn().mockRet
 const mockReq = (overrides: Partial<Request> = {}): Request =>
   ({ query: {}, params: {}, body: {}, headers: {}, ...overrides } as unknown as Request);
 
+const mockNext = (res: Response) => (err?: any) => {
+  if (err) {
+    res.status(err.status || 500).json({ message: err.message });
+  }
+};
+
 describe('register - validation', () => {
   beforeEach(() => { vi.resetModules(); });
 
@@ -13,7 +19,7 @@ describe('register - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { register } = await import('./auth.controller');
     const res = mockRes();
-    await register(mockReq({ body: { email: 'a@b.com', password: '123456' } }), res);
+    await register(mockReq({ body: { email: 'a@b.com', password: '123456' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Vui lòng điền đầy đủ thông tin' });
   });
@@ -23,7 +29,7 @@ describe('register - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { register } = await import('./auth.controller');
     const res = mockRes();
-    await register(mockReq({ body: { fullName: 'Test', email: 'not-email', password: '123456' } }), res);
+    await register(mockReq({ body: { fullName: 'Test', email: 'not-email', password: '123456' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Email không hợp lệ' });
   });
@@ -33,7 +39,7 @@ describe('register - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { register } = await import('./auth.controller');
     const res = mockRes();
-    await register(mockReq({ body: { fullName: 'Test', email: 'a@b.com', password: '123' } }), res);
+    await register(mockReq({ body: { fullName: 'Test', email: 'a@b.com', password: '123' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Mật khẩu phải ít nhất 6 ký tự' });
   });
@@ -48,7 +54,7 @@ describe('register - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { register } = await import('./auth.controller');
     const res = mockRes();
-    await register(mockReq({ body: { fullName: 'Test', email: 'a@b.com', password: '123456' } }), res);
+    await register(mockReq({ body: { fullName: 'Test', email: 'a@b.com', password: '123456' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(409);
     expect(res.json).toHaveBeenCalledWith({ message: 'Email đã được đăng ký' });
   });
@@ -62,27 +68,42 @@ describe('login - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { login } = await import('./auth.controller');
     const res = mockRes();
-    await login(mockReq({ body: { password: '123456' } }), res);
+    await login(mockReq({ body: { password: '123456' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
   });
 
   it('401 khi email không tồn tại', async () => {
-    vi.doMock('../models/student.model', () => ({ default: { findOne: vi.fn().mockResolvedValue(null) } }));
+    vi.doMock('../models/student.model', () => ({
+      default: {
+        findOne: vi.fn().mockReturnValue({
+          populate: vi.fn().mockResolvedValue(null)
+        })
+      }
+    }));
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { login } = await import('./auth.controller');
     const res = mockRes();
-    await login(mockReq({ body: { email: 'x@b.com', password: '123456' } }), res);
+    await login(mockReq({ body: { email: 'x@b.com', password: '123456' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(401);
   });
 
   it('401 khi sai mật khẩu', async () => {
     vi.doMock('../models/student.model', () => ({
-      default: { findOne: vi.fn().mockResolvedValue({ _id: 'x', email: 'a@b.com', comparePassword: vi.fn().mockResolvedValue(false) }) },
+      default: {
+        findOne: vi.fn().mockReturnValue({
+          populate: vi.fn().mockResolvedValue({
+            _id: 'x',
+            email: 'a@b.com',
+            comparePassword: vi.fn().mockResolvedValue(false),
+            toObject: vi.fn().mockReturnValue({ _id: 'x', email: 'a@b.com' })
+          })
+        })
+      }
     }));
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { login } = await import('./auth.controller');
     const res = mockRes();
-    await login(mockReq({ body: { email: 'a@b.com', password: 'wrong' } }), res);
+    await login(mockReq({ body: { email: 'a@b.com', password: 'wrong' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({ message: 'Email hoặc mật khẩu không đúng' });
   });
@@ -96,7 +117,7 @@ describe('forgotPassword', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { forgotPassword } = await import('./auth.controller');
     const res = mockRes();
-    await forgotPassword(mockReq({ body: {} }), res);
+    await forgotPassword(mockReq({ body: {} }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
   });
 
@@ -105,7 +126,7 @@ describe('forgotPassword', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { forgotPassword } = await import('./auth.controller');
     const res = mockRes();
-    await forgotPassword(mockReq({ body: { email: 'notexist@b.com' } }), res);
+    await forgotPassword(mockReq({ body: { email: 'notexist@b.com' } }), res, mockNext(res));
     expect(res.status).not.toHaveBeenCalledWith(404);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining('Nếu email tồn tại') }));
   });
@@ -121,7 +142,7 @@ describe('forgotPassword', () => {
     process.env.FRONTEND_URL   = 'http://localhost:8080';
     const { forgotPassword } = await import('./auth.controller');
     const res = mockRes();
-    await forgotPassword(mockReq({ body: { email: 'a@b.com' } }), res);
+    await forgotPassword(mockReq({ body: { email: 'a@b.com' } }), res, mockNext(res));
     expect(saveMock).toHaveBeenCalledOnce();
     expect(sendMailMock).toHaveBeenCalledOnce();
   });
@@ -137,7 +158,7 @@ describe('changePassword - validation', () => {
     const req = mockReq({ body: { currentPassword: 'old', newPassword: '123' } });
     (req as any).studentId = 'x';
     const res = mockRes();
-    await changePassword(req, res);
+    await changePassword(req, res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Mật khẩu mới phải ít nhất 6 ký tự' });
   });
@@ -151,7 +172,7 @@ describe('resetPassword - validation', () => {
     vi.doMock('../utils/mailer', () => ({ sendMail: vi.fn(), resetPasswordTemplate: vi.fn() }));
     const { resetPassword } = await import('./auth.controller');
     const res = mockRes();
-    await resetPassword(mockReq({ body: { newPassword: 'newpass123' } }), res);
+    await resetPassword(mockReq({ body: { newPassword: 'newpass123' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Thiếu thông tin' });
   });
@@ -168,7 +189,7 @@ describe('resetPassword - validation', () => {
     const res = mockRes();
     // Token đúng format hex 64 chars (chỉ a-f) nhưng không tồn tại trong DB
     const fakeToken = 'abcdef1234567890'.repeat(4);
-    await resetPassword(mockReq({ body: { token: fakeToken, newPassword: 'newpass123' } }), res);
+    await resetPassword(mockReq({ body: { token: fakeToken, newPassword: 'newpass123' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Token không hợp lệ hoặc đã hết hạn' });
   });

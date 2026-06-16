@@ -10,6 +10,7 @@ import { enrollmentService } from '../services/enrollment.service';
 import { reviewService } from '../services/review.service';
 import { lessonService } from '../services/lesson.service';
 import { statsService } from '../services/stats.service';
+import { localize } from '../helpers/localize';
 
 const COURSE_ALLOWED_FIELDS = [
   'title', 'shortDescription', 'description', 'thumbnail', 'previewVideo',
@@ -34,12 +35,23 @@ const pickFields = <T extends Record<string, unknown>>(
   return result;
 };
 
+const normalizeLocalizedField = (val: any, defaultVal: string = ''): { vi: string; en: string } => {
+  if (val && typeof val === 'object') {
+    return {
+      vi: typeof val.vi === 'string' ? val.vi.trim() : (typeof val.en === 'string' ? val.en.trim() : defaultVal),
+      en: typeof val.en === 'string' ? val.en.trim() : (typeof val.vi === 'string' ? val.vi.trim() : defaultVal),
+    };
+  }
+  const str = typeof val === 'string' ? val.trim() : defaultVal;
+  return { vi: str, en: str };
+};
+
 // ── PUBLIC ────────────────────────────────────────────────
 
 export const getCourseList = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await courseService.getCourseList(req.query);
-    res.json(result);
+    res.json(localize(result, (req as any).lang || 'vi'));
   } catch (err) { next(err); }
 };
 
@@ -47,14 +59,14 @@ export const getCourseDetail = async (req: Request, res: Response, next: NextFun
   try {
     const slug = getParam(req.params.slug);
     const result = await courseService.getCourseDetail(slug);
-    res.json(result);
+    res.json(localize(result, (req as any).lang || 'vi'));
   } catch (err) { next(err); }
 };
 
-export const getFeaturedCourses = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+export const getFeaturedCourses = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result = await courseService.getFeaturedCourses();
-    res.json(result);
+    res.json(localize(result, (req as any).lang || 'vi'));
   } catch (err) { next(err); }
 };
 
@@ -113,14 +125,26 @@ export const adminGetCourseList = async (req: Request, res: Response, next: Next
 export const adminAddCourse = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const data = pickFields(req.body, COURSE_ALLOWED_FIELDS) as Record<string, unknown>;
-    if (!data.title || typeof data.title !== 'string' || !data.title.trim()) {
-      res.status(400).json({ message: 'Thiếu title' }); return;
+    const hasViTitle = data.title && (typeof data.title === 'string' ? data.title.trim() : (data.title as any).vi?.trim());
+    if (!hasViTitle) {
+      res.status(400).json({ message: 'Thiếu title (vi)' }); return;
     }
     if (!data.category) { res.status(400).json({ message: 'Thiếu category' }); return; }
     if (data.price === undefined) { res.status(400).json({ message: 'Thiếu price' }); return; }
     if (!isValidId(data.category as string)) { res.status(400).json({ message: 'Category ID không hợp lệ' }); return; }
     if ((data.price as number) < 0 || (data.salePrice != null && (data.salePrice as number) < 0)) {
       res.status(400).json({ message: 'Giá không được âm' }); return;
+    }
+
+    data.title = normalizeLocalizedField(data.title);
+    data.shortDescription = normalizeLocalizedField(data.shortDescription);
+    data.description = normalizeLocalizedField(data.description);
+    if (data.instructor && typeof data.instructor === 'object') {
+      const inst = data.instructor as any;
+      data.instructor = {
+        ...inst,
+        name: normalizeLocalizedField(inst.name),
+      };
     }
 
     const course = await courseService.adminAddCourse(data);
@@ -137,6 +161,17 @@ export const adminUpdateCourse = async (req: Request, res: Response, next: NextF
     if (!isValidId(id)) { res.status(400).json({ message: 'ID không hợp lệ' }); return; }
     const data = pickFields(req.body, COURSE_ALLOWED_FIELDS);
     
+    if (data.title) data.title = normalizeLocalizedField(data.title);
+    if (data.shortDescription) data.shortDescription = normalizeLocalizedField(data.shortDescription);
+    if (data.description) data.description = normalizeLocalizedField(data.description);
+    if (data.instructor && typeof data.instructor === 'object') {
+      const inst = data.instructor as any;
+      data.instructor = {
+        ...inst,
+        name: normalizeLocalizedField(inst.name),
+      };
+    }
+
     const course = await courseService.adminUpdateCourse(id, data);
     res.json({ message: 'Cập nhật thành công', course });
   } catch (err) { next(err); }
@@ -260,11 +295,15 @@ export const adminGetLessons = async (req: Request, res: Response, next: NextFun
 export const adminAddLesson = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const data = pickFields(req.body, LESSON_ALLOWED_FIELDS) as Record<string, unknown>;
-    if (!data.courseId || !data.title || data.order === undefined) {
+    const hasViTitle = data.title && (typeof data.title === 'string' ? data.title.trim() : (data.title as any).vi?.trim());
+    if (!data.courseId || !hasViTitle || data.order === undefined) {
       res.status(400).json({ message: 'Thiếu courseId, title hoặc order' }); return;
     }
     if (!isValidId(data.courseId as string)) { res.status(400).json({ message: 'courseId không hợp lệ' }); return; }
     
+    data.title = normalizeLocalizedField(data.title);
+    data.description = normalizeLocalizedField(data.description);
+
     const lesson = await lessonService.adminAddLesson(data);
     res.status(201).json({ message: 'Thêm bài học thành công', lesson });
   } catch (err) { next(err); }
@@ -277,6 +316,9 @@ export const adminUpdateLesson = async (req: Request, res: Response, next: NextF
     const data = pickFields(req.body, LESSON_ALLOWED_FIELDS);
     delete (data as any).courseId; 
     
+    if (data.title) data.title = normalizeLocalizedField(data.title);
+    if (data.description) data.description = normalizeLocalizedField(data.description);
+
     const lesson = await lessonService.adminUpdateLesson(id, data);
     res.json({ message: 'Cập nhật thành công', lesson });
   } catch (err) { next(err); }

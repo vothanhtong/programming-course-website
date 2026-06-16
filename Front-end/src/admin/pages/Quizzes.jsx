@@ -13,6 +13,13 @@ const Quizzes = () => {
   const [editingQuiz, setEditingQuiz] = useState(null);
   const [form] = Form.useForm();
 
+  const renderCourseTitle = (title) => {
+    if (title && typeof title === 'object') {
+      return title.vi || title.en || '';
+    }
+    return title || '';
+  };
+
   useEffect(() => {
     fetchCourses();
     fetchQuizzes();
@@ -86,7 +93,7 @@ const Quizzes = () => {
       key: 'courseId',
       render: (_, record) => {
         const course = courses.find(c => c._id === record.courseId);
-        return course ? course.title : 'N/A';
+        return course ? renderCourseTitle(course.title) : 'N/A';
       }
     },
     { 
@@ -148,7 +155,7 @@ const Quizzes = () => {
           <Form.Item name="courseId" label="Khóa học" rules={[{ required: true, message: 'Vui lòng chọn khóa học' }]}>
             <Select placeholder="Chọn khóa học">
               {courses.map(c => (
-                <Option key={c._id} value={c._id}>{c.title}</Option>
+                <Option key={c._id} value={c._id}>{renderCourseTitle(c.title)}</Option>
               ))}
             </Select>
           </Form.Item>

@@ -22,7 +22,7 @@ const buildPageRange = (current: number, total: number): (number | '...')[] => {
 };
 
 const CoursesSection: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [courses, setCourses]               = useState<Course[]>([]);
   const [categories, setCategories]         = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState('all');
@@ -62,11 +62,11 @@ const CoursesSection: React.FC = () => {
     fetchCourses(1, catId, '');
   }, [fetchCourses]);
 
-  // Initial load
+  // Initial load and refetch on language change
   useEffect(() => {
-    fetchCourses(1, 'all', '');
+    fetchCourses(page, activeCategory, search, false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [i18n.language]);
 
   // Auto refresh mỗi 60 giây (background, không hiện loading)
   useEffect(() => {
@@ -138,16 +138,15 @@ const CoursesSection: React.FC = () => {
                 }`}
               >
                 {(cat as any).icon && <span className="mr-1">{(cat as any).icon}</span>}
-                {cat.name}
+                {cat._id === 'all' ? cat.name : (t(`categories.${cat.slug}`, cat.name) as string)}
               </button>
             );
           })}
         </div>
 
-        {/* Grid */}
         {loading ? (
           // Skeleton count khớp PER_PAGE
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {Array.from({ length: PER_PAGE }, (_, i) => <CourseCardSkeleton key={i} />)}
           </div>
         ) : courses.length === 0 ? (
@@ -158,7 +157,7 @@ const CoursesSection: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {courses.map(course => <CourseCard key={course._id} course={course} />)}
           </div>
         )}

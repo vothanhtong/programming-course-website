@@ -10,9 +10,17 @@ import {
 } from '@ant-design/icons';
 import adminApi from '../api/adminApi';
 import ImageUploader from '../../components/ui/ImageUploader/ImageUploader';
+import { getImageUrl } from '../../utils';
 
 const { Title, Text } = Typography;
 const { Option } = Select;
+
+const renderCourseTitle = (title) => {
+  if (title && typeof title === 'object') {
+    return title.vi || title.en || '';
+  }
+  return title || '';
+};
 
 const Students = () => {
   const [students, setStudents]     = useState([]);
@@ -178,7 +186,7 @@ const Students = () => {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: '#fff', fontWeight: 700, fontSize: 14, overflow: 'hidden',
           }}>
-            {r.avatar ? <img src={r.avatar} alt={r.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : r.fullName?.[0]}
+            {r.avatar ? <img src={getImageUrl(r.avatar)} alt={r.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : r.fullName?.[0]}
           </div>
           <div>
             <div style={{ fontWeight: 600 }}>{r.fullName}</div>
@@ -289,7 +297,7 @@ const Students = () => {
           </Form.Item>
           <Form.Item name="courseIds" label="Cấp khóa học ngay (tuỳ chọn)">
             <Select mode="multiple" placeholder="Chọn khóa học..." optionFilterProp="children" allowClear>
-              {courses.map(c => <Option key={c._id} value={c._id}>{c.title}</Option>)}
+              {courses.map(c => <Option key={c._id} value={c._id}>{renderCourseTitle(c.title)}</Option>)}
             </Select>
           </Form.Item>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
@@ -350,7 +358,7 @@ const Students = () => {
           </p>
           <Form.Item name="courseIds" label="Chọn khóa học" rules={[{ required: true, message: 'Chọn ít nhất 1 khóa học' }]}>
             <Select mode="multiple" placeholder="Chọn khóa học..." optionFilterProp="children" style={{ width: '100%' }}>
-              {courses.map(c => <Option key={c._id} value={c._id}>{c.title}</Option>)}
+              {courses.map(c => <Option key={c._id} value={c._id}>{renderCourseTitle(c.title)}</Option>)}
             </Select>
           </Form.Item>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
@@ -377,7 +385,7 @@ const Students = () => {
                 color: '#fff', fontWeight: 700, fontSize: 28, overflow: 'hidden',
               }}>
                 {selected.avatar
-                  ? <img src={selected.avatar} alt={selected.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ? <img src={getImageUrl(selected.avatar)} alt={selected.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   : selected.fullName?.[0]}
               </div>
               <div style={{ fontWeight: 700, fontSize: 16 }}>{selected.fullName}</div>
@@ -403,7 +411,7 @@ const Students = () => {
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                     padding: '8px 12px', background: '#f5f5f5', borderRadius: 8,
                   }}>
-                    <Text style={{ fontSize: 13 }}>{c.title || c}</Text>
+                    <Text style={{ fontSize: 13 }}>{renderCourseTitle(c.title || c)}</Text>
                     <Popconfirm
                       title="Thu hồi khóa học này?"
                       onConfirm={async () => {

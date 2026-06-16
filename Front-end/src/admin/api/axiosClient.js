@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { ADMIN_API_ROUTES } from '../../constants/apiRoutes';
+import i18n from '../../i18n';
 
 // Dùng relative URL khi ở dev để Webpack proxy tự forward /apis → localhost:5001
 // Khi build production (Vercel), sẽ dùng API_URL
@@ -26,6 +27,9 @@ axiosClient.interceptors.request.use((config) => {
   if (adminAccessToken) {
     config.headers.Authorization = `Bearer ${adminAccessToken}`;
   }
+
+  // Add language header for i18n dynamic content
+  config.headers['Accept-Language'] = i18n.language || 'vi';
 
   // Khi gửi FormData (upload file), xóa Content-Type để browser
   // tự đặt multipart/form-data với boundary đúng — KHÔNG được set tay

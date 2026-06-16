@@ -3,6 +3,10 @@ import type { Course } from '../../../types';
 import EnrollModal from '../EnrollModal/EnrollModal';
 import { useTranslation } from 'react-i18next';
 import { LEVEL_MAP, LEVEL_COLORS } from '../../../utils/constants';
+import { getImageUrl } from '../../../utils';
+import { useNavigate } from 'react-router-dom';
+import { useCartStore } from '../../../store/useCartStore';
+import { useAuthStore } from '../../../store/useAuthStore';
 
 interface Props { course: Course; }
 
@@ -21,6 +25,9 @@ StarRating.displayName = 'StarRating';
 // CoursesSection filter/search state updates.
 const CourseCard: React.FC<Props> = memo(({ course }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { addToCart } = useCartStore();
+  const { student } = useAuthStore();
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [hovered, setHovered]       = useState(false);
 
@@ -31,7 +38,7 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
   return (
     <>
       <div
-        className="rounded-2xl overflow-hidden flex flex-col transition-all duration-300 bg-white border border-slate-200 shadow-sm dark:bg-[rgba(15,23,42,0.7)] dark:border-[rgba(59,130,246,0.12)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+        className="rounded-2xl overflow-hidden flex flex-col transition-all duration-300 bg-white border border-slate-200 shadow-sm dark:bg-[rgba(15,23,42,0.7)] dark:border-[rgba(59,130,246,0.12)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)] cursor-pointer"
         style={{
           borderColor: hovered ? 'rgba(59,130,246,0.4)' : undefined,
           boxShadow:   hovered ? '0 8px 32px rgba(59,130,246,0.15)' : undefined,
@@ -40,12 +47,13 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        onClick={() => navigate(`/courses/${course.slug}`)}
       >
         {/* Thumbnail */}
         <div className="relative h-44 overflow-hidden" style={{ background: 'linear-gradient(135deg,#0f172a,#1e3a5f)' }}>
           {course.thumbnail ? (
             <img
-              src={course.thumbnail}
+              src={getImageUrl(course.thumbnail)}
               alt={course.title}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500"
@@ -59,7 +67,7 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent dark:from-[rgba(15,23,42,0.6)]" />
           {course.isFeatured && (
             <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-[rgba(201,168,76,0.9)] text-slate-900">
-              ⭐ Nổi bật
+              {t('courses.featured_badge')}
             </div>
           )}
           {course.isFree && (
@@ -74,10 +82,12 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
               style={{ background: lc.bg, color: lc.text, border: `1px solid ${lc.border}` }}>
-              {LEVEL_MAP[course.level]}
+              {t(`courses.level.${course.level}`, LEVEL_MAP[course.level])}
             </span>
             {category && (
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{category.name}</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {t(`categories.${category.slug}`, category.name) as string}
+              </span>
             )}
           </div>
 
@@ -93,7 +103,7 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
             <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 overflow-hidden"
               style={{ background: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' }}>
               {course.instructor?.avatar
-                ? <img src={course.instructor.avatar} alt={course.instructor.name} className="w-full h-full object-cover" />
+                ? <img src={getImageUrl(course.instructor.avatar)} alt={course.instructor.name} className="w-full h-full object-cover" />
                 : course.instructor?.name?.[0] ?? 'G'}
             </div>
             <span>{course.instructor?.name}</span>
@@ -127,9 +137,23 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
               </>
             )}
           </div>
-          <button className="btn btn-primary text-sm px-4 py-2" onClick={() => setEnrollOpen(true)}>
-            Đăng ký ngay
-          </button>
+          <div className="flex gap-2">
+            {student && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  addToCart(course);
+                }}
+                title={t('cart.add')}
+                className="w-9 h-9 border border-blue-500/30 text-blue-500 rounded-lg hover:bg-blue-500/10 cursor-pointer flex items-center justify-center transition-colors text-sm"
+              >
+                🛒
+              </button>
+            )}
+            <button className="btn btn-primary text-sm px-4 py-2" onClick={(e) => { e.stopPropagation(); setEnrollOpen(true); }}>
+              {t('courses.enroll_now')}
+            </button>
+          </div>
         </div>
       </div>
 

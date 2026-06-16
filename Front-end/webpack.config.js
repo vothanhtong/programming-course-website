@@ -60,7 +60,7 @@ module.exports = (env, argv) => {
       ...(isProd ? [new MiniCssExtractPlugin({ filename: 'style.[contenthash].css' })] : []),
       new Dotenv({ safe: false, silent: true }),
     ],
-    devtool: isProd ? 'source-map' : 'eval-source-map',
+    devtool: isProd ? false : 'eval-source-map',
     devServer: {
       historyApiFallback: true,
       port: 8080,

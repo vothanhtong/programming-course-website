@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { message, Spin } from 'antd';
 import { UploadOutlined, DeleteOutlined, PictureOutlined } from '@ant-design/icons';
 import adminApi from '../../api/adminApi';
+import { getImageUrl } from '../../../utils';
+import { useTheme } from '../../../contexts/ThemeContext';
 
 /**
  * ImageUploader — chọn file ảnh từ máy, upload lên server, trả về URL
@@ -22,6 +24,8 @@ const ImageUploader = ({
 }) => {
   const inputRef   = useRef(null);
   const [loading, setLoading] = useState(false);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const isCircle = shape === 'circle';
 
@@ -63,8 +67,8 @@ const ImageUploader = ({
     width:        size,
     height:       size,
     borderRadius: isCircle ? '50%' : 10,
-    border:       '2px dashed rgba(59,130,246,0.35)',
-    background:   'rgba(15,23,42,0.6)',
+    border:       isDark ? '2px dashed rgba(59,130,246,0.35)' : '2px dashed rgba(59,130,246,0.25)',
+    background:   isDark ? 'rgba(15,23,42,0.6)' : '#f8fafc',
     display:      'flex',
     flexDirection:'column',
     alignItems:   'center',
@@ -105,13 +109,13 @@ const ImageUploader = ({
         onClick={() => !loading && inputRef.current?.click()}
         onMouseEnter={e => {
           e.currentTarget.style.borderColor = 'rgba(59,130,246,0.7)';
-          e.currentTarget.style.background  = 'rgba(15,23,42,0.8)';
+          e.currentTarget.style.background  = isDark ? 'rgba(15,23,42,0.8)' : '#f1f5f9';
           const overlay = e.currentTarget.querySelector('.img-overlay');
           if (overlay && value) overlay.style.opacity = '1';
         }}
         onMouseLeave={e => {
-          e.currentTarget.style.borderColor = 'rgba(59,130,246,0.35)';
-          e.currentTarget.style.background  = 'rgba(15,23,42,0.6)';
+          e.currentTarget.style.borderColor = isDark ? 'rgba(59,130,246,0.35)' : 'rgba(59,130,246,0.25)';
+          e.currentTarget.style.background  = isDark ? 'rgba(15,23,42,0.6)' : '#f8fafc';
           const overlay = e.currentTarget.querySelector('.img-overlay');
           if (overlay) overlay.style.opacity = '0';
         }}
@@ -121,7 +125,7 @@ const ImageUploader = ({
         ) : value ? (
           <>
             <img
-              src={value}
+              src={getImageUrl(value)}
               alt="preview"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
@@ -146,7 +150,7 @@ const ImageUploader = ({
             </div>
           </>
         ) : (
-          <div style={{ textAlign: 'center', color: '#475569', padding: 8 }}>
+          <div style={{ textAlign: 'center', color: isDark ? '#475569' : '#64748b', padding: 8 }}>
             <PictureOutlined style={{ fontSize: size > 80 ? 28 : 20, marginBottom: 6, display: 'block' }} />
             {size > 60 && (
               <span style={{ fontSize: 11, lineHeight: 1.3 }}>{placeholder}</span>
@@ -166,9 +170,9 @@ const ImageUploader = ({
           width:       size,
           padding:     '5px 8px',
           borderRadius: 6,
-          border:      '1px solid rgba(59,130,246,0.2)',
-          background:  'rgba(30,41,59,0.8)',
-          color:       '#94a3b8',
+          border:      isDark ? '1px solid rgba(59,130,246,0.2)' : '1px solid #cbd5e1',
+          background:  isDark ? 'rgba(30,41,59,0.8)' : '#ffffff',
+          color:       isDark ? '#94a3b8' : '#334155',
           fontSize:    11,
           outline:     'none',
           boxSizing:   'border-box',

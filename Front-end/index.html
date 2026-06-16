@@ -12,9 +12,101 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Immediate styling and theme detection to completely block white flash -->
+  <style>
+    /* Instant background colors to prevent browser default white flash */
+    html {
+      background-color: #090f1d;
+    }
+    html.dark {
+      background-color: #090f1d;
+    }
+    html:not(.dark) {
+      background-color: #f8fafc;
+    }
+    body {
+      background-color: #090f1d;
+    }
+    html:not(.dark) body {
+      background-color: #f8fafc;
+    }
+
+    /* Premium Initial Loading Spinner Styles */
+    .initial-loader-wrapper {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #090f1d;
+      z-index: 9999;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f1f5f9;
+      transition: opacity 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
+      opacity: 1;
+    }
+    html:not(.dark) .initial-loader-wrapper {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .initial-loader-spinner {
+      width: 46px;
+      height: 46px;
+      border: 3.5px solid transparent;
+      border-top: 3.5px solid #3b82f6;
+      border-right: 3.5px solid rgba(59, 130, 246, 0.4);
+      border-bottom: 3.5px solid rgba(59, 130, 246, 0.1);
+      border-radius: 50%;
+      animation: spin 0.85s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.45));
+    }
+    .initial-loader-logo {
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3b82f6;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    html:not(.dark) .initial-loader-logo {
+      color: #1d4ed8;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Blocking inline script to prevent initial white flash -->
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#090f1d';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.backgroundColor = '#f8fafc';
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
+  <!-- Initial loader placed outside root so React can fade it out smoothly on mount -->
+  <div id="initial-loader" class="initial-loader-wrapper">
+    <div class="initial-loader-spinner"></div>
+    <div class="initial-loader-logo">Khóa Học Lập Trình</div>
+  </div>
+  
   <div id="root"></div>
 </body>
 

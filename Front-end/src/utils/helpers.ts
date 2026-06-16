@@ -67,3 +67,21 @@ export const debounce = <T extends (...args: any[]) => any>(
     timeout = setTimeout(() => func(...args), wait);
   };
 };
+
+/**
+ * Get absolute image URL for local uploads on production
+ * @param path - Image path (relative or absolute)
+ * @returns Corrected image URL
+ */
+export const getImageUrl = (path: string | undefined | null): string => {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  const baseUrl = process.env.NODE_ENV === 'production'
+    ? (process.env.API_URL || '').replace(/\/$/, '')
+    : '';
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${baseUrl}${cleanPath}`;
+};
+

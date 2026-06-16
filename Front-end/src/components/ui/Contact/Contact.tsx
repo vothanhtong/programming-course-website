@@ -77,11 +77,11 @@ const Contact: React.FC = () => {
       setSent(true);
       setForm(initialForm);
     } catch (err: any) {
-      setError(err?.message || 'Gửi thất bại, vui lòng thử lại.');
+      setError(err?.message || t('contact.error_failed'));
     } finally {
       setLoading(false);
     }
-  }, [form]);
+  }, [form, t]);
 
   return (
     <section
@@ -119,31 +119,31 @@ const Contact: React.FC = () => {
               <div className="text-center py-10">
                 <div className="text-5xl mb-4">✅</div>
                 <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-[#f1f5f9]">
-                  Gửi thành công!
+                  {t('contact.success_title')}
                 </h3>
-                <p className="text-slate-600 dark:text-[#64748b]">Chúng tôi sẽ liên hệ lại trong vòng 24 giờ.</p>
+                <p className="text-slate-600 dark:text-[#64748b]">{t('contact.success_desc')}</p>
               </div>
             ) : (
               <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
                 <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-[#f1f5f9]">
-                  Gửi tin nhắn cho chúng tôi
+                  {t('contact.form_title')}
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="form-label">Họ và tên</label>
+                    <label className="form-label">{t('contact.form_name')}</label>
                     <input
                       className="form-input"
                       type="text"
                       name="name"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Nguyễn Văn A"
+                      placeholder={t('contact.form_name_placeholder')}
                       required
                     />
                   </div>
                   <div>
-                    <label className="form-label">Số điện thoại</label>
+                    <label className="form-label">{t('contact.form_phone')}</label>
                     <input
                       className="form-input"
                       type="tel"
@@ -156,7 +156,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="form-label">Email</label>
+                  <label className="form-label">{t('contact.form_email')}</label>
                   <input
                     className="form-input"
                     type="email"
@@ -169,13 +169,13 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="form-label">Tin nhắn</label>
+                  <label className="form-label">{t('contact.form_message')}</label>
                   <textarea
                     className="form-input resize-y"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Bạn muốn hỏi về khóa học nào?"
+                    placeholder={t('contact.form_message_placeholder')}
                     rows={5}
                     required
                   />
@@ -192,7 +192,7 @@ const Contact: React.FC = () => {
                 )}
 
                 <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full mt-2">
-                  {loading ? 'Đang gửi...' : 'Gửi tin nhắn'}
+                  {loading ? t('contact.form_sending') : t('contact.form_submit')}
                 </button>
               </form>
             )}
@@ -213,6 +213,7 @@ interface Channel {
 }
 
 const ChannelCard: React.FC<{ channel: Channel }> = ({ channel: c }) => {
+  const { t } = useTranslation();
   const [hovered, setHovered] = useState(false);
   return (
     <a
@@ -235,7 +236,9 @@ const ChannelCard: React.FC<{ channel: Channel }> = ({ channel: c }) => {
         {c.icon}
       </div>
       <div>
-        <div className="text-xs font-medium mb-0.5 text-slate-500 dark:text-[#475569]">{c.label}</div>
+        <div className="text-xs font-medium mb-0.5 text-slate-500 dark:text-[#475569]">
+          {c.label === 'Địa chỉ' ? t('contact.address') : c.label}
+        </div>
         <div className="text-base font-semibold text-slate-900 dark:text-[#e2e8f0]">{c.value}</div>
       </div>
       <span className="ml-auto text-sm" style={{ color: c.color, opacity: hovered ? 1 : 0, transition: 'opacity 0.2s' }}>→</span>

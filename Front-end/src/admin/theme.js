@@ -180,4 +180,120 @@ export const darkTheme = {
   },
 };
 
+export const lightTheme = {
+  token: {
+    // Base
+    colorBgBase:        '#ffffff',
+    colorTextBase:      '#0f172a',
+    colorBorder:        '#e2e8f0',
+    borderRadius:       8,
+    fontFamily:         "'Inter', -apple-system, sans-serif",
+    fontSize:           15,
+
+    // Primary
+    colorPrimary:       '#3b82f6',
+    colorPrimaryHover:  '#2563eb',
+    colorPrimaryActive: '#1d4ed8',
+
+    // Background variants
+    colorBgContainer:   '#ffffff',
+    colorBgElevated:    '#ffffff',
+    colorBgLayout:      '#f8fafc',
+    colorBgSpotlight:   '#f1f5f9',
+
+    // Text
+    colorText:          '#0f172a',
+    colorTextSecondary: '#475569',
+    colorTextTertiary:  '#64748b',
+    colorTextDisabled:  '#94a3b8',
+    colorTextHeading:   '#0f172a',
+
+    // Border
+    colorBorderSecondary: '#f1f5f9',
+
+    // Status
+    colorSuccess:       '#10b981',
+    colorSuccessBg:     '#ecfdf5',
+    colorSuccessBorder: '#a7f3d0',
+
+    colorWarning:       '#f59e0b',
+    colorWarningBg:     '#fffbeb',
+    colorWarningBorder: '#fde68a',
+
+    colorError:         '#ef4444',
+    colorErrorBg:       '#fef2f2',
+    colorErrorBorder:   '#fecaca',
+
+    colorInfo:          '#3b82f6',
+    colorInfoBg:        '#eff6ff',
+    colorInfoBorder:    '#bfdbfe',
+
+    // Shadow
+    boxShadow:          '0 4px 16px rgba(0,0,0,0.08)',
+    boxShadowSecondary: '0 2px 8px rgba(0,0,0,0.06)',
+  },
+  components: {
+    Table: {
+      colorBgContainer:     '#ffffff',
+      headerBg:             '#f1f5f9',
+      headerColor:          '#0f172a',
+      headerSortActiveBg:   '#e2e8f0',
+      rowHoverBg:           '#f8fafc',
+      borderColor:          '#e2e8f0',
+      colorText:            '#0f172a',
+      footerBg:             '#f1f5f9',
+      fontSize:             15,
+    },
+    Card: {
+      colorBgContainer:     '#ffffff',
+      colorBorderSecondary: '#e2e8f0',
+      colorTextHeading:     '#0f172a',
+    },
+    Modal: {
+      contentBg:            '#ffffff',
+      headerBg:             '#ffffff',
+      titleColor:           '#0f172a',
+      colorIcon:            '#64748b',
+    },
+    Input: {
+      colorBgContainer:     '#ffffff',
+      colorBorder:          '#cbd5e1',
+      colorText:            '#0f172a',
+      colorTextPlaceholder: '#94a3b8',
+      activeBorderColor:    '#3b82f6',
+      hoverBorderColor:     '#94a3b8',
+      activeShadow:         '0 0 0 2px rgba(59,130,246,0.15)',
+    },
+    Select: {
+      colorBgContainer:     '#ffffff',
+      colorBorder:          '#cbd5e1',
+      colorText:            '#0f172a',
+      colorTextPlaceholder: '#94a3b8',
+      optionSelectedBg:     '#eff6ff',
+      colorBgElevated:      '#ffffff',
+    },
+    Form: {
+      labelColor:           '#334155',
+      labelFontSize:        14,
+    },
+    Button: {
+      defaultBg:            '#ffffff',
+      defaultBorderColor:   '#cbd5e1',
+      defaultColor:         '#475569',
+      defaultHoverBg:       '#f8fafc',
+      defaultHoverColor:    '#3b82f6',
+      defaultHoverBorderColor: '#3b82f6',
+    },
+    Pagination: {
+      colorBgContainer:     '#ffffff',
+      colorBorder:          '#cbd5e1',
+      colorText:            '#475569',
+      itemActiveBg:         '#eff6ff',
+    },
+    Divider: {
+      colorSplit:           '#e2e8f0',
+    },
+  },
+};
+
 

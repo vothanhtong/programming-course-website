@@ -51,8 +51,19 @@ const Footer: React.FC = () => {
   const { t } = useTranslation();
 
   const footerLinks = {
-    [t('footer.courses')]: ['Lập trình Web', 'Mobile App', 'Data Science', 'DevOps', 'AI & Machine Learning'],
-    [t('footer.legal')]:  ['Trung tâm hỗ trợ', t('footer.refund'), t('footer.terms'), t('footer.privacy')],
+    [t('footer.courses')]: [
+      t('footer.web_development'),
+      t('footer.mobile_development'),
+      t('footer.data_science'),
+      t('footer.devops'),
+      t('footer.ai_ml')
+    ],
+    [t('footer.legal')]:  [
+      t('footer.support_center'),
+      t('footer.refund'),
+      t('footer.terms'),
+      t('footer.privacy')
+    ],
   };
 
   return (

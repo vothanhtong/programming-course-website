@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
 import uploadApi from '../../../api/uploadApi';
+import { getImageUrl } from '../../../utils';
+import { useTranslation } from 'react-i18next';
 
 interface ImageUploaderProps {
   onUpload?: (url: string) => void;
@@ -24,6 +26,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   size = 64,
   placeholder,
 }) => {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -39,13 +42,13 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
 
     // Validation
     if (file.size > 5 * 1024 * 1024) {
-      setError('Tệp quá lớn. Tối đa 5MB.');
+      setError(t('uploader.file_too_large'));
       return;
     }
 
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
     if (!allowedTypes.includes(file.type)) {
-      setError('Chỉ chấp nhận ảnh JPG, PNG, WEBP hoặc GIF.');
+      setError(t('uploader.invalid_file_type'));
       return;
     }
 
@@ -72,7 +75,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       if (onChange) onChange(response.url);
       setError('');
     } catch (err: any) {
-      setError(err?.message || 'Upload thất bại. Vui lòng thử lại.');
+      setError(err?.message || t('uploader.upload_failed'));
       setPreview(null);
     } finally {
       setLoading(false);
@@ -89,7 +92,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
         {preview && (
           <div className="relative">
             <img
-              src={preview}
+              src={getImageUrl(preview)}
               alt="Preview"
               className="object-cover"
               style={{
@@ -118,7 +121,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           disabled={loading}
           className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-sm font-medium rounded-lg transition-all"
         >
-          {loading ? 'Đang tải...' : preview ? 'Thay đổi ảnh' : (placeholder || 'Chọn ảnh')}
+          {loading ? t('uploader.loading') : preview ? t('uploader.change_image') : (placeholder || t('uploader.choose_image'))}
         </button>
 
         <input

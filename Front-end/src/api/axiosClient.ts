@@ -28,6 +28,10 @@ axiosClient.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
 
+  // Add language header for i18n dynamic content
+  const currentLang = localStorage.getItem('i18nextLng') || 'vi';
+  config.headers['Accept-Language'] = currentLang;
+
   // Khi gửi FormData (upload file), xóa Content-Type để browser
   // tự đặt multipart/form-data với boundary đúng — KHÔNG được set tay
   if (config.data instanceof FormData) {

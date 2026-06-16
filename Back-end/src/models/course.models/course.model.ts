@@ -1,18 +1,21 @@
 import mongoose, { Document, Schema, Types } from 'mongoose';
 
+// Localized string type for Vietnamese and English translations
+export type LocalizedString = { vi: string; en: string };
+
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
 
 export interface IInstructor {
-  name: string;
+  name: LocalizedString;
   avatar: string;
   bio: string;
 }
 
 export interface ICourse extends Document {
-  title: string;
+  title: LocalizedString;
   slug: string;
-  description: string;
-  shortDescription: string;
+  description: LocalizedString;
+  shortDescription: LocalizedString;
   thumbnail: string;
   previewVideo: string;
   price: number;
@@ -21,8 +24,8 @@ export interface ICourse extends Document {
   instructor: IInstructor;
   level: CourseLevel;
   language: string;
-  requirements: string[];
-  outcomes: string[];
+  requirements: LocalizedString[];
+  outcomes: LocalizedString[];
   tags: string[];
   totalLessons: number;
   totalDuration: number;
@@ -38,24 +41,24 @@ export interface ICourse extends Document {
 
 const courseSchema = new Schema<ICourse>(
   {
-    title:            { type: String, required: true, trim: true },
+    title: { vi: { type: String, required: true, default: '' }, en: { type: String, default: '' } },
     slug:             { type: String, required: true, trim: true, unique: true, lowercase: true },
-    description:      { type: String, default: '' },
-    shortDescription: { type: String, default: '' },
+    description: { vi: { type: String, default: '' }, en: { type: String, default: '' } },
+    shortDescription: { vi: { type: String, default: '' }, en: { type: String, default: '' } },
     thumbnail:        { type: String, default: '' },
     previewVideo:     { type: String, default: '' },
     price:            { type: Number, required: true, default: 0, min: 0 },
     salePrice:        { type: Number, default: null, min: 0 },
     category:         { type: Schema.Types.ObjectId, ref: 'category', required: true },
     instructor: {
-      name:   { type: String, default: 'Giảng viên Khóa Lập Trình' },
+      name: { vi: { type: String, default: '' }, en: { type: String, default: '' } },
       avatar: { type: String, default: '' },
       bio:    { type: String, default: '' },
     },
     level:           { type: String, enum: ['beginner', 'intermediate', 'advanced'], default: 'beginner' },
     language:        { type: String, default: 'Tiếng Việt' },
-    requirements:    [{ type: String }],
-    outcomes:        [{ type: String }],
+    requirements:    [{ vi: { type: String, default: '' }, en: { type: String, default: '' } }],
+    outcomes:        [{ vi: { type: String, default: '' }, en: { type: String, default: '' } }],
     tags:            [{ type: String }],
     totalLessons:    { type: Number, default: 0, min: 0 },
     totalDuration:   { type: Number, default: 0, min: 0 },

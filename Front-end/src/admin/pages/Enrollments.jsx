@@ -9,6 +9,13 @@ import adminApi from '../api/adminApi';
 const { Title } = Typography;
 const { Option } = Select;
 
+const renderCourseTitle = (title) => {
+  if (title && typeof title === 'object') {
+    return title.vi || title.en || '';
+  }
+  return title || '';
+};
+
 const statusMap = {
   pending:  { label: 'Chờ thanh toán', color: 'orange' },
   paid:     { label: 'Đã thanh toán',  color: 'green'  },
@@ -97,7 +104,7 @@ const Enrollments = () => {
       title: 'Khóa học',
       dataIndex: 'courseId',
       key: 'course',
-      render: (course) => <span style={{ fontWeight: 500 }}>{course?.title || '—'}</span>,
+      render: (course) => <span style={{ fontWeight: 500 }}>{renderCourseTitle(course?.title) || '—'}</span>,
     },
     {
       title: 'Số tiền',
@@ -214,7 +221,7 @@ const Enrollments = () => {
             <Input value={editing?.studentEmail} disabled />
           </Form.Item>
           <Form.Item label="Khóa học">
-            <Input value={editing?.courseId?.title} disabled />
+            <Input value={renderCourseTitle(editing?.courseId?.title)} disabled />
           </Form.Item>
           <Form.Item name="paymentStatus" label="Trạng thái thanh toán" rules={[{ required: true }]}>
             <Select>

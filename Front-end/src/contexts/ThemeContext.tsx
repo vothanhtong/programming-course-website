@@ -12,22 +12,23 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.THEME);
-    if (saved === 'light' || saved === 'dark') return saved;
-    // Default to dark since the app was originally dark
-    return 'dark';
+    const saved = localStorage.getItem(STORAGE_KEYS.THEME) as Theme;
+    return saved || 'dark';
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    const root = document.documentElement;
     if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
     } else {
-      document.documentElement.classList.remove('dark');
+      root.classList.remove('dark');
     }
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

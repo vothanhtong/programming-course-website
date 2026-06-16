@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { Routes, Route, useNavigate, Navigate, useLocation } from 'react-router-dom';
 import FloatingContact from './components/ui/FloatingContact/FloatingContact';
 import { useAuthStore } from './store/useAuthStore';
+import { useTranslation } from 'react-i18next';
 
 // Route-level code splitting — each page loads only when navigated to
 const HomePage          = lazy(() => import('./pages/HomePage/HomePage'));
@@ -23,12 +24,12 @@ const ServerErrorPage   = lazy(() => import('./pages/NotFound/ServerErrorPage'))
 // Admin Dashboard
 const AdminApp          = lazy(() => import('./admin/AdminApp'));
 
-// Minimal full-screen fallback shown during chunk load
+// Responsive full-screen fallback shown during chunk load (supports light/dark theme)
 const PageLoader: React.FC = () => (
-  <div className="min-h-screen flex items-center justify-center" style={{ background: '#020817' }}>
+  <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090f1d] transition-colors duration-200">
     <div className="flex flex-col items-center gap-3">
-      <div className="w-8 h-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
-      <span className="text-sm" style={{ color: '#475569' }}>Đang tải...</span>
+      <div className="w-11 h-11 premium-spinner" />
+      <span className="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400 animate-pulse mt-2">ĐANG TẢI...</span>
     </div>
   </div>
 );
@@ -36,6 +37,42 @@ const PageLoader: React.FC = () => (
 const App: React.FC = () => {
   const checkAuth = useAuthStore((state) => state.checkAuth);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { i18n } = useTranslation();
+  const [isTranslating, setIsTranslating] = useState(false);
+
+  // Show a premium transition overlay when switching languages to cover rendering/fetching delays
+  useEffect(() => {
+    // Skip on first load to let initial-loader handle it
+    const isFirstLoad = !sessionStorage.getItem('app_loaded');
+    if (isFirstLoad) {
+      sessionStorage.setItem('app_loaded', 'true');
+      return;
+    }
+
+    setIsTranslating(true);
+    const timer = setTimeout(() => {
+      setIsTranslating(false);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [i18n.language]);
+
+  // Smoothly fade out and remove the initial HTML loading screen on application mount
+  useEffect(() => {
+    const loader = document.getElementById('initial-loader');
+    if (loader) {
+      loader.style.opacity = '0';
+      const timer = setTimeout(() => {
+        loader.remove();
+      }, 350); // Matches CSS opacity transition duration
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  // Tự động cuộn lên đầu trang khi thay đổi route (SPA scroll restoration)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     checkAuth();
@@ -55,6 +92,18 @@ const App: React.FC = () => {
   return (
     <>
     <FloatingContact />
+    
+    {isTranslating && (
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] transition-opacity duration-300 pointer-events-none">
+        <div className="flex flex-col items-center gap-3 px-6 py-5 rounded-2xl bg-[#090f1d]/90 border border-blue-500/20 shadow-2xl animate-fade-in">
+          <div className="w-9 h-9 premium-spinner" />
+          <span className="text-xs font-bold tracking-widest text-slate-300 uppercase mt-2">
+            {i18n.language?.startsWith('vi') ? 'Đang dịch thuật...' : 'Translating...'}
+          </span>
+        </div>
+      </div>
+    )}
+
     <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/"                element={<HomePage />} />
@@ -64,7 +113,7 @@ const App: React.FC = () => {
         <Route path="/reset-password"  element={<ResetPasswordPage />} />
         <Route path="/profile"         element={<ProfilePage />} />
         <Route path="/courses/:slug"   element={<CourseDetail />} />
-        <Route path="/dashboard"       element={<StudentDashboard />} />
+        <Route path="/dashboard"       element={<Navigate to="/my-courses" replace />} />
         <Route path="/my-courses"      element={<MyCoursesPage />} />
         <Route path="/mock-payment"    element={<MockPaymentGateway />} />
         <Route path="/payment-result"  element={<PaymentResult />} />

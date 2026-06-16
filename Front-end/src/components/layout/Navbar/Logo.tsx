@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface LogoProps {
   variant?: 'dark' | 'light';
@@ -12,6 +13,7 @@ const sizes = {
 };
 
 const Logo: React.FC<LogoProps> = ({ variant = 'dark', size = 'md' }) => {
+  const { t } = useTranslation();
   const s = sizes[size];
   const nameColor   = variant === 'light' ? '#ffffff' : '#0f2057';
   const subColor    = variant === 'light' ? 'rgba(255,255,255,0.75)' : '#1a56db';
@@ -69,14 +71,14 @@ const Logo: React.FC<LogoProps> = ({ variant = 'dark', size = 'md' }) => {
           className="font-extrabold uppercase tracking-wider"
           style={{ fontSize: s.text * 1.15, color: subColor }}
         >
-          Khóa Học Lập Trình
+          {t('logo.title', 'Khóa Học Lập Trình')}
         </div>
         {size !== 'sm' && (
           <div
             className="font-normal tracking-wide"
             style={{ fontSize: s.text * 0.7, color: sloganColor }}
           >
-            Học dễ hiểu – Ứng dụng thực tế
+            {t('logo.subtitle', 'Học dễ hiểu – Ứng dụng thực tế')}
           </div>
         )}
       </div>

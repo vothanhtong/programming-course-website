@@ -4,6 +4,10 @@ import { useAuthStore } from '../../../store/useAuthStore';
 import Logo from './Logo';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../contexts/ThemeContext';
+import { getImageUrl } from '../../../utils';
+import { useCartStore } from '../../../store/useCartStore';
+import EnrollModal from '../../ui/EnrollModal/EnrollModal';
+import { Course } from '../../../types';
 
 // navLinks will be defined inside the component to use translations
 const Navbar: React.FC = () => {
@@ -11,10 +15,13 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const { items, removeFromCart, clearCart } = useCartStore();
   
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [selectedCartCourse, setSelectedCartCourse] = useState<Course | null>(null);
 
   // BUG-12 FIX: useMemo tránh tạo lại array navLinks mỗi render
   const navLinks = useMemo(() => [
@@ -29,13 +36,16 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close user menu on outside click
+  // Close menus on outside click
   useEffect(() => {
-    if (!userMenuOpen) return;
-    const handler = () => setUserMenuOpen(false);
+    if (!userMenuOpen && !cartOpen) return;
+    const handler = () => {
+      setUserMenuOpen(false);
+      setCartOpen(false);
+    };
     document.addEventListener('click', handler);
     return () => document.removeEventListener('click', handler);
-  }, [userMenuOpen]);
+  }, [userMenuOpen, cartOpen]);
 
   const scrollTo = useCallback((id: string) => {
     setMenuOpen(false);
@@ -78,12 +88,12 @@ const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex list-none gap-1 ml-auto">
+        <ul className="hidden lg:flex list-none gap-1 ml-auto">
           {navLinks.map((link) => (
             <li key={link.id}>
               <button
                 onClick={() => scrollTo(link.id)}
-                className="bg-transparent border-none px-4 py-2 text-sm font-medium rounded-lg cursor-pointer transition-all"
+                className="px-3 py-2 text-sm lg:text-base font-semibold transition-all rounded-lg whitespace-nowrap cursor-pointer bg-transparent border-none flex items-center justify-center"
                 style={{ color: isDark ? '#94a3b8' : '#475569' }}
                 onMouseEnter={e => { (e.currentTarget).style.color = '#60a5fa'; (e.currentTarget).style.background = 'rgba(59,130,246,0.08)'; }}
                 onMouseLeave={e => { (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; (e.currentTarget).style.background = 'transparent'; }}
@@ -95,12 +105,12 @@ const Navbar: React.FC = () => {
         </ul>
 
         {/* Auth area */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {student ? (
             <div className="relative" onClick={e => e.stopPropagation()}>
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer transition-all border"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer transition-all border whitespace-nowrap"
                 style={{
                   background: 'rgba(59,130,246,0.1)',
                   border: '1px solid rgba(59,130,246,0.25)',
@@ -109,7 +119,7 @@ const Navbar: React.FC = () => {
               >
                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xs font-bold overflow-hidden flex-shrink-0">
                   {student.avatar
-                    ? <img src={student.avatar} alt={student.fullName} className="w-full h-full object-cover" />
+                    ? <img src={getImageUrl(student.avatar)} alt={student.fullName} className="w-full h-full object-cover" />
                     : student.fullName[0]}
                 </div>
                 <span className="text-sm font-medium max-w-[120px] truncate">{student.fullName}</span>
@@ -132,17 +142,9 @@ const Navbar: React.FC = () => {
                     onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(59,130,246,0.1)'; (e.currentTarget).style.color = isDark ? '#e2e8f0' : '#1e293b'; }}
                     onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
                   >
-                    👤 Hồ sơ của tôi
+                     👤 {t('nav.profile')}
                   </button>
-                  <button
-                    onClick={() => { navigate('/dashboard'); setUserMenuOpen(false); }}
-                    className="w-full flex items-center gap-2.5 px-4 py-3 text-sm bg-transparent border-none cursor-pointer transition-all text-left"
-                    style={{ color: isDark ? '#94a3b8' : '#475569' }}
-                    onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(59,130,246,0.1)'; (e.currentTarget).style.color = isDark ? '#e2e8f0' : '#1e293b'; }}
-                    onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
-                  >
-                    📊 Dashboard
-                  </button>
+
                   <button
                     onClick={() => { navigate('/my-courses'); setUserMenuOpen(false); }}
                     className="w-full flex items-center gap-2.5 px-4 py-3 text-sm bg-transparent border-none cursor-pointer transition-all text-left"
@@ -150,7 +152,7 @@ const Navbar: React.FC = () => {
                     onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(59,130,246,0.1)'; (e.currentTarget).style.color = isDark ? '#e2e8f0' : '#1e293b'; }}
                     onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
                   >
-                    📚 Khóa học của tôi
+                     📚 {t('nav.my_courses')}
                   </button>
                   <div style={{ borderTop: '1px solid rgba(59,130,246,0.15)' }} />
                   <button
@@ -160,7 +162,7 @@ const Navbar: React.FC = () => {
                     onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(239,68,68,0.1)'; }}
                     onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; }}
                   >
-                    🚪 Đăng xuất
+                     🚪 {t('nav.logout')}
                   </button>
                 </div>
               )}
@@ -169,16 +171,16 @@ const Navbar: React.FC = () => {
             <>
               <button
                 onClick={() => navigate('/login')}
-                className="px-4 py-2 text-sm font-medium rounded-lg cursor-pointer transition-all bg-transparent border-none"
+                className="px-3 py-2 text-sm lg:text-base font-semibold transition-all rounded-lg whitespace-nowrap cursor-pointer bg-transparent border-none flex items-center justify-center"
                 style={{ color: isDark ? '#94a3b8' : '#475569' }}
-                onMouseEnter={e => { (e.currentTarget).style.color = '#60a5fa'; }}
-                onMouseLeave={e => { (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
+                onMouseEnter={e => { (e.currentTarget).style.color = '#60a5fa'; (e.currentTarget).style.background = 'rgba(59,130,246,0.08)'; }}
+                onMouseLeave={e => { (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; (e.currentTarget).style.background = 'transparent'; }}
               >
                 {t('nav.login')}
               </button>
               <button
                 onClick={() => navigate('/register')}
-                className="px-4 py-2 text-sm font-medium rounded-xl cursor-pointer transition-all border"
+                className="px-4 py-2 text-sm lg:text-base font-semibold transition-all rounded-lg whitespace-nowrap cursor-pointer flex items-center justify-center"
                 style={{
                   background: 'transparent',
                   border: '1px solid rgba(59,130,246,0.4)',
@@ -189,34 +191,155 @@ const Navbar: React.FC = () => {
               >
                 {t('nav.register')}
               </button>
-              <button className="btn btn-primary" onClick={() => scrollTo('courses')}>
+              <button
+                onClick={() => scrollTo('courses')}
+                className="px-4 py-2 text-sm lg:text-base font-semibold transition-all rounded-lg whitespace-nowrap cursor-pointer text-white flex items-center justify-center"
+                style={{
+                  background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+                  border: '1px solid transparent',
+                  boxShadow: '0 0 15px rgba(59,130,246,0.25)',
+                }}
+                onMouseEnter={e => { (e.currentTarget).style.boxShadow = '0 0 25px rgba(59,130,246,0.55)'; (e.currentTarget).style.transform = 'translateY(-1px)'; }}
+                onMouseLeave={e => { (e.currentTarget).style.boxShadow = '0 0 15px rgba(59,130,246,0.25)'; (e.currentTarget).style.transform = 'none'; }}
+              >
                 {t('hero.start_learning')}
               </button>
             </>
           )}
         </div>
 
-        {/* Theme and Language Controls */}
-        <div className="flex items-center gap-2 ml-auto md:ml-2">
+        {/* Theme, Cart and Language Controls */}
+        <div className="flex items-center gap-2 ml-auto lg:ml-2">
+          {/* Cart Dropdown */}
+          {student && (
+            <div className="relative" onClick={e => e.stopPropagation()}>
+              <button
+                onClick={() => { setCartOpen(!cartOpen); setUserMenuOpen(false); }}
+                className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-lg text-slate-800 dark:text-white border-none bg-transparent cursor-pointer flex items-center justify-center relative"
+                title={t('cart.title')}
+              >
+                🛒
+                {items.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                    {items.length}
+                  </span>
+                )}
+              </button>
+
+              {cartOpen && (
+                <div
+                  className="absolute right-0 top-full mt-2 w-80 rounded-xl overflow-hidden z-[100]"
+                  style={{
+                    background: isDark ? 'rgba(9,15,29,0.97)' : 'rgba(255,255,255,0.98)',
+                    border: isDark ? '1px solid rgba(59,130,246,0.2)' : '1px solid rgba(226,232,240,0.8)',
+                    boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.12)',
+                  }}
+                >
+                  <div className="p-3 font-bold text-sm border-b" style={{ borderColor: isDark ? 'rgba(59,130,246,0.15)' : 'rgba(226,232,240,0.8)', color: isDark ? '#fff' : '#000' }}>
+                    {t('cart.title')} ({items.length})
+                  </div>
+
+                  {items.length === 0 ? (
+                    <div className="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                      {t('cart.empty')}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                        {items.map((item) => {
+                          const price = item.salePrice != null ? item.salePrice : item.price;
+                          return (
+                            <div key={item._id} className="p-3 flex gap-2.5 items-center hover:bg-slate-50 dark:hover:bg-slate-900/40">
+                              {/* Thumbnail */}
+                              <div
+                                onClick={() => { navigate(`/courses/${item.slug}`); setCartOpen(false); }}
+                                className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 cursor-pointer"
+                                style={{ background: 'linear-gradient(135deg,#0f172a,#1e3a5f)' }}
+                              >
+                                {item.thumbnail ? (
+                                  <img src={getImageUrl(item.thumbnail)} alt={item.title} className="w-full h-full object-cover" />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center text-xs font-bold text-slate-500">
+                                    {'</>'}
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Info */}
+                              <div className="flex-1 min-w-0">
+                                <h4
+                                  onClick={() => { navigate(`/courses/${item.slug}`); setCartOpen(false); }}
+                                  className="text-xs font-bold truncate cursor-pointer hover:text-blue-500"
+                                  style={{ color: isDark ? '#f1f5f9' : '#1e293b' }}
+                                >
+                                  {item.title}
+                                </h4>
+                                <div className="text-xs mt-0.5 font-semibold text-blue-500">
+                                  {item.isFree ? t('courses.free') : `${price.toLocaleString('vi-VN')}đ`}
+                                </div>
+                              </div>
+
+                              {/* Actions */}
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  onClick={() => { setSelectedCartCourse(item); setCartOpen(false); }}
+                                  className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-bold border-none cursor-pointer whitespace-nowrap"
+                                >
+                                  {t('cart.enroll')}
+                                </button>
+                                <button
+                                  onClick={() => removeFromCart(item._id)}
+                                  className="p-1 text-red-500 hover:bg-red-500/10 rounded border-none bg-transparent cursor-pointer flex items-center justify-center text-sm"
+                                  title={t('cart.remove')}
+                                >
+                                  ✕
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="p-3 border-t flex flex-col gap-2 bg-slate-50/50 dark:bg-slate-900/10" style={{ borderColor: isDark ? 'rgba(59,130,246,0.15)' : 'rgba(226,232,240,0.8)' }}>
+                        <div className="flex justify-between items-center text-xs">
+                          <span className="font-semibold text-slate-500">{t('cart.total')}</span>
+                          <span className="font-extrabold text-blue-500 text-sm">
+                            {items.reduce((sum, item) => sum + (item.salePrice != null ? item.salePrice : item.price), 0).toLocaleString('vi-VN')}đ
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => clearCart()}
+                          className="w-full py-1.5 bg-transparent border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold rounded-lg cursor-pointer transition-colors"
+                          style={{ color: isDark ? '#94a3b8' : '#475569' }}
+                        >
+                          {t('cart.clear')}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
-            title="Toggle theme"
+            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-lg text-slate-800 dark:text-white border-none bg-transparent cursor-pointer flex items-center justify-center"
+            title={isDark ? t('common.toggle_theme_light') : t('common.toggle_theme_dark')}
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {isDark ? '☀️' : '🌙'}
           </button>
           <button
-            onClick={() => i18n.changeLanguage(i18n.language === 'vi' ? 'en' : 'vi')}
-            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 font-bold transition-colors text-sm text-slate-800 dark:text-white"
-            title="Toggle language"
+            onClick={() => i18n.changeLanguage(i18n.language?.startsWith('vi') ? 'en' : 'vi')}
+            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 font-bold transition-colors text-sm text-slate-800 dark:text-white border-none bg-transparent cursor-pointer"
+            title={t('nav.toggle_language', 'Toggle language')}
           >
-            {i18n.language === 'vi' ? 'EN' : 'VI'}
+            {i18n.language?.startsWith('vi') ? 'EN' : 'VI'}
           </button>
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden ml-auto flex flex-col gap-1.5 bg-transparent border-none p-1 cursor-pointer"
+          className="lg:hidden ml-auto flex flex-col gap-1.5 bg-transparent border-none p-1 cursor-pointer"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -241,7 +364,7 @@ const Navbar: React.FC = () => {
       {/* Mobile menu */}
       {menuOpen && (
         <div
-          className="md:hidden px-6 pb-6 flex flex-col gap-2 mt-2"
+          className="lg:hidden px-6 pb-6 flex flex-col gap-2 mt-2"
           style={{
             background: isDark ? 'rgba(9,15,29,0.97)' : 'rgba(255,255,255,0.97)',
             borderTop: isDark ? '1px solid rgba(59,130,246,0.15)' : '1px solid rgba(226,232,240,0.8)',
@@ -302,6 +425,14 @@ const Navbar: React.FC = () => {
             </>
           )}
         </div>
+      )}
+
+      {selectedCartCourse && (
+        <EnrollModal
+          open={!!selectedCartCourse}
+          onClose={() => setSelectedCartCourse(null)}
+          course={selectedCartCourse}
+        />
       )}
     </nav>
   );

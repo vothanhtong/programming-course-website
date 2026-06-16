@@ -38,12 +38,12 @@ const NotFoundPage: React.FC = () => {
 
             {/* Content */}
             <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
-              {t('notFound.title', 'Trang không tồn tại')}
+              {t('notFound.title')}
             </h1>
             <p className="text-lg mb-8 text-slate-600 dark:text-slate-400">
-              {t('notFound.desc', 'Rất tiếc, chúng tôi không thể tìm thấy trang bạn đang tìm kiếm.')}
+              {t('notFound.desc')}
               <br />
-              {t('notFound.subDesc', 'Có thể trang đã bị xóa hoặc đường dẫn không chính xác.')}
+              {t('notFound.subDesc')}
             </p>
 
             {/* Action Buttons */}
@@ -52,28 +52,27 @@ const NotFoundPage: React.FC = () => {
                 onClick={() => navigate('/')}
                 className="btn btn-primary px-8 py-3 text-base"
               >
-                🏠 {t('notFound.goHome', 'Về trang chủ')}
+                🏠 {t('notFound.goHome')}
               </button>
               
               <button
                 onClick={() => navigate(-1)}
                 className="px-8 py-3 rounded-xl text-base font-semibold transition-all bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-[rgba(59,130,246,0.1)] dark:border-[rgba(59,130,246,0.3)] dark:text-blue-400 dark:hover:bg-[rgba(59,130,246,0.2)] dark:hover:border-[rgba(59,130,246,0.5)]"
               >
-                ← {t('notFound.goBack', 'Quay lại')}
+                ← {t('notFound.goBack')}
               </button>
             </div>
 
             {/* Helpful Links */}
             <div className="mt-12 pt-8 border-t border-slate-200 dark:border-[rgba(59,130,246,0.15)]">
               <p className="text-sm mb-4 text-slate-500 dark:text-slate-400">
-                {t('notFound.helpLinks', 'Hoặc khám phá các trang phổ biến:')}
+                {t('notFound.helpLinks')}
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 {[
-                  { label: '📚 Khóa học', path: '/#courses' },
-                  { label: '👤 Tài khoản', path: '/profile' },
-                  { label: '📊 Dashboard', path: '/dashboard' },
-                  { label: '🎓 Khóa học của tôi', path: '/my-courses' },
+                  { label: t('notFound.coursesLink'), path: '/#courses' },
+                  { label: t('notFound.profileLink'), path: '/profile' },
+                  { label: t('notFound.myCoursesLink'), path: '/my-courses' },
                 ].map((link) => (
                   <button
                     key={link.path}

@@ -9,7 +9,7 @@ import Footer from '../../components/layout/Footer/Footer';
 const HomePage: React.FC = () => (
   <>
     <Navbar />
-    <main>
+    <main className="page-transition">
       <Hero />
       <Features />
       <CoursesSection />

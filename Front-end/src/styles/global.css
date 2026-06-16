@@ -133,4 +133,99 @@
 
   /* Overscroll containment for mobile touch scroll traps */
   .overscroll-contain { overscroll-behavior: contain; }
+
+  /* Premium page reveal animation */
+  .page-transition {
+    animation: pageFadeIn 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+
+  @keyframes pageFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.99) translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* Premium scrollbar for internal scroll containers */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.25);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.5);
+  }
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.25) rgba(15, 23, 42, 0.5);
+  }
+
+  /* Premium modern spinner with gradient sweep and glow */
+  .premium-spinner {
+    border: 3.5px solid transparent;
+    border-top: 3.5px solid #3b82f6;
+    border-right: 3.5px solid rgba(59, 130, 246, 0.4);
+    border-bottom: 3.5px solid rgba(59, 130, 246, 0.1);
+    border-radius: 50%;
+    animation: premium-spin 0.85s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
+  }
+
+  /* Sync all Ant Design Spin loaders globally to use our premium spinner design */
+  .ant-spin {
+    color: #3b82f6 !important;
+  }
+  .ant-spin-dot {
+    display: none !important; /* Hide original multi-dot loader */
+  }
+  .ant-spin-nested-loading > div > .ant-spin {
+    max-height: none !important;
+  }
+  .ant-spin-spinning {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .ant-spin-spinning::after {
+    content: '';
+    display: inline-block;
+    border: 3px solid transparent;
+    border-top: 3px solid #3b82f6;
+    border-right: 3px solid rgba(59, 130, 246, 0.4);
+    border-bottom: 3px solid rgba(59, 130, 246, 0.1);
+    border-radius: 50%;
+    animation: premium-spin 0.85s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
+  }
+  /* Responsive sizes matching Ant Design Spin sizes */
+  .ant-spin-sm.ant-spin-spinning::after {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+  }
+  .ant-spin-spinning::after {
+    width: 32px;
+    height: 32px;
+  }
+  .ant-spin-lg.ant-spin-spinning::after {
+    width: 44px;
+    height: 44px;
+    border-width: 4px;
+  }
+
+  @keyframes premium-spin {
+    to { transform: rotate(360deg); }
+  }
 }

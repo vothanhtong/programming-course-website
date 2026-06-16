@@ -5,6 +5,13 @@ import adminApi from '../api/adminApi';
 
 const { Title } = Typography;
 
+const renderCourseTitle = (title) => {
+  if (title && typeof title === 'object') {
+    return title.vi || title.en || '';
+  }
+  return title || '';
+};
+
 const Reviews = () => {
   const [reviews, setReviews]   = useState([]);
   const [total, setTotal]       = useState(0);
@@ -57,7 +64,7 @@ const Reviews = () => {
       title: 'Khóa học',
       dataIndex: 'courseId',
       key: 'course',
-      render: (c) => c?.title || '—',
+      render: (c) => renderCourseTitle(c?.title) || '—',
     },
     {
       title: 'Đánh giá',
