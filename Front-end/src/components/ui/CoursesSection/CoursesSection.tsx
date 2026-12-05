@@ -124,7 +124,7 @@ const CoursesSection: React.FC = () => {
 
         {/* Category filter */}
         <div className="flex flex-wrap gap-2.5 justify-center mb-10">
-          {[{ _id: 'all', name: t('courses.all_categories', 'Tất cả') } as Category, ...categories].map(cat => {
+          {[{ _id: 'all', name: t('courses.all_categories', 'Tất cả'), courseCount: categories.reduce((s, c) => s + (c.courseCount || 0), 0) } as Category, ...categories].map(cat => {
             const isActive = activeCategory === cat._id;
             return (
               <button
@@ -139,6 +139,16 @@ const CoursesSection: React.FC = () => {
               >
                 {(cat as any).icon && <span className="mr-1">{(cat as any).icon}</span>}
                 {cat._id === 'all' ? cat.name : (t(`categories.${cat.slug}`, cat.name) as string)}
+                {cat.courseCount ? (
+                  <span
+                    aria-label={t('catalog.result_count', '{{count}} khóa học', { count: cat.courseCount })}
+                    className={`ml-2 inline-flex items-center justify-center min-w-[1.5rem] h-5 px-1.5 rounded-full text-xs font-semibold ${
+                      isActive
+                        ? 'bg-blue-600 text-white dark:bg-blue-500'
+                        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                    }`}
+                  >{cat.courseCount}</span>
+                ) : null}
               </button>
             );
           })}

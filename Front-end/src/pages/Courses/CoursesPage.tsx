@@ -9,6 +9,20 @@ import type { Category, Course } from '../../types';
 
 const PER_PAGE = 12;
 
+/** Huy hiệu số khóa học cạnh tên danh mục */
+const CountBadge: React.FC<{ count?: number; active: boolean }> = ({ count, active }) => {
+  const { t } = useTranslation();
+  if (!count) return null;
+  return (
+    <span
+      aria-label={t('catalog.result_count', '{{count}} khóa học', { count })}
+      className={`ml-2 inline-flex items-center justify-center min-w-[1.5rem] h-5 px-1.5 rounded-full text-xs font-bold ${
+        active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+      }`}
+    >{count}</span>
+  );
+};
+
 const CoursesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [params, setParams] = useSearchParams();
@@ -131,10 +145,14 @@ const CoursesPage: React.FC = () => {
       {/* Category chips */}
       {categories.length > 0 && (
         <div className="flex gap-2 overflow-x-auto pb-2 mb-6 -mx-1 px-1" role="tablist">
-          <button className={chip(!category)} onClick={() => updateParams({ category: '' })}>{t('courses.all_categories', 'Tất cả danh mục')}</button>
+          <button className={chip(!category)} onClick={() => updateParams({ category: '' })}>
+            {t('courses.all_categories', 'Tất cả danh mục')}
+            <CountBadge count={categories.reduce((s, c) => s + (c.courseCount || 0), 0)} active={!category} />
+          </button>
           {categories.map(c => (
             <button key={c._id} className={chip(category === c.slug)} onClick={() => updateParams({ category: c.slug })}>
               {c.icon && !c.icon.startsWith('http') ? `${c.icon} ` : ''}{t(`categories.${c.slug}`, c.name) as string}
+              <CountBadge count={c.courseCount} active={category === c.slug} />
             </button>
           ))}
         </div>

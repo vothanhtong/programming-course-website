@@ -5,6 +5,8 @@ export interface Category {
   icon?: string;
   description?: string;
   isActive: boolean;
+  /** Số khóa học đã xuất bản (API công khai trả kèm) */
+  courseCount?: number;
 }
 
 export interface Instructor {
