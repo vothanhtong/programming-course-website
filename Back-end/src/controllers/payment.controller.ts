@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { paymentService } from '../services/payment.service';
+import { paymentService, ONLINE_PAYMENT_METHODS } from '../services/payment.service';
 import EnrollmentModel from '../models/course.models/enrollment.model';
 import { isValidId } from '../utils/validators';
 
@@ -18,6 +18,12 @@ export const createUrl = async (req: Request, res: Response, next: NextFunction)
     if (enrollment.paymentStatus === 'paid') {
       res.status(400).json({ message: 'Đơn hàng này đã được thanh toán' }); return;
     }
+    if (enrollment.paymentStatus === 'refunded') {
+      res.status(400).json({ message: 'Đơn hàng đã được hoàn tiền' }); return;
+    }
+    if (!(ONLINE_PAYMENT_METHODS as readonly string[]).includes(enrollment.paymentMethod)) {
+      res.status(400).json({ message: 'Đơn chuyển khoản sẽ được xác nhận thủ công sau khi nhận được tiền' }); return;
+    }
 
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8080';
     const paymentUrl = await paymentService.createPaymentUrl(enrollment._id.toString(), enrollment.amount, enrollment.courseId.toString(), frontendUrl);
@@ -33,7 +39,10 @@ export const mockIpn = async (req: Request, res: Response, next: NextFunction): 
       res.status(400).json({ message: 'Thiếu payment token' }); return;
     }
 
-    const result = await paymentService.handleIpnWebhook(token, status || 'success');
+    if (status !== 'success' && status !== 'failed') {
+      res.status(400).json({ message: 'Trạng thái thanh toán không hợp lệ' }); return;
+    }
+    const result = await paymentService.handleIpnWebhook(token, status);
     res.json(result);
   } catch (err) { next(err); }
 };

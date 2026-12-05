@@ -162,11 +162,19 @@ describe('postReview - validation', () => {
     expect(res.status).toHaveBeenCalledWith(400);
   });
 
+  it('400 khi nội dung đánh giá quá ngắn', async () => {
+    mockAllModels();
+    const { postReview } = await import('./learning.controller');
+    const res = mockRes();
+    await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', rating: 4, comment: '  ' } }), res, mockNext(res));
+    expect(res.status).toHaveBeenCalledWith(400);
+  });
+
   it('401 khi chưa đăng nhập', async () => {
     mockAllModels();
     const { postReview } = await import('./learning.controller');
     const res = mockRes();
-    await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', rating: 4 } }), res, mockNext(res));
+    await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', rating: 4, comment: 'Khóa học rất hay' } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(401);
   });
 });

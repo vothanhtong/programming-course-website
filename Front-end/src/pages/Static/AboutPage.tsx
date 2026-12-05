@@ -8,8 +8,8 @@ const AboutPage: React.FC = () => {
   const en = i18n.language?.startsWith('en');
 
   const stats = en
-    ? [['10,000+', 'Students'], ['50+', 'Courses'], ['4.8/5', 'Average rating'], ['85%', 'Find jobs within 6 months']]
-    : [['10.000+', 'Học viên'], ['50+', 'Khóa học'], ['4.8/5', 'Đánh giá trung bình'], ['85%', 'Có việc trong 6 tháng']];
+    ? [['10,000+', 'Students'], ['60+', 'Lessons'], ['4.8/5', 'Average rating'], ['85%', 'Find jobs within 6 months']]
+    : [['10.000+', 'Học viên'], ['60+', 'Bài học'], ['4.8/5', 'Đánh giá trung bình'], ['85%', 'Có việc trong 6 tháng']];
 
   const values = en
     ? [

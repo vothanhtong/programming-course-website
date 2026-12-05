@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { getStudentId } from '../types';
 import {
-  EMAIL_REGEX, isValidId, getParam, sanitizeStr,
+  EMAIL_REGEX, isValidId, getParam, isValidPhone,
   VALID_PAYMENT_STATUSES,
 } from '../utils/validators';
 import { courseService } from '../services/course.service';
@@ -85,6 +85,10 @@ export const postEnroll = async (req: Request, res: Response, next: NextFunction
     }
     if (!isValidId(courseId)) { res.status(400).json({ message: 'courseId không hợp lệ' }); return; }
     if (!EMAIL_REGEX.test(studentEmail)) { res.status(400).json({ message: 'Email không hợp lệ' }); return; }
+    if (!isValidPhone(studentPhone)) { res.status(400).json({ message: 'Số điện thoại không hợp lệ' }); return; }
+    if (paymentMethod !== undefined && !['bank_transfer', 'momo', 'vnpay', 'free', 'other'].includes(paymentMethod)) {
+      res.status(400).json({ message: 'Phương thức thanh toán không hợp lệ' }); return;
+    }
 
     const studentId = getStudentId(req) as string | undefined;
     const enrollment = await enrollmentService.postEnroll(req.body, studentId);

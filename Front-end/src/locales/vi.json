@@ -31,7 +31,9 @@
     "rating": "Đánh giá",
     "badge_learn_anytime": "✅ Học mọi lúc, mọi nơi",
     "badge_certificate": "🎓 Chứng chỉ hoàn thành",
-    "badge_job_support": "💼 Hỗ trợ tìm việc"
+    "badge_job_support": "💼 Hỗ trợ tìm việc",
+    "satisfaction": "Hài lòng",
+    "view_all_courses": "Xem tất cả khóa học"
   },
   "features": {
     "title": "Tại sao chọn chúng tôi?",
@@ -48,7 +50,7 @@
   },
   "courses": {
     "title": "Khóa học nổi bật",
-    "subtitle": "Hơn 50 khóa học được thiết kế bài bản, cập nhật liên tục theo xu hướng công nghệ mới nhất",
+    "subtitle": "Các khóa học được thiết kế bài bản, cập nhật liên tục theo xu hướng công nghệ mới nhất",
     "all_categories": "Tất cả danh mục",
     "free": "Miễn phí",
     "lessons": "Bài học",
@@ -68,7 +70,8 @@
     },
     "empty": "Chưa có khóa học nào trong danh mục này",
     "search_placeholder": "Tìm kiếm khóa học...",
-    "tag": "Khóa học"
+    "tag": "Khóa học",
+    "owned": "Đã sở hữu"
   },
   "cart": {
     "title": "Giỏ hàng",
@@ -144,7 +147,8 @@
     "loading": "Đang tải...",
     "next": "Sau",
     "prev": "Trước",
-    "sending": "Đang gửi..."
+    "sending": "Đang gửi...",
+    "phone_invalid": "Số điện thoại không hợp lệ (9–15 chữ số)"
   },
   "notFound": {
     "title": "Trang không tồn tại",
@@ -201,7 +205,8 @@
     "password_min_length": "Mật khẩu mới phải ít nhất 6 ký tự",
     "password_change_success": "Đổi mật khẩu thành công!",
     "changing": "Đang đổi...",
-    "continue_learning": "Tiếp tục học →"
+    "continue_learning": "Tiếp tục học →",
+    "submit_change_password": "Đổi mật khẩu"
   },
   "enroll": {
     "success": "Đăng ký thành công!",
@@ -225,7 +230,8 @@
     "error_email_invalid": "Email không hợp lệ",
     "error_failed": "Đăng ký thất bại, vui lòng thử lại",
     "error_name": "Vui lòng nhập họ tên",
-    "other_payment": "Khác"
+    "other_payment": "Khác",
+    "bank_pending": "Đơn của bạn đang chờ xác nhận. Vui lòng chuyển khoản theo hướng dẫn trong email; khóa học sẽ được mở ngay khi chúng tôi nhận được thanh toán. Theo dõi tại trang Đơn hàng."
   },
   "payment": {
     "success_title": "Thanh toán thành công!",
@@ -390,7 +396,9 @@
       "refunded": "Đã hoàn tiền"
     },
     "subtitle": "Theo dõi các khóa học bạn đã đăng ký và trạng thái thanh toán",
-    "title": "Lịch sử đơn hàng"
+    "title": "Lịch sử đơn hàng",
+    "awaiting_transfer": "Chờ xác nhận chuyển khoản",
+    "granted": "Được cấp"
   },
   "reviews": {
     "empty": "Chưa có đánh giá nào cho khóa học này.",
@@ -401,7 +409,8 @@
     "rating": "Số sao",
     "submit": "Gửi đánh giá",
     "update_title": "Cập nhật đánh giá của bạn",
-    "write_title": "Viết đánh giá"
+    "write_title": "Viết đánh giá",
+    "min_length": "Nội dung đánh giá cần ít nhất 10 ký tự"
   },
   "wishlist": {
     "add": "Yêu thích",

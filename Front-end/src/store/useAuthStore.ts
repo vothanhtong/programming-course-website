@@ -18,6 +18,8 @@ interface AuthState {
   isEnrolled: (courseId: string) => boolean;
 }
 
+let checkAuthPromise: Promise<void> | null = null;
+
 const toIds = (arr?: any[]): string[] =>
   (arr || []).map((c) => (typeof c === 'string' ? c : c?._id)).filter(Boolean);
 
@@ -34,14 +36,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     return res.wishlisted;
   },
 
-  checkAuth: async () => {
-    try {
-      const res = await authApi.getMe();
-      set({ student: res.student, wishlist: toIds(res.student.wishlist), loading: false });
-    } catch {
-      setAccessToken(null);
-      set({ student: null, wishlist: [], loading: false });
+  checkAuth: () => {
+    // Gộp các lần gọi đồng thời (StrictMode, nhiều component) thành 1 request
+    if (!checkAuthPromise) {
+      checkAuthPromise = authApi.getMe()
+        .then((res) => set({ student: res.student, wishlist: toIds(res.student.wishlist), loading: false }))
+        .catch(() => {
+          setAccessToken(null);
+          set({ student: null, wishlist: [], loading: false });
+        })
+        .finally(() => { checkAuthPromise = null; });
     }
+    return checkAuthPromise;
   },
 
   login: async (email, password) => {

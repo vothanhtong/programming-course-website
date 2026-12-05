@@ -27,10 +27,11 @@ const MockPaymentGateway = () => {
     try {
       setLoading(true);
       await api.post('/apis/payment/mock-ipn', { token, status });
-      navigate(`/payment-result?status=${status}`);
-    } catch (error) {
-      alert('Đã xảy ra lỗi khi gọi webhook giả lập!');
-      console.error(error);
+      navigate(`/payment-result?status=${status}`, { replace: true });
+    } catch (error: any) {
+      // VD: token đã dùng / đã hủy (409) → không cho thanh toán lại bằng token cũ
+      alert(error?.message || 'Đã xảy ra lỗi khi gọi webhook giả lập!');
+      navigate('/my-orders', { replace: true });
     } finally {
       setLoading(false);
     }

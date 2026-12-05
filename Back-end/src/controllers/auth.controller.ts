@@ -2,7 +2,7 @@ import { localize } from '../helpers/localize';
 import { Request, Response, NextFunction } from 'express';
 import logger from '../config/logger';
 import { getStudentId } from '../types';
-import { EMAIL_REGEX, isValidAvatarUrl, sanitizeStr } from '../utils/validators';
+import { EMAIL_REGEX, isValidAvatarUrl, sanitizeStr, isValidPhone } from '../utils/validators';
 import { authService } from '../services/auth.service';
 import { verifyRefreshToken, signStudentToken } from '../config/jwt.config';
 import StudentModel from '../models/student.model';
@@ -147,7 +147,10 @@ export const updateProfile = async (req: Request, res: Response, next: NextFunct
       if (fullName.trim().length > 100) { res.status(400).json({ message: 'Họ tên quá dài' }); return; }
       update.fullName = sanitizeStr(fullName, 100);
     }
-    if (phone !== undefined)  update.phone  = sanitizeStr(phone, 20);
+    if (phone !== undefined) {
+      if (!isValidPhone(phone)) { res.status(400).json({ message: 'Số điện thoại không hợp lệ' }); return; }
+      update.phone = sanitizeStr(phone, 20);
+    }
     if (bio !== undefined)    update.bio    = sanitizeStr(bio, 500);
     if (avatar !== undefined) update.avatar = sanitizeStr(avatar, 500);
 

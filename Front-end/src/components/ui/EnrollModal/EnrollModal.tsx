@@ -5,6 +5,7 @@ import api from '../../../api/axiosClient';
 import { useAuthStore } from '../../../store/useAuthStore';
 import type { Course, EnrollFormData } from '../../../types';
 import { useTranslation } from 'react-i18next';
+import { isValidPhone } from '../../../utils';
 
 interface Props { open: boolean; onClose: () => void; course: Course; }
 
@@ -15,7 +16,7 @@ const initialForm: EnrollFormData = {
 
 const EnrollModal: React.FC<Props> = ({ open, onClose, course }) => {
   const { t } = useTranslation();
-  const { student  } = useAuthStore();
+  const { student, checkAuth } = useAuthStore();
   const [form, setForm]       = useState<EnrollFormData>({ ...initialForm, courseId: course._id });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -52,12 +53,14 @@ const EnrollModal: React.FC<Props> = ({ open, onClose, course }) => {
     if (!form.studentName.trim()) return setError(t('enroll.error_name', 'Vui lòng nhập họ tên'));
     if (!form.studentEmail.trim()) return setError(t('enroll.error_email', 'Vui lòng nhập email'));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.studentEmail)) return setError(t('enroll.error_email_invalid', 'Email không hợp lệ'));
+    if (!isValidPhone(form.studentPhone)) return setError(t('common.phone_invalid', 'Số điện thoại không hợp lệ (9–15 chữ số)'));
     setLoading(true);
     try {
       const res = await courseApi.enroll(form);
       
-      // Nếu có phí, khởi tạo phiên thanh toán giả lập và redirect
-      if (!course.isFree && res.enrollmentId) {
+      // Chỉ VNPay / MoMo mới chuyển sang cổng thanh toán; chuyển khoản chờ admin xác nhận
+      const isOnline = form.paymentMethod === 'vnpay' || form.paymentMethod === 'momo';
+      if (!course.isFree && isOnline && res.enrollmentId) {
         const payRes = await api.post('/apis/payment/create-url', { enrollmentId: res.enrollmentId }) as any;
         if (payRes && payRes.paymentUrl) {
           window.location.href = payRes.paymentUrl;
@@ -65,6 +68,8 @@ const EnrollModal: React.FC<Props> = ({ open, onClose, course }) => {
         }
       }
       
+      if (student) await checkAuth(); // cập nhật "đã sở hữu" ngay, không cần tải lại trang
+      setLoading(false);
       setSuccess(true);
     } catch (err: any) {
       setError(err?.message || t('enroll.error_failed', 'Đăng ký thất bại, vui lòng thử lại'));
@@ -126,7 +131,9 @@ const EnrollModal: React.FC<Props> = ({ open, onClose, course }) => {
               </p>
             ) : (
               <p className="mb-6" style={{ color: '#64748b' }}>
-                {t('enroll.contact_confirm')}
+                {form.paymentMethod === 'bank_transfer'
+                  ? t('enroll.bank_pending', 'Đơn của bạn đang chờ xác nhận. Vui lòng chuyển khoản theo hướng dẫn trong email; khóa học sẽ được mở ngay khi chúng tôi nhận được thanh toán. Theo dõi tại trang Đơn hàng.')
+                  : t('enroll.contact_confirm')}
               </p>
             )}
             <button className="btn btn-primary" onClick={handleClose}>{t('enroll.close')}</button>

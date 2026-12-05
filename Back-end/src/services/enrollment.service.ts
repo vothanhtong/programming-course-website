@@ -42,6 +42,7 @@ export const enrollmentService = {
         existing.paymentMethod = data.paymentMethod || 'other';
         existing.note = data.note?.trim() || '';
         existing.amount = course.salePrice != null ? course.salePrice : course.price;
+        if (existing.paymentStatus === 'failed') existing.paymentStatus = 'pending'; // đăng ký lại sau khi thanh toán lỗi
         await existing.save();
         return existing.toObject();
       }

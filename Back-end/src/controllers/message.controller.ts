@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { isValidId, getParam, sanitizeStr, EMAIL_REGEX } from '../utils/validators';
+import { isValidId, getParam, sanitizeStr, EMAIL_REGEX, isValidPhone } from '../utils/validators';
 import { messageService } from '../services/message.service';
 
 // ── PUBLIC ────────────────────────────────────────────────
@@ -13,6 +13,9 @@ export const postMessage = async (req: Request, res: Response, next: NextFunctio
     }
     if (!EMAIL_REGEX.test(email)) {
       res.status(400).json({ message: 'Email không hợp lệ' }); return;
+    }
+    if (!isValidPhone(phone)) {
+      res.status(400).json({ message: 'Số điện thoại không hợp lệ' }); return;
     }
 
     const safeName    = sanitizeStr(name, 100);

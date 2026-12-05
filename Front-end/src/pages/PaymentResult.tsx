@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useAuthStore } from '../store/useAuthStore';
 import { useLocation, Link } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,12 @@ const PaymentResult = () => {
   const isDark = theme === 'dark';
 
   const isSuccess = status === 'success';
+  const checkAuth = useAuthStore((s) => s.checkAuth);
+
+  // Thanh toán thành công → nạp lại danh sách khóa đã sở hữu (mở khóa nút "Vào học", dọn giỏ hàng)
+  useEffect(() => {
+    if (isSuccess) checkAuth();
+  }, [isSuccess, checkAuth]);
 
   return (
     <div className={`min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden transition-colors duration-200 ${isDark ? 'bg-[#020817] text-[#e2e8f0]' : 'bg-slate-50 text-slate-800'}`}>

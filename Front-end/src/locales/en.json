@@ -31,7 +31,9 @@
     "rating": "Rating",
     "badge_learn_anytime": "✅ Learn anytime, anywhere",
     "badge_certificate": "🎓 Completion certificate",
-    "badge_job_support": "💼 Career support"
+    "badge_job_support": "💼 Career support",
+    "satisfaction": "Satisfaction",
+    "view_all_courses": "Browse all courses"
   },
   "features": {
     "title": "Why Choose Us?",
@@ -48,7 +50,7 @@
   },
   "courses": {
     "title": "Featured Courses",
-    "subtitle": "Over 50 well-structured courses, constantly updated to the latest technology trends",
+    "subtitle": "Well-structured courses, constantly updated to the latest technology trends",
     "all_categories": "All Categories",
     "free": "Free",
     "lessons": "Lessons",
@@ -68,7 +70,8 @@
     },
     "empty": "No courses in this category yet",
     "search_placeholder": "Search courses...",
-    "tag": "Courses"
+    "tag": "Courses",
+    "owned": "Owned"
   },
   "cart": {
     "title": "Shopping Cart",
@@ -146,7 +149,8 @@
     "loading": "Loading...",
     "next": "Next",
     "prev": "Previous",
-    "sending": "Sending..."
+    "sending": "Sending...",
+    "phone_invalid": "Invalid phone number (9–15 digits)"
   },
   "notFound": {
     "title": "Page Not Found",
@@ -276,7 +280,8 @@
     "password_min_length": "New password must be at least 6 characters",
     "password_change_success": "Password changed successfully!",
     "changing": "Changing...",
-    "continue_learning": "Continue learning →"
+    "continue_learning": "Continue learning →",
+    "submit_change_password": "Change password"
   },
   "enroll": {
     "success": "Registration Successful!",
@@ -300,7 +305,8 @@
     "error_email_invalid": "Invalid email",
     "error_failed": "Enrollment failed, please try again",
     "error_name": "Please enter your full name",
-    "other_payment": "Other"
+    "other_payment": "Other",
+    "bank_pending": "Your order is awaiting confirmation. Please transfer the payment as instructed in the email; the course unlocks as soon as we receive it. Track it on the Orders page."
   },
   "payment": {
     "success_title": "Payment Successful!",
@@ -460,7 +466,9 @@
       "refunded": "Refunded"
     },
     "subtitle": "Track your enrolled courses and payment status",
-    "title": "Order history"
+    "title": "Order history",
+    "awaiting_transfer": "Awaiting bank transfer",
+    "granted": "Granted"
   },
   "reviews": {
     "empty": "No reviews for this course yet.",
@@ -471,7 +479,8 @@
     "rating": "Rating",
     "submit": "Submit review",
     "update_title": "Update your review",
-    "write_title": "Write a review"
+    "write_title": "Write a review",
+    "min_length": "Your review must be at least 10 characters"
   },
   "wishlist": {
     "add": "Add to wishlist",

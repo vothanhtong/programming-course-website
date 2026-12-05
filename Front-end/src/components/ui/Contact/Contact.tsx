@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { isValidPhone } from '../../../utils';
 import { messageService } from '../../../services/messageService';
 
 const channels = [
@@ -71,6 +72,7 @@ const Contact: React.FC = () => {
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!isValidPhone(form.phone)) { setError(t('common.phone_invalid', 'Số điện thoại không hợp lệ (9–15 chữ số)')); return; }
     setLoading(true);
     try {
       await messageService.sendMessage(form);

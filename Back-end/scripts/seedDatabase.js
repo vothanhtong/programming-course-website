@@ -28,7 +28,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'React JS từ cơ bản đến nâng cao', en: 'React JS from Beginner to Advanced' },
     slug: 'react-js-co-ban-den-nang-cao',
-    thumbnail: 'uploads/1781357794453-e61d911dd401.jpeg',
+    thumbnail: '',
     shortDescription: {
       vi: 'Làm chủ React 18, Hooks, Redux Toolkit và xây dựng ứng dụng thực tế',
       en: 'Master React 18, Hooks, Redux Toolkit, and build real-world applications'
@@ -65,7 +65,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'Node.js & Express - Backend thực chiến', en: 'Node.js & Express - Practical Backend' },
     slug: 'nodejs-express-backend-thuc-chien',
-    thumbnail: 'uploads/1781359359672-640da7cc4751.jpg',
+    thumbnail: '',
     shortDescription: {
       vi: 'Xây dựng REST API, xác thực JWT, kết nối MongoDB và deploy lên cloud',
       en: 'Build REST APIs, JWT authentication, connect MongoDB and deploy to cloud'
@@ -102,7 +102,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'React Native - Lập trình App iOS & Android', en: 'React Native - iOS & Android App Development' },
     slug: 'react-native-lap-trinh-app',
-    thumbnail: 'uploads/1781359375137-30a6deb74e39.jpg',
+    thumbnail: '',
     shortDescription: {
       vi: 'Xây dựng ứng dụng di động đa nền tảng với React Native và Expo',
       en: 'Build cross-platform mobile apps with React Native and Expo'
@@ -139,7 +139,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'Python cho Data Science & Machine Learning', en: 'Python for Data Science & Machine Learning' },
     slug: 'python-data-science-machine-learning',
-    thumbnail: 'uploads/1781359437751-9b0ae98fa82c.jpeg',
+    thumbnail: 'uploads/1779549902545-247eb07b2e0a.jpg',
     shortDescription: {
       vi: 'Phân tích dữ liệu, trực quan hóa và xây dựng mô hình ML với Python',
       en: 'Data analysis, visualization, and building ML models with Python'
@@ -176,7 +176,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'Docker & Kubernetes cho Developer', en: 'Docker & Kubernetes for Developers' },
     slug: 'docker-kubernetes-cho-developer',
-    thumbnail: 'uploads/1781359466364-dda1e38f8dbf.png',
+    thumbnail: '',
     shortDescription: {
       vi: 'Container hóa ứng dụng, orchestration và CI/CD pipeline thực tế',
       en: 'Application containerization, orchestration, and real-world CI/CD pipelines'
@@ -213,7 +213,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'UI/UX Design với Figma - Từ 0 đến Pro', en: 'UI/UX Design with Figma - From Zero to Pro' },
     slug: 'ui-ux-design-figma',
-    thumbnail: 'uploads/1781359515714-15783cc7f48b.png',
+    thumbnail: 'uploads/1781359626134-0cf9a7f0b013.png',
     shortDescription: {
       vi: 'Thiết kế giao diện đẹp, trải nghiệm người dùng tốt với Figma',
       en: 'Design beautiful interfaces and great user experiences with Figma'
@@ -250,7 +250,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'HTML & CSS - Nền tảng lập trình Web', en: 'HTML & CSS - Web Development Foundations' },
     slug: 'html-css-nen-tang-lap-trinh-web',
-    thumbnail: 'uploads/1781359580433-f87d83865e3f.png',
+    thumbnail: 'uploads/1781359466364-dda1e38f8dbf.png',
     shortDescription: {
       vi: 'Khóa học miễn phí dành cho người mới bắt đầu học lập trình web',
       en: 'Free course for absolute beginners starting with web development'
@@ -287,7 +287,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'SQL & PostgreSQL - Cơ sở dữ liệu quan hệ', en: 'SQL & PostgreSQL - Relational Databases' },
     slug: 'sql-postgresql-co-so-du-lieu',
-    thumbnail: 'uploads/1781359626134-0cf9a7f0b013.png',
+    thumbnail: 'uploads/1781359437751-9b0ae98fa82c.jpeg',
     shortDescription: {
       vi: 'Thành thạo SQL, thiết kế database và tối ưu query với PostgreSQL',
       en: 'Master SQL, design databases, and optimize queries with PostgreSQL'
@@ -323,7 +323,7 @@ const buildCourses = (catMap) => [
   {
     title: { vi: 'JavaScript ES6+ - Nâng cao kỹ năng JS', en: 'JavaScript ES6+ - Advanced JS Skills' },
     slug: 'javascript-es6-nang-cao',
-    thumbnail: 'uploads/1781359664920-1051be6fc59a.webp',
+    thumbnail: 'uploads/1781359580433-f87d83865e3f.png',
     shortDescription: {
       vi: 'Nắm vững JavaScript hiện đại: Async/Await, Closure, Prototype, Design Patterns',
       en: 'Master modern JavaScript: Async/Await, Closures, Prototypes, Design Patterns'

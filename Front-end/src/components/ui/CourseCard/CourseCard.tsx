@@ -27,7 +27,8 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { addToCart } = useCartStore();
-  const { student } = useAuthStore();
+  const { student, isEnrolled } = useAuthStore();
+  const owned = !!student && isEnrolled(course._id);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [hovered, setHovered]       = useState(false);
 
@@ -70,7 +71,10 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
               {t('courses.featured_badge')}
             </div>
           )}
-          {course.isFree && (
+          {owned && (
+            <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-bold text-white bg-emerald-500/90 shadow">✓ {t('courses.owned', 'Đã sở hữu')}</span>
+          )}
+          {course.isFree && !owned && (
             <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500 text-white">
               {t('courses.free')}
             </div>
@@ -138,6 +142,11 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
             )}
           </div>
           <div className="flex gap-2">
+            {owned ? (
+              <button className="btn btn-primary text-sm px-4 py-2" onClick={(e) => { e.stopPropagation(); navigate(`/learn/${course.slug}`); }}>
+                ▶ {t('courseDetail.go_learn', 'Vào học ngay')}
+              </button>
+            ) : (<>
             {student && (
               <button
                 onClick={(e) => {
@@ -153,6 +162,7 @@ const CourseCard: React.FC<Props> = memo(({ course }) => {
             <button className="btn btn-primary text-sm px-4 py-2" onClick={(e) => { e.stopPropagation(); setEnrollOpen(true); }}>
               {t('courses.enroll_now')}
             </button>
+            </>)}
           </div>
         </div>
       </div>

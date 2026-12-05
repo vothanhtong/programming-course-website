@@ -41,6 +41,24 @@ axiosClient.interceptors.request.use((config) => {
   return config;
 });
 
+// Các API xác thực: lỗi 401 ở đây là lỗi nghiệp vụ (sai mật khẩu, token reset hết hạn...),
+// KHÔNG phải access token hết hạn → không được gọi /refresh.
+const NO_REFRESH_URLS = [
+  API_ROUTES.AUTH.LOGIN, API_ROUTES.AUTH.REGISTER, API_ROUTES.AUTH.REFRESH, API_ROUTES.AUTH.LOGOUT,
+  API_ROUTES.AUTH.FORGOT_PASSWORD, API_ROUTES.AUTH.RESET_PASSWORD, API_ROUTES.AUTH.CHANGE_PASSWORD,
+];
+
+// Single-flight: nhiều request cùng hết hạn chỉ gọi /refresh MỘT lần
+let refreshPromise: Promise<string> | null = null;
+const refreshAccessToken = (): Promise<string> => {
+  if (!refreshPromise) {
+    refreshPromise = (axiosClient.post(API_ROUTES.AUTH.REFRESH) as Promise<any>)
+      .then((res) => { setAccessToken(res.token); return res.token as string; })
+      .finally(() => { refreshPromise = null; });
+  }
+  return refreshPromise;
+};
+
 axiosClient.interceptors.response.use(
   (response) => response.data,
   async (error) => {
@@ -49,44 +67,24 @@ axiosClient.interceptors.response.use(
       return Promise.reject({ message: 'Không thể kết nối đến server. Vui lòng thử lại.' });
     }
 
-    const originalRequest = error.config;
+    const originalRequest = error.config || {};
+    const url: string = originalRequest.url || '';
+    const canRefresh = error.response.status === 401
+      && !originalRequest._retry
+      && !NO_REFRESH_URLS.some((u) => url.startsWith(u));
 
-    if (error.response.status === 401 && originalRequest.url !== API_ROUTES.AUTH.REFRESH) {
-      if (!originalRequest._retry) {
-        originalRequest._retry = true;
-        try {
-          const res = await axiosClient.post(API_ROUTES.AUTH.REFRESH) as any;
-          setAccessToken(res.token);
-          originalRequest.headers.Authorization = `Bearer ${res.token}`;
-          return axiosClient(originalRequest);
-        } catch (refreshError) {
-          setAccessToken(null);
-          const currentPath = window.location.pathname;
-          if (currentPath !== '/login' && currentPath !== '/register') {
-            window.dispatchEvent(
-              new CustomEvent('auth:unauthorized', {
-                detail: { redirectTo: `/login?redirect=${encodeURIComponent(currentPath)}` },
-              })
-            );
-          }
-          return Promise.reject(refreshError);
-        }
-      }
-    }
-
-    // BUG-13 FIX: Thay window.location.href (hard reload) bằng CustomEvent
-    // App.tsx lắng nghe event này và dùng React Router navigate() để redirect
-    // → Giữ nguyên SPA experience, không mất React state
-    if (error.response.status === 401 && originalRequest.url === API_ROUTES.AUTH.REFRESH) {
-      setAccessToken(null);
-
-      const currentPath = window.location.pathname;
-      if (currentPath !== '/login' && currentPath !== '/register') {
-        window.dispatchEvent(
-          new CustomEvent('auth:unauthorized', {
-            detail: { redirectTo: `/login?redirect=${encodeURIComponent(currentPath)}` },
-          })
-        );
+    if (canRefresh) {
+      originalRequest._retry = true;
+      const hadSession = !!accessToken;
+      try {
+        const token = await refreshAccessToken();
+        originalRequest.headers.Authorization = `Bearer ${token}`;
+        return axiosClient(originalRequest);
+      } catch {
+        setAccessToken(null);
+        // Phiên đăng nhập hết hạn giữa chừng → báo App xóa trạng thái đăng nhập.
+        // Không tự chuyển trang: trang công khai vẫn xem được, trang riêng tư tự chuyển về /login.
+        if (hadSession) window.dispatchEvent(new CustomEvent('auth:session-expired'));
       }
     }
 

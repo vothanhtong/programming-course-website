@@ -8,6 +8,7 @@ import Navbar from '../../components/layout/Navbar/Navbar';
 import Footer from '../../components/layout/Footer/Footer';
 import { getImageUrl } from '../../utils';
 import { useTranslation } from 'react-i18next';
+import { isValidPhone } from '../../utils';
 import { useTheme } from '../../contexts/ThemeContext';
 
 type Tab = 'profile' | 'courses' | 'messages' | 'password';
@@ -143,7 +144,9 @@ const ProfilePage: React.FC = () => {
 
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    setProfileLoading(true); setProfileMsg('');
+    setProfileMsg('');
+    if (!isValidPhone(profileForm.phone)) { setProfileMsg(t('common.phone_invalid', 'Số điện thoại không hợp lệ (9–15 chữ số)')); return; }
+    setProfileLoading(true);
     try {
       await updateProfile(profileForm);
       setProfileMsg(t('profile.update_success'));
@@ -471,7 +474,7 @@ const ProfilePage: React.FC = () => {
                     {pwError && <Alert msg={pwError} />}
                     {pwMsg   && <Alert msg={pwMsg} />}
                     <button type="submit" disabled={pwLoading} className="btn btn-primary px-8">
-                      {pwLoading ? t('profile.changing') : t('profile.tab_password')}
+                      {pwLoading ? t('profile.changing') : t('profile.submit_change_password', 'Đổi mật khẩu')}
                     </button>
                   </form>
                 </div>

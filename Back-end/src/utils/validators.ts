@@ -6,6 +6,18 @@ import mongoose from 'mongoose';
 
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const URL_REGEX   = /^https?:\/\/.+/i;
+/** SĐT: 9–15 chữ số, cho phép +, khoảng trắng, dấu chấm, gạch ngang, ngoặc. VD: 0912 345 678, +84 912-345-678 */
+export const PHONE_REGEX = /^\+?[\d\s.\-()]{9,20}$/;
+
+/** SĐT để trống = hợp lệ (field không bắt buộc) */
+export const isValidPhone = (val: unknown): boolean => {
+  if (val === undefined || val === null || val === '') return true;
+  if (typeof val !== 'string') return false;
+  const v = val.trim();
+  if (!v) return true;
+  const digits = v.replace(/\D/g, '');
+  return PHONE_REGEX.test(v) && digits.length >= 9 && digits.length <= 15;
+};
 
 export const VALID_LEVELS        = ['beginner', 'intermediate', 'advanced'] as const;
 export const VALID_PAYMENT_STATUSES = ['pending', 'paid', 'failed', 'refunded'] as const;

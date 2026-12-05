@@ -36,6 +36,14 @@ export const formatDuration = (minutes: number): string => {
  * @param price - Price in VND
  * @returns Formatted price string (e.g., "1.000.000đ")
  */
+/** SĐT hợp lệ: 9–15 chữ số, cho phép +, khoảng trắng, . - ( ). Để trống = hợp lệ. Khớp với backend. */
+export const isValidPhone = (val?: string | null): boolean => {
+  const v = (val || '').trim();
+  if (!v) return true;
+  const digits = v.replace(/\D/g, '');
+  return /^\+?[\d\s.\-()]{9,20}$/.test(v) && digits.length >= 9 && digits.length <= 15;
+};
+
 export const formatPrice = (price: number): string => {
   return `${price.toLocaleString('vi-VN')}đ`;
 };

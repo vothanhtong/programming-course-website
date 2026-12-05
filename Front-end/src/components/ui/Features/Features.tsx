@@ -14,8 +14,8 @@ const Features: React.FC = () => {
   
   const features: Feature[] = [
     { icon: '🎯', title: t('features.f1_title'), desc: t('features.f1_desc'), color: '#3b82f6', glow: 'rgba(59,130,246,0.2)' },
-    { icon: '💻', title: t('features.f2_title'), desc: t('features.f2_desc'), color: '#06b6d4', glow: 'rgba(6,182,212,0.2)' },
-    { icon: '👨‍🏫', title: t('features.f3_title'), desc: t('features.f3_desc'), color: '#8b5cf6', glow: 'rgba(139,92,246,0.2)' },
+    { icon: '👨‍🏫', title: t('features.f2_title'), desc: t('features.f2_desc'), color: '#06b6d4', glow: 'rgba(6,182,212,0.2)' },
+    { icon: '💬', title: t('features.f3_title'), desc: t('features.f3_desc'), color: '#8b5cf6', glow: 'rgba(139,92,246,0.2)' },
     { icon: '🥇', title: t('features.f5_title'), desc: t('features.f5_desc'), color: '#f97316', glow: 'rgba(249,115,22,0.2)' },
     { icon: '🏆', title: t('features.f4_title'), desc: t('features.f4_desc'), color: '#C9A84C', glow: 'rgba(201,168,76,0.2)' },
   ];

@@ -15,7 +15,13 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
-  const { items, removeFromCart, clearCart } = useCartStore();
+  const { items, removeFromCart, clearCart, removeOwned } = useCartStore();
+  const isEnrolled = useAuthStore((s) => s.isEnrolled);
+
+  // Khóa đã mua/đăng ký thì tự rời khỏi giỏ
+  useEffect(() => {
+    if (student) removeOwned(isEnrolled);
+  }, [student, items.length, removeOwned, isEnrolled]);
   
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

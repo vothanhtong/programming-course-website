@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { Routes, Route, useNavigate, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import FloatingContact from './components/ui/FloatingContact/FloatingContact';
 import { useAuthStore } from './store/useAuthStore';
 import { useTranslation } from 'react-i18next';
@@ -44,7 +44,6 @@ const PageLoader: React.FC = () => (
 
 const App: React.FC = () => {
   const checkAuth = useAuthStore((state) => state.checkAuth);
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const { i18n } = useTranslation();
   const [isTranslating, setIsTranslating] = useState(false);
@@ -86,16 +85,13 @@ const App: React.FC = () => {
     checkAuth();
   }, [checkAuth]);
 
-  // BUG-13 FIX: Lắng nghe CustomEvent 'auth:unauthorized' từ axiosClient
-  // Dùng React Router navigate() thay vì window.location.href — giữ SPA experience
+  // Phiên đăng nhập hết hạn (refresh token hỏng) → xóa trạng thái đăng nhập.
+  // Các trang riêng tư (RequireStudent, Hồ sơ, Khóa học của tôi) sẽ tự chuyển về /login.
   useEffect(() => {
-    const handleUnauthorized = (e: Event) => {
-      const detail = (e as CustomEvent<{ redirectTo: string }>).detail;
-      navigate(detail.redirectTo, { replace: true });
-    };
-    window.addEventListener('auth:unauthorized', handleUnauthorized);
-    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
-  }, [navigate]);
+    const handleExpired = () => useAuthStore.setState({ student: null, wishlist: [] });
+    window.addEventListener('auth:session-expired', handleExpired);
+    return () => window.removeEventListener('auth:session-expired', handleExpired);
+  }, []);
 
   return (
     <>

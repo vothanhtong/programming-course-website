@@ -33,11 +33,20 @@ export const postReview = async (req: Request, res: Response, next: NextFunction
     if (isNaN(ratingNum) || ratingNum < 1 || ratingNum > 5) {
       res.status(400).json({ message: 'Rating phải từ 1 đến 5' }); return;
     }
+    const text = sanitizeStr(comment || '', 1000);
+    if (text.length < 10) {
+      res.status(400).json({ message: 'Nội dung đánh giá cần ít nhất 10 ký tự' }); return;
+    }
     const studentId = requireStudent(req, res);
     if (!studentId) return;
 
-    await learningService.upsertReview(studentId, courseId, ratingNum, sanitizeStr(comment || '', 1000));
-    res.status(201).json({ message: 'Cảm ơn bạn đã đánh giá! Đánh giá sẽ hiển thị sau khi được duyệt.' });
+    const { updated } = await learningService.upsertReview(studentId, courseId, ratingNum, text);
+    res.status(updated ? 200 : 201).json({
+      updated,
+      message: updated
+        ? 'Đã cập nhật đánh giá của bạn. Đánh giá sẽ hiển thị lại sau khi được duyệt.'
+        : 'Cảm ơn bạn đã đánh giá! Đánh giá sẽ hiển thị sau khi được duyệt.',
+    });
   } catch (err) { next(err); }
 };
 

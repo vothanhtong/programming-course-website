@@ -206,7 +206,7 @@ export const learningService = {
     const student = await StudentModel.findById(studentId).select('fullName avatar').lean();
     if (!student) throw httpError(404, 'Học viên không tồn tại');
 
-    const review = await ReviewModel.findOneAndUpdate(
+    const previous = await ReviewModel.findOneAndUpdate(
       { courseId, studentId },
       {
         courseId, studentId, rating, comment,
@@ -214,9 +214,12 @@ export const learningService = {
         studentAvatar: student.avatar || '',
         isApproved: false,
       },
-      { new: true, upsert: true, setDefaultsOnInsert: true }
-    );
-    await recalcCourseRating(courseId);
-    return review;
+      { new: false, upsert: true, setDefaultsOnInsert: true }
+    ).lean();
+    // Chỉ tính lại điểm khi một đánh giá ĐÃ DUYỆT bị sửa (nó quay về trạng thái chờ duyệt).
+    // Đánh giá mới chưa duyệt không ảnh hưởng điểm hiển thị.
+    if (previous?.isApproved) await recalcCourseRating(courseId);
+    const review = await ReviewModel.findOne({ courseId, studentId }).lean();
+    return { review, updated: !!previous };
   },
 };

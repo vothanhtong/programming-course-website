@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -33,7 +34,8 @@ interface BadgeConfig {
   delay: string;
   color: string;
   border: string;
-  textColor: string;
+  /** Màu chữ: đậm ở giao diện sáng, sáng ở giao diện tối (đảm bảo tương phản) */
+  textClass: string;
 }
 
 const badges: BadgeConfig[] = [
@@ -43,7 +45,7 @@ const badges: BadgeConfig[] = [
     delay: '0s',
     color: 'rgba(16,185,129,0.15)',
     border: 'rgba(16,185,129,0.3)',
-    textColor: '#34d399',
+    textClass: 'text-emerald-700 dark:text-emerald-400',
   },
   {
     tKey: 'hero.badge_certificate',
@@ -51,7 +53,7 @@ const badges: BadgeConfig[] = [
     delay: '1.5s',
     color: 'rgba(139,92,246,0.15)',
     border: 'rgba(139,92,246,0.3)',
-    textColor: '#a78bfa',
+    textClass: 'text-violet-700 dark:text-violet-400',
   },
   {
     tKey: 'hero.badge_job_support',
@@ -59,7 +61,7 @@ const badges: BadgeConfig[] = [
     delay: '3s',
     color: 'rgba(59,130,246,0.15)',
     border: 'rgba(59,130,246,0.3)',
-    textColor: '#60a5fa',
+    textClass: 'text-blue-700 dark:text-blue-400',
   },
 ];
 
@@ -82,6 +84,7 @@ const statValueStyle: React.CSSProperties = {
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const scrollTo = useCallback((id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -158,8 +161,8 @@ const Hero: React.FC = () => {
               <button className="btn btn-primary btn-lg" onClick={() => scrollTo('courses')}>
                 🎯 {t('hero.start_learning')}
               </button>
-              <button className="btn btn-outline-light btn-lg" onClick={() => scrollTo('about')}>
-                ▶ {t('hero.view_roadmap')}
+              <button className="btn btn-outline-light btn-lg" onClick={() => navigate('/courses')}>
+                ▶ {t('hero.view_all_courses', 'Xem tất cả khóa học')}
               </button>
             </div>
 
@@ -170,9 +173,9 @@ const Hero: React.FC = () => {
             >
               {[
                 { value: '10,000+', label: t('hero.students') },
-                { value: '50+',     label: t('hero.lessons') },
-                { value: '4.9★',    label: t('hero.rating') },
-                { value: '95%',     label: 'Satisfaction' },
+                { value: '60+',     label: t('hero.lessons') },
+                { value: '4.8★',    label: t('hero.rating') },
+                { value: '95%',     label: t('hero.satisfaction', 'Hài lòng') },
               ].map((s) => (
                 <div key={s.label}>
                   <div className="text-2xl font-extrabold" style={statValueStyle}>
@@ -254,12 +257,11 @@ const Hero: React.FC = () => {
             {badges.map((badge) => (
               <div
                 key={badge.tKey}
-                className="absolute px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap animate-bounce"
+                className={`absolute px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap animate-bounce bg-white/90 dark:bg-transparent shadow-sm dark:shadow-none ${badge.textClass}`}
                 style={{
                   ...badge.pos,
-                  background: badge.color,
+                  backgroundImage: `linear-gradient(${badge.color}, ${badge.color})`,
                   border: `1px solid ${badge.border}`,
-                  color: badge.textColor,
                   backdropFilter: 'blur(8px)',
                   animationDelay: badge.delay,
                   animationDuration: '3s',

@@ -29,6 +29,10 @@ export const ReviewForm: React.FC<FormProps> = ({ courseId, existing, onSubmitte
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (comment.trim().length < 10) {
+      setResult({ ok: false, msg: t('reviews.min_length', 'Nội dung đánh giá cần ít nhất 10 ký tự') });
+      return;
+    }
     setLoading(true);
     setResult(null);
     try {
@@ -68,6 +72,8 @@ export const ReviewForm: React.FC<FormProps> = ({ courseId, existing, onSubmitte
       <textarea
         className="form-input min-h-[110px]"
         maxLength={1000}
+        minLength={10}
+        required
         value={comment}
         onChange={e => setComment(e.target.value)}
         placeholder={t('reviews.placeholder', 'Chia sẻ cảm nhận của bạn về khóa học...')}

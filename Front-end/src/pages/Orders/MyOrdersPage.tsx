@@ -78,6 +78,7 @@ const OrdersContent: React.FC = () => {
                 <span>#{o._id.slice(-8).toUpperCase()}</span>
                 <span>{new Date(o.createdAt).toLocaleString(locale)}</span>
                 <span>{o.amount > 0 ? formatPrice(o.amount) : t('courses.free', 'Miễn phí')}</span>
+                <span>{({ bank_transfer: t('enroll.bank_transfer', 'Chuyển khoản'), vnpay: 'VNPay', momo: 'MoMo', free: t('courses.free', 'Miễn phí'), granted: t('orders.granted', 'Được cấp') } as Record<string, string>)[o.paymentMethod] || o.paymentMethod}</span>
               </div>
             </div>
             <div className="flex items-center gap-3 sm:flex-col sm:items-end">
@@ -85,7 +86,10 @@ const OrdersContent: React.FC = () => {
               {o.paymentStatus === 'paid' && course && (
                 <Link to={`/learn/${course.slug}`} className="text-sm font-semibold text-blue-600 dark:text-blue-400">{t('orders.start_learning', 'Vào học')} →</Link>
               )}
-              {(o.paymentStatus === 'pending' || o.paymentStatus === 'failed') && course && (
+              {o.paymentStatus === 'pending' && o.paymentMethod === 'bank_transfer' && (
+                <span className="text-xs text-slate-500">{t('orders.awaiting_transfer', 'Chờ xác nhận chuyển khoản')}</span>
+              )}
+              {(o.paymentStatus === 'pending' || o.paymentStatus === 'failed') && ['vnpay', 'momo'].includes(o.paymentMethod) && course && (
                 <button onClick={() => payNow(o._id)} disabled={paying === o._id} className="btn btn-primary !py-1.5 !px-4 !text-sm">
                   {paying === o._id ? '...' : t('orders.pay_now', 'Thanh toán')}
                 </button>

@@ -10,6 +10,7 @@ export interface IEnrollment extends Document {
   paymentMethod: PaymentMethod;
   amount: number;
   note: string;
+  paymentNonce?: string | null;
   createdAt: Date;
 }
 
@@ -23,6 +24,8 @@ const enrollmentSchema = new Schema<IEnrollment>(
     paymentMethod: { type: String, enum: ['bank_transfer', 'momo', 'vnpay', 'free', 'granted', 'other'], default: 'other' },
     amount:        { type: Number, default: 0, min: 0 },
     note:          { type: String, default: '' },
+    // Nonce của phiên thanh toán hiện hành — token chỉ hợp lệ khi nonce khớp, dùng 1 lần
+    paymentNonce:  { type: String, default: null, select: false },
   },
   { timestamps: true }
 );
