@@ -4,6 +4,7 @@ import {
   Select, Switch, Typography, Popconfirm, message, Card, Row, Col, Tooltip, Tabs,
 } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined, BookOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
 import adminApi from '../api/adminApi';
 import ImageUploader from '../components/ImageUploader/ImageUploader';
 import { getImageUrl } from '../../utils';
@@ -16,6 +17,7 @@ const levelMap = { beginner: 'Cơ bản', intermediate: 'Trung cấp', advanced:
 const levelColor = { beginner: 'green', intermediate: 'blue', advanced: 'red' };
 
 const Courses = () => {
+  const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [total, setTotal] = useState(0);
@@ -184,6 +186,9 @@ const Courses = () => {
           <Tooltip title="Chỉnh sửa">
             <Button icon={<EditOutlined />} size="small" onClick={() => openEdit(record)} />
           </Tooltip>
+          <Tooltip title="Quản lý bài học">
+            <Button icon={<BookOutlined />} size="small" onClick={() => navigate(`/admin/lessons?courseId=${record._id}`)} />
+          </Tooltip>
           <Popconfirm
             title="Xóa khóa học này?"
             description="Tất cả bài học và đánh giá liên quan cũng sẽ bị xóa."
@@ -197,7 +202,7 @@ const Courses = () => {
         </Space>
       ),
     },
-  ], [page]);
+  ], [page, navigate]);
 
   return (
     <div>

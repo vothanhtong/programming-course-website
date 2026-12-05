@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import courseApi from '../../api/courseApi';
-import type { Course, Lesson, Review, ReviewFormData } from '../../types';
+import type { Course, Lesson, Review } from '../../types';
 import EnrollModal from '../../components/ui/EnrollModal/EnrollModal';
 import CourseDetailSkeleton from '../../components/common/Skeleton/CourseDetailSkeleton';
 import NotFoundPage from '../NotFound/NotFoundPage';
@@ -11,6 +11,9 @@ import QuizTab from '../../components/ui/Quiz/QuizTab';
 import { useTheme } from '../../contexts/ThemeContext';
 import { getImageUrl } from '../../utils';
 import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '../../store/useAuthStore';
+import WishlistButton from '../../components/ui/WishlistButton/WishlistButton';
+import { ReviewForm, ReviewList } from '../../components/ui/Reviews/Reviews';
 
 const levelColorDark: Record<string, string> = {
   beginner: 'bg-green-950/40 text-green-400 border border-green-800/30',
@@ -43,10 +46,7 @@ const CourseDetail: React.FC = () => {
   const [notFound, setNotFound] = useState(false);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [activeTab, setActiveTab]   = useState<'overview' | 'lessons' | 'quizzes' | 'reviews'>('overview');
-  const [reviewForm, setReviewForm] = useState<ReviewFormData>({ courseId: '', studentName: '', rating: 5, comment: '' });
-  const [reviewSent, setReviewSent]       = useState(false);
-  const [reviewLoading, setReviewLoading] = useState(false);
-  const [reviewError, setReviewError]     = useState('');
+  const { student, isEnrolled: ownsCourse } = useAuthStore();
   const [expandedLessons, setExpandedLessons] = useState(false);
 
   useEffect(() => {
@@ -58,29 +58,11 @@ const CourseDetail: React.FC = () => {
         setCourse(res.course);
         setLessons(res.lessons);
         setReviews(res.reviews);
-        setReviewForm(f => ({ ...f, courseId: res.course._id }));
+        document.title = `${res.course.title} | Khóa Học Lập Trình`;
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [slug, i18n.language]);
-
-  const handleReviewSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!reviewForm.studentName.trim()) return;
-    setReviewLoading(true);
-    setReviewError('');
-    try {
-      await courseApi.postReview(reviewForm);
-      setReviewSent(true);
-      // Reload reviews để hiển thị thông báo chờ duyệt
-      const res = await courseApi.getCourseDetail(slug!);
-      setReviews(res.reviews);
-    } catch (err: any) {
-      setReviewError(err?.message || 'Gửi đánh giá thất bại. Vui lòng thử lại.');
-    } finally {
-      setReviewLoading(false);
-    }
-  };
 
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -108,6 +90,10 @@ const CourseDetail: React.FC = () => {
   const displayedLessons = expandedLessons ? lessons : lessons.slice(0, 5);
   const totalDuration    = lessons.reduce((s, l) => s + l.duration, 0);
   const lcMap = isDark ? levelColorDark : levelColorLight;
+  const enrolled = !!student && ownsCourse(course._id);
+  const firstFree = lessons.find(l => l.isFree);
+  const goLearn = (lessonId?: string) => navigate(`/learn/${course.slug}${lessonId ? `?lesson=${lessonId}` : ''}`);
+  const instructorName = typeof course.instructor?.name === 'string' ? course.instructor.name : '';
   const lcClass = lcMap[course.level];
 
   const levelMap: Record<string, string> = {
@@ -204,7 +190,23 @@ const CourseDetail: React.FC = () => {
                      <div className={`text-3xl font-extrabold mb-4 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
                        {course.isFree ? <span className={isDark ? 'text-green-400' : 'text-green-600'}>{t('courses.free', 'Miễn phí')}</span> : `${price.toLocaleString('vi-VN')}đ`}
                      </div>
-                     <button onClick={() => setEnrollOpen(true)} className="btn btn-primary w-full mb-3 py-3 text-base font-semibold">{t('courses.enroll_now', 'Đăng ký ngay')}</button>
+                     {enrolled ? (
+                       <button onClick={() => goLearn()} className="btn btn-primary w-full mb-3 py-3 text-base font-semibold">▶ {t('courseDetail.go_learn', 'Vào học ngay')}</button>
+                     ) : (
+                       <>
+                         <button onClick={() => setEnrollOpen(true)} className="btn btn-primary w-full mb-3 py-3 text-base font-semibold">{t('courses.enroll_now', 'Đăng ký ngay')}</button>
+                         {firstFree && (
+                           <button onClick={() => goLearn(firstFree._id)} className="btn btn-outline w-full mb-3">👀 {t('courseDetail.free_preview', 'Học thử miễn phí')}</button>
+                         )}
+                       </>
+                     )}
+                     <WishlistButton courseId={course._id} variant="full" />
+                     <ul className={`mt-5 space-y-2 text-sm list-none ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                       <li>📚 {course.totalLessons} {t('courses.lessons', 'bài học')}</li>
+                       {totalDuration > 0 && <li>⏱ {formatDuration(totalDuration)}</li>}
+                       <li>♾️ {t('courseDetail.lifetime', 'Truy cập trọn đời')}</li>
+                       <li>🎓 {t('courseDetail.certificate', 'Chứng chỉ hoàn thành')}</li>
+                     </ul>
                    </div>
                  </div>
                </div>
@@ -222,20 +224,28 @@ const CourseDetail: React.FC = () => {
           <div className={`text-xl font-extrabold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
             {course.isFree ? <span className={isDark ? 'text-green-400' : 'text-green-600'}>{t('courses.free', 'Miễn phí')}</span> : `${price.toLocaleString('vi-VN')}đ`}
           </div>
-          <button onClick={() => setEnrollOpen(true)} className="btn btn-primary px-6 py-2.5 text-sm flex-shrink-0">{t('courses.enroll_now', 'Đăng ký ngay')}</button>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <WishlistButton courseId={course._id} />
+            {enrolled
+              ? <button onClick={() => goLearn()} className="btn btn-primary px-6 py-2.5 text-sm">▶ {t('courseDetail.go_learn', 'Vào học ngay')}</button>
+              : <button onClick={() => setEnrollOpen(true)} className="btn btn-primary px-6 py-2.5 text-sm">{t('courses.enroll_now', 'Đăng ký ngay')}</button>}
+          </div>
         </div>
 
         <div className={`border-b sticky top-16 z-30 transition-colors ${isDark ? 'border-[rgba(59,130,246,0.15)] bg-slate-900/90 backdrop-blur-md' : 'border-slate-200 bg-white/90 backdrop-blur-md'}`}>
           <div className="container">
-            <div className="flex gap-0">
-              {(['overview', 'lessons', 'quizzes'] as const).map(tab => (
+            <div className="flex gap-0 overflow-x-auto">
+              {(['overview', 'lessons', 'quizzes', 'reviews'] as const).map(tab => (
                 <button key={tab} onClick={() => setActiveTab(tab)}
-                  className={`px-6 py-4 text-sm font-semibold border-b-2 transition-all bg-transparent cursor-pointer ${
+                  className={`px-4 sm:px-6 py-4 text-sm font-semibold border-b-2 transition-all bg-transparent cursor-pointer whitespace-nowrap ${
                     activeTab === tab 
                       ? isDark ? 'border-blue-500 text-blue-400' : 'border-blue-600 text-blue-600' 
                       : isDark ? 'border-transparent text-slate-400 hover:text-slate-200' : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}>
-                  {tab === 'overview' ? t('courseDetail.overview', 'Tổng quan') : tab === 'lessons' ? `${t('courseDetail.lessons', 'Bài học')} (${lessons.length})` : t('courseDetail.quizzes', 'Trắc nghiệm')}
+                  {tab === 'overview' ? t('courseDetail.overview', 'Tổng quan')
+                    : tab === 'lessons' ? `${t('courseDetail.lessons', 'Bài học')} (${lessons.length})`
+                    : tab === 'quizzes' ? t('courseDetail.quizzes', 'Trắc nghiệm')
+                    : `${t('courseDetail.reviews', 'Đánh giá')} (${course.ratingCount})`}
                 </button>
               ))}
             </div>
@@ -257,10 +267,30 @@ const CourseDetail: React.FC = () => {
                   </div>
                 </div>
               )}
+              {course.requirements && course.requirements.length > 0 && (
+                <div>
+                  <h2 className={`text-lg font-bold mb-3 ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>{t('courseDetail.requirements', '📋 Yêu cầu')}</h2>
+                  <ul className={`list-disc pl-5 space-y-1 text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    {course.requirements.map((r, i) => <li key={i}>{r}</li>)}
+                  </ul>
+                </div>
+              )}
               {course.description && (
                 <div>
                   <h2 className={`text-lg font-bold mb-3 ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>{t('courseDetail.description', '📖 Mô tả khóa học')}</h2>
                   <p className={`leading-relaxed text-sm whitespace-pre-line ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{course.description}</p>
+                </div>
+              )}
+              {instructorName && (
+                <div className="glass-card p-5 flex gap-4 items-start">
+                  <div className="w-14 h-14 rounded-full overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xl font-bold flex items-center justify-center flex-shrink-0">
+                    {course.instructor.avatar ? <img src={getImageUrl(course.instructor.avatar)} alt={instructorName} className="w-full h-full object-cover" /> : instructorName[0]}
+                  </div>
+                  <div>
+                    <div className="text-xs uppercase tracking-wide text-slate-500">{t('courseDetail.instructor', 'Giảng viên')}</div>
+                    <div className={`font-bold text-lg ${isDark ? 'text-white' : 'text-slate-900'}`}>{instructorName}</div>
+                    {course.instructor.bio && <p className={`text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{course.instructor.bio}</p>}
+                  </div>
                 </div>
               )}
             </div>
@@ -270,16 +300,22 @@ const CourseDetail: React.FC = () => {
             <div className="max-w-3xl">
               <div className={`border rounded-2xl overflow-hidden transition-colors ${isDark ? 'border-[rgba(59,130,246,0.15)] bg-[rgba(15,23,42,0.4)]' : 'border-slate-200 bg-white'}`}>
                 {displayedLessons.map((lesson, i) => (
-                  <div key={lesson._id} className={`flex items-center gap-4 px-5 py-4 ${i < displayedLessons.length - 1 ? isDark ? 'border-b border-[rgba(59,130,246,0.08)]' : 'border-b border-slate-100' : ''}`}>
+                  <div key={lesson._id}
+                    role={lesson.isFree || enrolled ? 'button' : undefined}
+                    tabIndex={lesson.isFree || enrolled ? 0 : undefined}
+                    onClick={() => (lesson.isFree || enrolled) && goLearn(lesson._id)}
+                    onKeyDown={e => e.key === 'Enter' && (lesson.isFree || enrolled) && goLearn(lesson._id)}
+                    className={`flex items-center gap-4 px-5 py-4 ${lesson.isFree || enrolled ? 'cursor-pointer hover:bg-blue-500/5' : ''} ${i < displayedLessons.length - 1 ? isDark ? 'border-b border-[rgba(59,130,246,0.08)]' : 'border-b border-slate-100' : ''}`}>
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 border ${
                       lesson.isFree 
                         ? isDark ? 'bg-blue-950/60 text-blue-400 border-blue-800/30' : 'bg-blue-50 text-blue-600 border-blue-100' 
                         : isDark ? 'bg-slate-800/60 text-slate-500 border-slate-700/30' : 'bg-slate-50 text-slate-400 border-slate-200'
                     }`}>
-                      {lesson.isFree ? '▶' : '🔒'}
+                      {lesson.isFree || enrolled ? '▶' : '🔒'}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className={`text-sm font-medium truncate ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{lesson.order}. {lesson.title}</div>
+                      {lesson.isFree && !enrolled && <div className="text-xs font-semibold text-emerald-500">{t('learn.free_preview', 'Học thử')}</div>}
                     </div>
                     <div className={`text-xs flex-shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{formatDuration(lesson.duration)}</div>
                   </div>
@@ -300,6 +336,25 @@ const CourseDetail: React.FC = () => {
 
           {activeTab === 'quizzes' && (
             <QuizTab courseId={course._id} />
+          )}
+
+          {activeTab === 'reviews' && (
+            <div className="grid lg:grid-cols-5 gap-8 max-w-5xl">
+              <div className="lg:col-span-3">
+                <ReviewList reviews={reviews} rating={course.rating} ratingCount={course.ratingCount} />
+              </div>
+              <div className="lg:col-span-2">
+                {enrolled ? (
+                  <ReviewForm courseId={course._id} />
+                ) : (
+                  <div className="glass-card p-5 text-sm text-slate-500">
+                    {student
+                      ? t('reviews.enroll_to_review', 'Đăng ký khóa học để có thể viết đánh giá.')
+                      : t('reviews.login_to_review', 'Đăng nhập và đăng ký khóa học để viết đánh giá.')}
+                  </div>
+                )}
+              </div>
+            </div>
           )}
 
 

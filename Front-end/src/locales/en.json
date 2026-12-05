@@ -10,7 +10,10 @@
     "profile": "My Profile",
     "my_courses": "My Courses",
     "home": "Home",
-    "toggle_language": "Toggle Language"
+    "toggle_language": "Toggle Language",
+    "faq": "FAQ",
+    "orders": "Orders",
+    "wishlist": "Wishlist"
   },
   "logo": {
     "title": "Programming Course",
@@ -62,7 +65,10 @@
     "duration": {
       "minutes": "min",
       "hours": "hr"
-    }
+    },
+    "empty": "No courses in this category yet",
+    "search_placeholder": "Search courses...",
+    "tag": "Courses"
   },
   "cart": {
     "title": "Shopping Cart",
@@ -82,7 +88,14 @@
     "collapse": "▲ Collapse",
     "show_more": "▼ Show more {{count}} lessons",
     "completed": "Completed",
-    "reviews_tab": "Reviews"
+    "reviews_tab": "Reviews",
+    "certificate": "Certificate of completion",
+    "free_preview": "Free preview",
+    "go_learn": "Go to course",
+    "instructor": "Instructor",
+    "lifetime": "Lifetime access",
+    "requirements": "📋 Requirements",
+    "reviews": "Reviews"
   },
   "login": {
     "subtitle": "Welcome back!",
@@ -128,7 +141,12 @@
   "common": {
     "error_occurred": "An error occurred",
     "toggle_theme_light": "Switch to light theme",
-    "toggle_theme_dark": "Switch to dark theme"
+    "toggle_theme_dark": "Switch to dark theme",
+    "error": "Something went wrong",
+    "loading": "Loading...",
+    "next": "Next",
+    "prev": "Previous",
+    "sending": "Sending..."
   },
   "notFound": {
     "title": "Page Not Found",
@@ -193,7 +211,10 @@
       "start_now": "Start your learning journey today!"
     },
     "explore": "Explore Courses",
-    "error": "Unable to load courses. Please try again."
+    "error": "Unable to load courses. Please try again.",
+    "continue": "Continue",
+    "review_course": "Review",
+    "start": "Start learning"
   },
   "mockPayment": {
     "invalid_token": "Invalid token!",
@@ -205,7 +226,6 @@
     "failed_btn": "❌ Transaction FAILED / CANCELLED",
     "footer_note": "In production, this would be the VNPay QR scan screen."
   },
-
   "errorBoundary": {
     "title": "An error occurred",
     "desc": "The page encountered an unexpected error. Please try reloading or go back to the homepage.",
@@ -275,7 +295,12 @@
     "note_placeholder": "Questions or special requests...",
     "submit_loading": "Processing...",
     "submit": "Confirm Registration",
-    "email_auto_note": "Account email — cannot be changed to ensure course is assigned correctly"
+    "email_auto_note": "Account email — cannot be changed to ensure course is assigned correctly",
+    "error_email": "Please enter your email",
+    "error_email_invalid": "Invalid email",
+    "error_failed": "Enrollment failed, please try again",
+    "error_name": "Please enter your full name",
+    "other_payment": "Other"
   },
   "payment": {
     "success_title": "Payment Successful!",
@@ -324,7 +349,8 @@
     "subscribe_desc": "Get the latest news about courses and offers.",
     "email_placeholder": "Your email",
     "subscribe_btn": "Subscribe",
-    "copyright": "Copyright Programming Courses. All rights reserved."
+    "copyright": "Copyright Programming Courses. All rights reserved.",
+    "all_courses": "All courses"
   },
   "categories": {
     "lap-trinh-web": "Web Development",
@@ -335,5 +361,128 @@
     "co-so-du-lieu": "Databases",
     "lap-trinh-tre-em": "Coding for Kids",
     "ngon-ngu-khac": "Other Languages"
+  },
+  "catalog": {
+    "all_levels": "All levels",
+    "all_prices": "All prices",
+    "clear_filters": "Clear filters",
+    "empty_desc": "Try another keyword or remove some filters.",
+    "empty_title": "No matching courses found",
+    "error": "Could not load courses. Please try again.",
+    "free": "Free",
+    "level": "Level",
+    "paid": "Paid",
+    "price": "Price",
+    "result_count": "{{count}} courses",
+    "search": "Search",
+    "search_placeholder": "Search by course name, technology...",
+    "sort": "Sort",
+    "sort_newest": "Newest",
+    "sort_popular": "Most popular",
+    "sort_price_asc": "Price: low to high",
+    "sort_price_desc": "Price: high to low",
+    "sort_rating": "Highest rated",
+    "subtitle": "Find the right course for your goals",
+    "title": "All courses"
+  },
+  "certificate": {
+    "code": "Certificate ID",
+    "completed_course": "has successfully completed the course",
+    "copied": "Link copied",
+    "date": "Completion date",
+    "heading": "Certificate of completion",
+    "instructor": "Instructor",
+    "invalid": "Invalid certificate",
+    "not_found": "Certificate not found",
+    "presented_to": "This certifies that",
+    "print": "Print / Save PDF",
+    "share": "Copy link",
+    "title": "Certificate of completion",
+    "verify_at": "Verify at"
+  },
+  "error": {
+    "forbidden": {
+      "desc": "You do not have permission to view this page.",
+      "subDesc": "Please contact an administrator if you think this is a mistake.",
+      "title": "Access denied"
+    },
+    "server": {
+      "desc": "Something went wrong on our side.",
+      "retry": "Reload page",
+      "subDesc": "Please try again in a few minutes.",
+      "title": "Server error"
+    },
+    "unauthorized": {
+      "desc": "Please log in to access this page.",
+      "login": "Log in now",
+      "subDesc": "If you don't have an account yet, please sign up.",
+      "title": "Login required"
+    }
+  },
+  "learn": {
+    "back": "Back",
+    "certificate": "Certificate",
+    "completed": "Completed",
+    "course_completed": "🎉 Congratulations! You have completed the course.",
+    "curriculum": "Course content",
+    "done_desc": "Get your certificate and share your achievement.",
+    "done_title": "You completed the course!",
+    "free_preview": "Preview",
+    "lesson_n": "Lesson {{n}}/{{total}}",
+    "lessons": "Lessons",
+    "locked_desc": "Enroll in the course to unlock all content.",
+    "locked_login": "Log in or enroll to continue.",
+    "locked_title": "This lesson is for enrolled students",
+    "mark_complete": "Mark as complete",
+    "marked": "Marked as complete",
+    "next": "Next lesson",
+    "no_description": "This lesson has no description.",
+    "no_lessons": "This course has no lessons yet.",
+    "no_resources": "No attachments for this lesson.",
+    "prev": "Previous lesson",
+    "preview_mode": "You are previewing. Enroll to unlock all lessons.",
+    "progress": "Progress",
+    "tab_overview": "Lesson notes",
+    "tab_resources": "Resources",
+    "tab_review": "Review course",
+    "view_certificate": "View certificate"
+  },
+  "orders": {
+    "course_removed": "Course no longer available",
+    "empty": "You have no enrollments yet",
+    "error": "Could not load your orders",
+    "pay_now": "Pay now",
+    "start_learning": "Start learning",
+    "status": {
+      "failed": "Failed",
+      "paid": "Paid",
+      "pending": "Awaiting payment",
+      "refunded": "Refunded"
+    },
+    "subtitle": "Track your enrolled courses and payment status",
+    "title": "Order history"
+  },
+  "reviews": {
+    "empty": "No reviews for this course yet.",
+    "enroll_to_review": "Enroll in this course to write a review.",
+    "login_to_review": "Log in and enroll to write a review.",
+    "pending": "Your review is awaiting approval",
+    "placeholder": "Share your thoughts about this course...",
+    "rating": "Rating",
+    "submit": "Submit review",
+    "update_title": "Update your review",
+    "write_title": "Write a review"
+  },
+  "wishlist": {
+    "add": "Add to wishlist",
+    "added": "Added to wishlist",
+    "empty_desc": "Tap ♡ on a course to save it for later.",
+    "empty_title": "Your wishlist is empty",
+    "error": "Could not load your wishlist.",
+    "login_required": "Please log in to save courses to your wishlist",
+    "remove": "Remove from wishlist",
+    "removed": "Removed from wishlist",
+    "subtitle": "Courses you saved for later",
+    "title": "Wishlist"
   }
 }

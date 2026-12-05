@@ -4,7 +4,7 @@ import {
   DashboardOutlined, BookOutlined, TeamOutlined,
   StarOutlined, TagsOutlined, UserOutlined,
   LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined,
-  UsergroupAddOutlined, SettingOutlined, MessageOutlined, CheckSquareOutlined
+  UsergroupAddOutlined, SettingOutlined, MessageOutlined, CheckSquareOutlined, PlayCircleOutlined
 } from '@ant-design/icons';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -30,8 +30,10 @@ const DARK = {
 const menuItems = [
   { key: '/admin',            icon: <DashboardOutlined />,    label: 'Tổng quan' },
   { key: '/admin/courses',     icon: <BookOutlined />,         label: 'Khóa học' },
+  { key: '/admin/lessons',     icon: <PlayCircleOutlined />,   label: 'Bài học' },
   { key: '/admin/students',    icon: <UsergroupAddOutlined />, label: 'Học viên' },
   { key: '/admin/enrollments', icon: <TeamOutlined />,         label: 'Đăng ký' },
+  { key: '/admin/reviews',     icon: <StarOutlined />,         label: 'Đánh giá' },
   { key: '/admin/categories',  icon: <TagsOutlined />,         label: 'Danh mục' },
   { key: '/admin/quizzes',     icon: <CheckSquareOutlined />,  label: 'Trắc nghiệm' },
   { key: '/admin/messages',    icon: <MessageOutlined />,      label: 'Tin nhắn' },
@@ -97,6 +99,8 @@ const AdminLayout = () => {
       switch (item.key) {
         case '/admin': label = 'Dashboard'; break;
         case '/admin/courses': label = 'Courses'; break;
+        case '/admin/lessons': label = 'Lessons'; break;
+        case '/admin/reviews': label = 'Reviews'; break;
         case '/admin/students': label = 'Students'; break;
         case '/admin/enrollments': label = 'Enrollments'; break;
         case '/admin/categories': label = 'Categories'; break;

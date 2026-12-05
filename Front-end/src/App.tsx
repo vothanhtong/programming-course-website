@@ -20,6 +20,14 @@ const NotFoundPage      = lazy(() => import('./pages/NotFound/NotFoundPage'));
 const UnauthorizedPage  = lazy(() => import('./pages/NotFound/UnauthorizedPage'));
 const ForbiddenPage     = lazy(() => import('./pages/NotFound/ForbiddenPage'));
 const ServerErrorPage   = lazy(() => import('./pages/NotFound/ServerErrorPage'));
+const CoursesPage       = lazy(() => import('./pages/Courses/CoursesPage'));
+const LearnPage         = lazy(() => import('./pages/Learn/LearnPage'));
+const WishlistPage      = lazy(() => import('./pages/Wishlist/WishlistPage'));
+const MyOrdersPage      = lazy(() => import('./pages/Orders/MyOrdersPage'));
+const CertificatePage   = lazy(() => import('./pages/Certificate/CertificatePage'));
+const AboutPage         = lazy(() => import('./pages/Static/AboutPage'));
+const FaqPage           = lazy(() => import('./pages/Static/FaqPage'));
+const LegalPage         = lazy(() => import('./pages/Static/LegalPage'));
 
 // Admin Dashboard
 const AdminApp          = lazy(() => import('./admin/AdminApp'));
@@ -91,7 +99,7 @@ const App: React.FC = () => {
 
   return (
     <>
-    <FloatingContact />
+    {!pathname.startsWith('/learn/') && !pathname.startsWith('/admin') && <FloatingContact />}
     
     {isTranslating && (
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] transition-opacity duration-300 pointer-events-none">
@@ -112,7 +120,16 @@ const App: React.FC = () => {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password"  element={<ResetPasswordPage />} />
         <Route path="/profile"         element={<ProfilePage />} />
+        <Route path="/courses"         element={<CoursesPage />} />
         <Route path="/courses/:slug"   element={<CourseDetail />} />
+        <Route path="/learn/:slug"     element={<LearnPage />} />
+        <Route path="/wishlist"        element={<WishlistPage />} />
+        <Route path="/my-orders"       element={<MyOrdersPage />} />
+        <Route path="/certificate/:code" element={<CertificatePage />} />
+        <Route path="/about"           element={<AboutPage />} />
+        <Route path="/faq"             element={<FaqPage />} />
+        <Route path="/terms"           element={<LegalPage kind="terms" />} />
+        <Route path="/privacy"         element={<LegalPage kind="privacy" />} />
         <Route path="/dashboard"       element={<Navigate to="/my-courses" replace />} />
         <Route path="/my-courses"      element={<MyCoursesPage />} />
         <Route path="/mock-payment"    element={<MockPaymentGateway />} />

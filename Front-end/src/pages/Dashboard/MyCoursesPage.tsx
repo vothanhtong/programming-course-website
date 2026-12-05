@@ -22,13 +22,14 @@ export interface CourseWithProgress {
   completedLessons: number;
   totalLessons: number;
   isCompleted: boolean;
+  progressId?: string | null;
 }
 
 type Filter = 'all' | 'in-progress' | 'completed';
 
 // ── Extracted + memoized card — no longer re-created on every parent render ──
-const EnrolledCourseCard: React.FC<{ course: CourseWithProgress; onNavigate: (slug: string) => void }> = memo(
-  ({ course, onNavigate }) => {
+const EnrolledCourseCard: React.FC<{ course: CourseWithProgress; onNavigate: (slug: string) => void; onCertificate: (id: string) => void }> = memo(
+  ({ course, onNavigate, onCertificate }) => {
     const { t } = useTranslation();
     const { theme } = useTheme();
     const isDark = theme === 'dark';
@@ -101,6 +102,18 @@ const EnrolledCourseCard: React.FC<{ course: CourseWithProgress; onNavigate: (sl
                     : 'linear-gradient(90deg,#3b82f6,#60a5fa)',
                 }}
               />
+            </div>
+            <div className="mt-3 flex gap-2">
+              <span className="flex-1 text-center text-xs font-bold py-2 rounded-lg bg-blue-600 text-white">
+                {course.isCompleted ? t('myCourses.review_course', 'Ôn tập') : course.progressPercentage > 0 ? t('myCourses.continue', 'Tiếp tục học') : t('myCourses.start', 'Bắt đầu học')} →
+              </span>
+              {course.isCompleted && course.progressId && (
+                <button
+                  onClick={e => { e.stopPropagation(); onCertificate(course.progressId!); }}
+                  className="text-xs font-bold px-3 py-2 rounded-lg border-none cursor-pointer bg-amber-400 text-slate-900"
+                  title={t('learn.view_certificate', 'Xem chứng chỉ')}
+                >🎓</button>
+              )}
             </div>
           </div>
         </div>
@@ -177,7 +190,8 @@ const MyCoursesPage: React.FC = () => {
     };
   }, [student, t, i18n.language]);
 
-  const handleNavigate = useCallback((slug: string) => navigate(`/courses/${slug}`), [navigate]);
+  const handleNavigate = useCallback((slug: string) => navigate(`/learn/${slug}`), [navigate]);
+  const handleCertificate = useCallback((id: string) => navigate(`/certificate/${id}`), [navigate]);
 
   const counts = {
     all:         courses.length,
@@ -221,7 +235,7 @@ const MyCoursesPage: React.FC = () => {
           </div>
         ) : filtered.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {filtered.map(c => <EnrolledCourseCard key={c._id} course={c} onNavigate={handleNavigate} />)}
+            {filtered.map(c => <EnrolledCourseCard key={c._id} course={c} onNavigate={handleNavigate} onCertificate={handleCertificate} />)}
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -232,7 +246,7 @@ const MyCoursesPage: React.FC = () => {
                 ? t('myCourses.empty.no_completed', 'Bạn chưa hoàn thành khóa học nào. Hãy tiếp tục học tập!')
                 : t('myCourses.empty.start_now', 'Hãy bắt đầu hành trình học tập ngay hôm nay!')}
             </p>
-            <button onClick={() => navigate('/')} className="btn btn-primary px-8">
+            <button onClick={() => navigate('/courses')} className="btn btn-primary px-8">
               {t('myCourses.explore', 'Khám Phá Khóa Học')}
             </button>
           </div>

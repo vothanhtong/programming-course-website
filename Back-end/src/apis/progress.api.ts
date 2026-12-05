@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as progressController from '../controllers/progress.controller';
+import * as learningController from '../controllers/learning.controller';
 import { studentAuthentication } from '../middlewares/studentAuth.middleware';
 import { adminAuthentication } from '../middlewares/adminAuth.middleware';
 
@@ -16,6 +17,9 @@ router.get('/course/:courseId', progressController.getCourseProgress);
 
 // Update lesson progress
 router.put('/course/:courseId/lesson/:lessonId', progressController.updateLessonProgress);
+
+// Lịch sử đăng ký / thanh toán
+router.get('/my-enrollments', learningController.getMyEnrollments);
 
 // Learning stats
 router.get('/stats', progressController.getStudentLearningStats);

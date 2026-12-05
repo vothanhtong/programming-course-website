@@ -9,6 +9,7 @@ export interface Student {
   phone?: string;
   bio?: string;
   enrolledCourses?: any[];
+  wishlist?: string[];
 }
 
 export interface AuthResponse {

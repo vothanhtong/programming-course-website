@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Logo from '../Navbar/Logo';
@@ -50,19 +51,20 @@ const socials = [
 const Footer: React.FC = () => {
   const { t } = useTranslation();
 
-  const footerLinks = {
+  const footerLinks: Record<string, { label: string; to: string }[]> = {
     [t('footer.courses')]: [
-      t('footer.web_development'),
-      t('footer.mobile_development'),
-      t('footer.data_science'),
-      t('footer.devops'),
-      t('footer.ai_ml')
+      { label: t('footer.all_courses', 'Tất cả khóa học'), to: '/courses' },
+      { label: t('footer.web_development'), to: '/courses?search=web' },
+      { label: t('footer.mobile_development'), to: '/courses?search=mobile' },
+      { label: t('footer.data_science'), to: '/courses?search=data' },
+      { label: t('footer.ai_ml'), to: '/courses?search=AI' },
     ],
-    [t('footer.legal')]:  [
-      t('footer.support_center'),
-      t('footer.refund'),
-      t('footer.terms'),
-      t('footer.privacy')
+    [t('footer.legal')]: [
+      { label: t('footer.about', 'Về chúng tôi'), to: '/about' },
+      { label: t('footer.support_center'), to: '/faq' },
+      { label: t('footer.refund'), to: '/terms#refund' },
+      { label: t('footer.terms'), to: '/terms' },
+      { label: t('footer.privacy'), to: '/privacy' },
     ],
   };
 
@@ -114,10 +116,10 @@ const Footer: React.FC = () => {
             <h4 className="text-sm font-bold mb-5 text-slate-900 dark:text-slate-200">{title}</h4>
             <ul className="list-none flex flex-col gap-2.5">
               {links.map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-sm no-underline transition-colors duration-200 text-slate-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400">
-                    {link}
-                  </a>
+                <li key={link.to}>
+                  <Link to={link.to} className="text-sm no-underline transition-colors duration-200 text-slate-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

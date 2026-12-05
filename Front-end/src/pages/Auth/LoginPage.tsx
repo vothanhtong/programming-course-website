@@ -11,7 +11,9 @@ const LoginPage: React.FC = () => {
   const { login } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as any)?.from || '/';
+  // Ưu tiên ?redirect=... rồi tới state.from; chỉ chấp nhận đường dẫn nội bộ (chống open-redirect)
+  const rawFrom = new URLSearchParams(location.search).get('redirect') || (location.state as any)?.from || '/';
+  const from = typeof rawFrom === 'string' && rawFrom.startsWith('/') && !rawFrom.startsWith('//') ? rawFrom : '/';
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');

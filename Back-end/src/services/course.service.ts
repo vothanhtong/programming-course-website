@@ -5,7 +5,8 @@ import ReviewModel from '../models/course.models/review.model';
 import EnrollmentModel from '../models/course.models/enrollment.model';
 import ProgressModel from '../models/course.models/progress.model';
 import StudentModel from '../models/student.model';
-import { escapeRegex } from '../utils/validators';
+import CategoryModel from '../models/course.models/category.model';
+import { escapeRegex, isValidId } from '../utils/validators';
 import { invalidateAdminStatsCache } from '../utils/cache';
 
 const makeSlug = (title: string): string =>
@@ -22,23 +23,42 @@ export const courseService = {
     const perPage = Math.min(50, Math.max(1, parseInt(query.perPage as string) || 9));
     const filter: Record<string, unknown> = { isPublished: true };
 
-    if (query.category) filter.category = query.category;
-    if (query.level) filter.level = query.level;
+    if (query.category) {
+      if (isValidId(query.category)) {
+        filter.category = query.category;
+      } else {
+        const cat = await CategoryModel.findOne({ slug: String(query.category).toLowerCase() }).select('_id').lean();
+        filter.category = cat?._id ?? null; // slug không tồn tại → không có kết quả
+      }
+    }
+    if (['beginner', 'intermediate', 'advanced'].includes(query.level)) filter.level = query.level;
     if (query.featured === 'true') filter.isFeatured = true;
-    if (query.search?.trim()) {
-      const safe = escapeRegex(query.search);
+    if (query.price === 'free') filter.isFree = true;
+    if (query.price === 'paid') filter.isFree = false;
+    if (typeof query.search === 'string' && query.search.trim()) {
+      const safe = escapeRegex(query.search.trim().slice(0, 100));
       filter.$or = [
-        { title: { $regex: safe, $options: 'i' } },
+        { 'title.vi': { $regex: safe, $options: 'i' } },
+        { 'title.en': { $regex: safe, $options: 'i' } },
         { tags: { $in: [new RegExp(safe, 'i')] } },
       ];
     }
+
+    const SORTS: Record<string, Record<string, 1 | -1>> = {
+      newest:     { createdAt: -1 },
+      popular:    { enrollmentCount: -1, createdAt: -1 },
+      rating:     { rating: -1, ratingCount: -1 },
+      price_asc:  { price: 1 },
+      price_desc: { price: -1 },
+    };
+    const sort = SORTS[query.sort as string] || SORTS.newest;
 
     const [total, courses] = await Promise.all([
       CourseModel.countDocuments(filter),
       CourseModel.find(filter)
         .populate('category', 'name slug')
         .select('-requirements -outcomes -description')
-        .sort({ createdAt: -1 })
+        .sort(sort)
         .skip((page - 1) * perPage).limit(perPage).lean(),
     ]);
 

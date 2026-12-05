@@ -24,36 +24,51 @@ export const addCategorySchema = z.object({
   }),
 });
 
+// ── Shared ─────────────────────────────────────────────────
+// Chuỗi đa ngôn ngữ: chấp nhận "chuỗi" hoặc { vi, en }
+const localized = (min = 0, msg = 'Không được để trống') => z.union([
+  z.string().trim().min(min, msg),
+  z.object({ vi: z.string().trim().min(min, msg), en: z.string().optional() }),
+]);
+const optionalLocalized = z.union([
+  z.string(),
+  z.object({ vi: z.string().optional(), en: z.string().optional() }),
+]).optional();
+
 // ── Courses ────────────────────────────────────────────────
 export const courseSchema = z.object({
   body: z.object({
-    title: z.string().min(3, 'Tên khóa học ít nhất 3 ký tự'),
+    title: localized(3, 'Tên khóa học ít nhất 3 ký tự'),
     category: z.string().min(1, 'Danh mục không được để trống'),
     level: z.enum(['beginner', 'intermediate', 'advanced']),
     price: z.number().min(0).optional(),
     salePrice: z.number().min(0).optional().nullable(),
     isFree: z.boolean().optional(),
-    shortDescription: z.string().optional(),
-    description: z.string().optional(),
+    shortDescription: optionalLocalized,
+    description: optionalLocalized,
     thumbnail: z.string().optional(),
     previewVideo: z.string().optional(),
     isPublished: z.boolean().optional(),
     isFeatured: z.boolean().optional(),
-  }),
+  }).passthrough(),
 });
 
 // ── Lessons ────────────────────────────────────────────────
+const videoUrl = z.string().trim().max(500)
+  .refine(v => v === '' || /^https?:\/\//i.test(v) || v.startsWith('/uploads/'), 'Link video phải bắt đầu bằng http(s)://')
+  .optional();
+
 export const lessonSchema = z.object({
   body: z.object({
-    course: z.string().min(1, 'Khóa học không được để trống'),
-    title: z.string().min(2, 'Tiêu đề bài học ít nhất 2 ký tự'),
-    content: z.string().optional(),
-    videoUrl: z.string().optional(),
+    courseId: z.string().min(1, 'Khóa học không được để trống').optional(),
+    title: localized(2, 'Tiêu đề bài học ít nhất 2 ký tự'),
+    description: optionalLocalized,
+    videoUrl,
     duration: z.number().min(0).optional(),
-    order: z.number().min(0).optional(),
-    isFreePreview: z.boolean().optional(),
+    order: z.number().int().min(1, 'Thứ tự bắt đầu từ 1'),
+    isFree: z.boolean().optional(),
     isPublished: z.boolean().optional(),
-  }),
+  }).passthrough(),
 });
 
 // ── Students ───────────────────────────────────────────────

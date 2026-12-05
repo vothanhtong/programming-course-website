@@ -24,9 +24,11 @@ const Navbar: React.FC = () => {
   const [selectedCartCourse, setSelectedCartCourse] = useState<Course | null>(null);
 
   // BUG-12 FIX: useMemo tránh tạo lại array navLinks mỗi render
-  const navLinks = useMemo(() => [
-    { label: t('nav.courses'), id: 'courses' },
-    { label: t('nav.about'),   id: 'about' },
+  // `to`: chuyển trang; không có `to`: cuộn tới section trên trang chủ
+  const navLinks = useMemo<{ label: string; id: string; to?: string }[]>(() => [
+    { label: t('nav.courses'), id: 'courses', to: '/courses' },
+    { label: t('nav.about'),   id: 'about',   to: '/about' },
+    { label: t('nav.faq', 'FAQ'), id: 'faq',  to: '/faq' },
     { label: t('nav.contact'), id: 'contact' },
   ], [t]);
 
@@ -49,6 +51,8 @@ const Navbar: React.FC = () => {
 
   const scrollTo = useCallback((id: string) => {
     setMenuOpen(false);
+    const link = navLinks.find(l => l.id === id);
+    if (link?.to) { navigate(link.to); return; }
     // If not on homepage, navigate there first then scroll
     if (window.location.pathname !== '/') {
       navigate('/');
@@ -56,7 +60,7 @@ const Navbar: React.FC = () => {
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [navigate]);
+  }, [navigate, navLinks]);
 
   const handleLogout = useCallback(() => {
     logout();
@@ -153,6 +157,24 @@ const Navbar: React.FC = () => {
                     onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
                   >
                      📚 {t('nav.my_courses')}
+                  </button>
+                  <button
+                    onClick={() => { navigate('/wishlist'); setUserMenuOpen(false); }}
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-sm bg-transparent border-none cursor-pointer transition-all text-left"
+                    style={{ color: isDark ? '#94a3b8' : '#475569' }}
+                    onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(59,130,246,0.1)'; (e.currentTarget).style.color = isDark ? '#e2e8f0' : '#1e293b'; }}
+                    onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
+                  >
+                     ♡ {t('nav.wishlist', 'Yêu thích')}
+                  </button>
+                  <button
+                    onClick={() => { navigate('/my-orders'); setUserMenuOpen(false); }}
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-sm bg-transparent border-none cursor-pointer transition-all text-left"
+                    style={{ color: isDark ? '#94a3b8' : '#475569' }}
+                    onMouseEnter={e => { (e.currentTarget).style.background = 'rgba(59,130,246,0.1)'; (e.currentTarget).style.color = isDark ? '#e2e8f0' : '#1e293b'; }}
+                    onMouseLeave={e => { (e.currentTarget).style.background = 'transparent'; (e.currentTarget).style.color = isDark ? '#94a3b8' : '#475569'; }}
+                  >
+                     🧾 {t('nav.orders', 'Đơn hàng')}
                   </button>
                   <div style={{ borderTop: '1px solid rgba(59,130,246,0.15)' }} />
                   <button
@@ -390,6 +412,27 @@ const Navbar: React.FC = () => {
                 style={{ color: '#94a3b8' }}
               >
                 👤 {student.fullName}
+              </button>
+              <button
+                onClick={() => { navigate('/my-courses'); setMenuOpen(false); }}
+                className="bg-transparent border-none px-4 py-3 text-base font-medium text-left rounded-lg cursor-pointer"
+                style={{ color: '#94a3b8' }}
+              >
+                📚 {t('nav.my_courses')}
+              </button>
+              <button
+                onClick={() => { navigate('/wishlist'); setMenuOpen(false); }}
+                className="bg-transparent border-none px-4 py-3 text-base font-medium text-left rounded-lg cursor-pointer"
+                style={{ color: '#94a3b8' }}
+              >
+                ♡ {t('nav.wishlist', 'Yêu thích')}
+              </button>
+              <button
+                onClick={() => { navigate('/my-orders'); setMenuOpen(false); }}
+                className="bg-transparent border-none px-4 py-3 text-base font-medium text-left rounded-lg cursor-pointer"
+                style={{ color: '#94a3b8' }}
+              >
+                🧾 {t('nav.orders', 'Đơn hàng')}
               </button>
               <button
                 onClick={() => { handleLogout(); setMenuOpen(false); }}

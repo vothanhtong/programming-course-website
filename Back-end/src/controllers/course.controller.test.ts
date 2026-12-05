@@ -147,19 +147,27 @@ describe('postReview - validation', () => {
 
   it('400 khi rating > 5', async () => {
     mockAllModels();
-    const { postReview } = await import('./course.controller');
+    const { postReview } = await import('./learning.controller');
     const res = mockRes();
-    await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', studentName: 'Test', rating: 6 } }), res, mockNext(res));
+    await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', rating: 6 } }), res, mockNext(res));
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Rating phải từ 1 đến 5' });
   });
 
-  it('400 khi thiếu studentName', async () => {
+  it('400 khi courseId không hợp lệ', async () => {
     mockAllModels();
-    const { postReview } = await import('./course.controller');
+    const { postReview } = await import('./learning.controller');
+    const res = mockRes();
+    await postReview(mockReq({ body: { courseId: 'abc', rating: 4 } }), res, mockNext(res));
+    expect(res.status).toHaveBeenCalledWith(400);
+  });
+
+  it('401 khi chưa đăng nhập', async () => {
+    mockAllModels();
+    const { postReview } = await import('./learning.controller');
     const res = mockRes();
     await postReview(mockReq({ body: { courseId: '507f1f77bcf86cd799439011', rating: 4 } }), res, mockNext(res));
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).toHaveBeenCalledWith(401);
   });
 });
 

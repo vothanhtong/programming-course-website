@@ -9,6 +9,7 @@ export const API_ROUTES = {
     CHANGE_PASSWORD: '/apis/auth/change-password',
     FORGOT_PASSWORD: '/apis/auth/forgot-password',
     RESET_PASSWORD: '/apis/auth/reset-password',
+    WISHLIST: '/apis/auth/wishlist',
   },
   COURSES: {
     BASE: '/apis/courses',
@@ -26,6 +27,7 @@ export const API_ROUTES = {
   PROGRESS: {
     MY_COURSES: '/apis/progress/my-courses',
     STATS: '/apis/progress/stats',
+    MY_ENROLLMENTS: '/apis/progress/my-enrollments',
     COURSE_BASE: '/apis/progress/course', // + /:courseId
     ADMIN_COURSE: '/apis/progress/admin/course', // + /:courseId
   },
@@ -34,6 +36,10 @@ export const API_ROUTES = {
     COURSE: '/apis/quizzes/course', // + /:courseId
     HISTORY: '/apis/quizzes/history',
     SUBMIT: '/apis/quizzes', // + /:quizId/submit
+  },
+  CERTIFICATES: '/apis/certificates',
+  PAYMENT: {
+    CREATE_URL: '/apis/payment/create-url',
   },
   UPLOAD: {
     IMAGE: '/apis/upload/image',

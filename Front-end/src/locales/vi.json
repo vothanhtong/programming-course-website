@@ -10,7 +10,10 @@
     "profile": "Hồ sơ của tôi",
     "my_courses": "Khóa học của tôi",
     "home": "Trang chủ",
-    "toggle_language": "Đổi ngôn ngữ"
+    "toggle_language": "Đổi ngôn ngữ",
+    "faq": "FAQ",
+    "orders": "Đơn hàng",
+    "wishlist": "Yêu thích"
   },
   "logo": {
     "title": "Khóa Học Lập Trình",
@@ -62,7 +65,10 @@
     "duration": {
       "minutes": "phút",
       "hours": "giờ"
-    }
+    },
+    "empty": "Chưa có khóa học nào trong danh mục này",
+    "search_placeholder": "Tìm kiếm khóa học...",
+    "tag": "Khóa học"
   },
   "cart": {
     "title": "Giỏ hàng",
@@ -80,7 +86,14 @@
     "what_you_learn": "🎯 Bạn sẽ học được gì?",
     "description": "📖 Mô tả khóa học",
     "collapse": "▲ Thu gọn",
-    "show_more": "▼ Xem thêm {{count}} bài học"
+    "show_more": "▼ Xem thêm {{count}} bài học",
+    "certificate": "Chứng chỉ hoàn thành",
+    "free_preview": "Học thử miễn phí",
+    "go_learn": "Vào học ngay",
+    "instructor": "Giảng viên",
+    "lifetime": "Truy cập trọn đời",
+    "requirements": "📋 Yêu cầu",
+    "reviews": "Đánh giá"
   },
   "login": {
     "subtitle": "Chào mừng bạn trở lại!",
@@ -126,7 +139,12 @@
   "common": {
     "error_occurred": "Có lỗi xảy ra",
     "toggle_theme_light": "Chuyển sang giao diện sáng",
-    "toggle_theme_dark": "Chuyển sang giao diện tối"
+    "toggle_theme_dark": "Chuyển sang giao diện tối",
+    "error": "Có lỗi xảy ra",
+    "loading": "Đang tải...",
+    "next": "Sau",
+    "prev": "Trước",
+    "sending": "Đang gửi..."
   },
   "notFound": {
     "title": "Trang không tồn tại",
@@ -202,7 +220,12 @@
     "note_placeholder": "Câu hỏi hoặc yêu cầu đặc biệt...",
     "submit_loading": "Đang xử lý...",
     "submit": "Xác nhận đăng ký",
-    "email_auto_note": "Email tài khoản — không thể thay đổi để đảm bảo khóa học được cấp đúng"
+    "email_auto_note": "Email tài khoản — không thể thay đổi để đảm bảo khóa học được cấp đúng",
+    "error_email": "Vui lòng nhập email",
+    "error_email_invalid": "Email không hợp lệ",
+    "error_failed": "Đăng ký thất bại, vui lòng thử lại",
+    "error_name": "Vui lòng nhập họ tên",
+    "other_payment": "Khác"
   },
   "payment": {
     "success_title": "Thanh toán thành công!",
@@ -251,7 +274,8 @@
     "subscribe_desc": "Nhận thông tin mới nhất về các khóa học và ưu đãi.",
     "email_placeholder": "Email của bạn",
     "subscribe_btn": "Đăng ký",
-    "copyright": "Bản quyền thuộc về Khóa Lập Trình. Tất cả các quyền được bảo lưu."
+    "copyright": "Bản quyền thuộc về Khóa Lập Trình. Tất cả các quyền được bảo lưu.",
+    "all_courses": "Tất cả khóa học"
   },
   "categories": {
     "lap-trinh-web": "Lập trình Web",
@@ -262,5 +286,133 @@
     "co-so-du-lieu": "Cơ sở dữ liệu",
     "lap-trinh-tre-em": "Lập trình Trẻ em",
     "ngon-ngu-khac": "Ngôn ngữ khác"
+  },
+  "catalog": {
+    "all_levels": "Mọi cấp độ",
+    "all_prices": "Mọi mức giá",
+    "clear_filters": "Xóa bộ lọc",
+    "empty_desc": "Thử từ khóa khác hoặc bỏ bớt bộ lọc.",
+    "empty_title": "Không tìm thấy khóa học phù hợp",
+    "error": "Không thể tải danh sách khóa học. Vui lòng thử lại.",
+    "free": "Miễn phí",
+    "level": "Cấp độ",
+    "paid": "Có phí",
+    "price": "Học phí",
+    "result_count": "{{count}} khóa học",
+    "search": "Tìm kiếm",
+    "search_placeholder": "Tìm theo tên khóa học, công nghệ...",
+    "sort": "Sắp xếp",
+    "sort_newest": "Mới nhất",
+    "sort_popular": "Phổ biến nhất",
+    "sort_price_asc": "Giá tăng dần",
+    "sort_price_desc": "Giá giảm dần",
+    "sort_rating": "Đánh giá cao",
+    "subtitle": "Tìm khóa học phù hợp với mục tiêu của bạn",
+    "title": "Tất cả khóa học"
+  },
+  "certificate": {
+    "code": "Mã chứng chỉ",
+    "completed_course": "đã hoàn thành xuất sắc khóa học",
+    "copied": "Đã sao chép liên kết",
+    "date": "Ngày hoàn thành",
+    "heading": "Chứng nhận hoàn thành",
+    "instructor": "Giảng viên",
+    "invalid": "Chứng chỉ không hợp lệ",
+    "not_found": "Không tìm thấy chứng chỉ",
+    "presented_to": "Trân trọng chứng nhận",
+    "print": "In / Lưu PDF",
+    "share": "Sao chép liên kết",
+    "title": "Chứng chỉ hoàn thành",
+    "verify_at": "Xác thực tại"
+  },
+  "error": {
+    "forbidden": {
+      "desc": "Bạn không có quyền xem nội dung của trang này.",
+      "subDesc": "Vui lòng liên hệ quản trị viên nếu bạn nghĩ đây là một sự nhầm lẫn.",
+      "title": "Không có quyền truy cập"
+    },
+    "server": {
+      "desc": "Đã có lỗi xảy ra từ phía hệ thống của chúng tôi.",
+      "retry": "Tải lại trang",
+      "subDesc": "Vui lòng thử lại sau ít phút.",
+      "title": "Lỗi máy chủ"
+    },
+    "unauthorized": {
+      "desc": "Vui lòng đăng nhập để truy cập trang này.",
+      "login": "Đăng nhập ngay",
+      "subDesc": "Nếu bạn chưa có tài khoản, vui lòng đăng ký.",
+      "title": "Yêu cầu đăng nhập"
+    }
+  },
+  "learn": {
+    "back": "Quay lại",
+    "certificate": "Chứng chỉ",
+    "completed": "Đã hoàn thành",
+    "course_completed": "🎉 Chúc mừng! Bạn đã hoàn thành khóa học.",
+    "curriculum": "Nội dung khóa học",
+    "done_desc": "Nhận chứng chỉ và chia sẻ thành tích của bạn.",
+    "done_title": "Bạn đã hoàn thành khóa học!",
+    "free_preview": "Học thử",
+    "lesson_n": "Bài {{n}}/{{total}}",
+    "lessons": "Bài học",
+    "locked_desc": "Đăng ký khóa học để mở khóa toàn bộ nội dung.",
+    "locked_login": "Đăng nhập hoặc đăng ký khóa học để tiếp tục.",
+    "locked_title": "Bài học này dành cho học viên đã đăng ký",
+    "mark_complete": "Đánh dấu hoàn thành",
+    "marked": "Đã đánh dấu hoàn thành",
+    "next": "Bài tiếp",
+    "no_description": "Bài học chưa có mô tả.",
+    "no_lessons": "Khóa học chưa có bài học nào.",
+    "no_resources": "Bài học không có tài liệu đính kèm.",
+    "prev": "Bài trước",
+    "preview_mode": "Bạn đang xem thử. Đăng ký để mở khóa toàn bộ bài học.",
+    "progress": "Tiến độ",
+    "tab_overview": "Nội dung bài",
+    "tab_resources": "Tài liệu",
+    "tab_review": "Đánh giá khóa học",
+    "view_certificate": "Xem chứng chỉ"
+  },
+  "myCourses": {
+    "continue": "Tiếp tục học",
+    "review_course": "Ôn tập",
+    "start": "Bắt đầu học"
+  },
+  "orders": {
+    "course_removed": "Khóa học đã bị gỡ",
+    "empty": "Bạn chưa có đơn đăng ký nào",
+    "error": "Không thể tải lịch sử đơn hàng",
+    "pay_now": "Thanh toán",
+    "start_learning": "Vào học",
+    "status": {
+      "failed": "Thất bại",
+      "paid": "Đã thanh toán",
+      "pending": "Chờ thanh toán",
+      "refunded": "Đã hoàn tiền"
+    },
+    "subtitle": "Theo dõi các khóa học bạn đã đăng ký và trạng thái thanh toán",
+    "title": "Lịch sử đơn hàng"
+  },
+  "reviews": {
+    "empty": "Chưa có đánh giá nào cho khóa học này.",
+    "enroll_to_review": "Đăng ký khóa học để có thể viết đánh giá.",
+    "login_to_review": "Đăng nhập và đăng ký khóa học để viết đánh giá.",
+    "pending": "Đánh giá của bạn đang chờ duyệt",
+    "placeholder": "Chia sẻ cảm nhận của bạn về khóa học...",
+    "rating": "Số sao",
+    "submit": "Gửi đánh giá",
+    "update_title": "Cập nhật đánh giá của bạn",
+    "write_title": "Viết đánh giá"
+  },
+  "wishlist": {
+    "add": "Yêu thích",
+    "added": "Đã thêm vào yêu thích",
+    "empty_desc": "Nhấn ♡ trên khóa học để lưu lại và xem sau.",
+    "empty_title": "Chưa có khóa học yêu thích",
+    "error": "Không thể tải danh sách yêu thích.",
+    "login_required": "Vui lòng đăng nhập để lưu khóa học yêu thích",
+    "remove": "Bỏ yêu thích",
+    "removed": "Đã bỏ khỏi yêu thích",
+    "subtitle": "Những khóa học bạn đã lưu để học sau",
+    "title": "Khóa học yêu thích"
   }
 }

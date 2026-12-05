@@ -14,6 +14,7 @@ export interface IStudent extends Document {
   resetToken?: string;
   resetTokenExpiry?: Date;
   enrolledCourses: mongoose.Types.ObjectId[];
+  wishlist: mongoose.Types.ObjectId[];
   createdAt: Date;
   updatedAt: Date;
   comparePassword(plain: string): Promise<boolean>;
@@ -33,6 +34,7 @@ const studentSchema = new Schema<IStudent>(
     resetToken:        { type: String, default: null },
     resetTokenExpiry:  { type: Date,   default: null },
     enrolledCourses:   [{ type: Schema.Types.ObjectId, ref: 'course' }],
+    wishlist:          [{ type: Schema.Types.ObjectId, ref: 'course' }],
   },
   { timestamps: true }
 );

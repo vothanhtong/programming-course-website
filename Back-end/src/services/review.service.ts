@@ -3,16 +3,6 @@ import CourseModel from '../models/course.models/course.model';
 import { invalidateAdminStatsCache } from '../utils/cache';
 
 export const reviewService = {
-  async postReview(data: any) {
-    const review = await ReviewModel.create({
-      courseId: data.courseId,
-      studentName: data.studentName,
-      rating: data.ratingNum,
-      comment: data.commentText
-    });
-    return review;
-  },
-
   async adminGetReviews(query: any) {
     const page = Math.max(1, parseInt(query.page as string) || 1);
     const perPage = Math.min(50, Math.max(1, parseInt(query.perPage as string) || 20));

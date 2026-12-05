@@ -9,6 +9,8 @@ interface CourseListParams {
   level?: string;
   search?: string;
   featured?: boolean;
+  price?: 'free' | 'paid';
+  sort?: 'newest' | 'popular' | 'rating' | 'price_asc' | 'price_desc';
 }
 
 const courseApi = {
@@ -27,8 +29,6 @@ const courseApi = {
   enroll: (data: EnrollFormData): Promise<{ message: string; enrollmentId: string }> =>
     axiosClient.post(API_ROUTES.COURSES.ENROLL, data),
 
-  postReview: (data: { courseId: string; studentName: string; rating: number; comment?: string }) =>
-    axiosClient.post(API_ROUTES.COURSES.REVIEW, data),
 };
 
 export default courseApi;

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as authController from '../controllers/auth.controller';
+import * as learningController from '../controllers/learning.controller';
 import { studentAuthentication } from '../middlewares/studentAuth.middleware';
 import rateLimit from 'express-rate-limit';
 import { validate } from '../middlewares/validate';
@@ -33,5 +34,7 @@ router.post('/reset-password',  resetPasswordLimiter,  validate(resetPasswordSch
 router.get ('/me',              studentAuthentication, authController.getMe);
 router.put ('/profile',         studentAuthentication, authController.updateProfile);
 router.put ('/change-password', studentAuthentication, authController.changePassword);
+router.get ('/wishlist',           studentAuthentication, learningController.getWishlist);
+router.post('/wishlist/:courseId', studentAuthentication, learningController.toggleWishlist);
 
 export default router;

@@ -23,6 +23,7 @@ const Students     = lazy(() => import('./pages/Students'));
 const AdminProfile = lazy(() => import('./pages/AdminProfile'));
 const Messages     = lazy(() => import('./pages/Messages'));
 const Quizzes      = lazy(() => import('./pages/Quizzes'));
+const Lessons      = lazy(() => import('./pages/Lessons'));
 
 // Minimal spinner shown while a lazy chunk loads
 const PageLoader = () => (
@@ -60,6 +61,7 @@ const AppRoutes = () => {
         >
           <Route index                element={<Dashboard />} />
           <Route path="courses"       element={<Courses />} />
+          <Route path="lessons"       element={<Lessons />} />
           <Route path="students"      element={<Students />} />
           <Route path="enrollments"   element={<Enrollments />} />
           <Route path="reviews"       element={<Reviews />} />

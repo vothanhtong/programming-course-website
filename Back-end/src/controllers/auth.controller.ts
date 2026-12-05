@@ -1,3 +1,4 @@
+import { localize } from '../helpers/localize';
 import { Request, Response, NextFunction } from 'express';
 import logger from '../config/logger';
 import { getStudentId } from '../types';
@@ -127,7 +128,7 @@ export const refresh = async (req: Request, res: Response, next: NextFunction): 
 export const getMe = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const student = await authService.getMe(getStudentId(req));
-    res.json({ student });
+    res.json({ student: localize(student, req.lang || 'vi') });
   } catch (err) {
     next(err);
   }

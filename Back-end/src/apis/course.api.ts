@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as courseController from '../controllers/course.controller';
+import * as learningController from '../controllers/learning.controller';
 import { studentAuthentication } from '../middlewares/studentAuth.middleware';
 
 const router = Router();
@@ -17,7 +18,8 @@ const optionalAuth = (req: any, res: any, next: any) => {
 router.get('/',         courseController.getCourseList);
 router.get('/featured', courseController.getFeaturedCourses);
 router.post('/enroll',  optionalAuth, courseController.postEnroll);
-router.post('/review',  courseController.postReview);
+router.post('/review',  studentAuthentication, learningController.postReview);
+router.get('/:slug/learn', optionalAuth, learningController.getLearningContent);
 router.get('/:slug',    courseController.getCourseDetail); // đặt cuối
 
 export default router;

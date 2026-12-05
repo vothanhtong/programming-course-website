@@ -21,7 +21,7 @@ const COURSE_ALLOWED_FIELDS = [
 
 const LESSON_ALLOWED_FIELDS = [
   'courseId', 'title', 'description', 'videoUrl', 'duration',
-  'order', 'isFree', 'isPublished',
+  'order', 'isFree', 'isPublished', 'resources',
 ] as const;
 
 const pickFields = <T extends Record<string, unknown>>(
@@ -90,26 +90,6 @@ export const postEnroll = async (req: Request, res: Response, next: NextFunction
     const enrollment = await enrollmentService.postEnroll(req.body, studentId);
     
     res.status(201).json({ message: 'Đăng ký thành công! Chúng tôi sẽ liên hệ với bạn sớm.', enrollmentId: enrollment?._id });
-  } catch (err) { next(err); }
-};
-
-export const postReview = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  try {
-    const { courseId, studentName, rating, comment } = req.body;
-    if (!courseId || !studentName?.trim() || !rating) {
-      res.status(400).json({ message: 'Thiếu thông tin bắt buộc' }); return;
-    }
-    if (!isValidId(courseId)) { res.status(400).json({ message: 'courseId không hợp lệ' }); return; }
-    const name = sanitizeStr(studentName, 100);
-    if (name.length < 2) { res.status(400).json({ message: 'Tên phải ít nhất 2 ký tự' }); return; }
-    const ratingNum = parseInt(rating);
-    if (isNaN(ratingNum) || ratingNum < 1 || ratingNum > 5) {
-      res.status(400).json({ message: 'Rating phải từ 1 đến 5' }); return;
-    }
-    const commentText = sanitizeStr(comment || '', 1000);
-    
-    await reviewService.postReview({ courseId, studentName: name, ratingNum, commentText });
-    res.status(201).json({ message: 'Cảm ơn bạn đã đánh giá! Đánh giá sẽ hiển thị sau khi duyệt.' });
   } catch (err) { next(err); }
 };
 

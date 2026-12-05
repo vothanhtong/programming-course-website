@@ -359,6 +359,9 @@ const buildCourses = (catMap) => [
   },
 ];
 
+// Video mẫu (CC0 – MDN). Admin thay bằng link YouTube/Vimeo/MP4 thật trong trang quản trị.
+const SAMPLE_VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+
 const buildLessons = (courseId, titleVi, titleEn) => [
   {
     courseId,
@@ -367,6 +370,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 10,
     isFree: true,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Tổng quan nội dung và lộ trình học', en: 'Overview of content and learning path' }
   },
   {
@@ -376,6 +380,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 15,
     isFree: true,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Hướng dẫn cài đặt các công cụ cần thiết', en: 'Instructions for installing necessary tools' }
   },
   {
@@ -385,6 +390,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 25,
     isFree: false,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Học các khái niệm cơ bản đầu tiên', en: 'Learn the very first basic concepts' }
   },
   {
@@ -394,6 +400,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 30,
     isFree: false,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Thực hành các kiến thức đã học', en: 'Practice what you have learned' }
   },
   {
@@ -403,6 +410,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 35,
     isFree: false,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Các chủ đề và kỹ thuật nâng cao', en: 'Advanced topics and techniques' }
   },
   {
@@ -412,6 +420,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 45,
     isFree: false,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Xây dựng dự án thực tế hoàn chỉnh', en: 'Build a complete real-world project' }
   },
   {
@@ -421,6 +430,7 @@ const buildLessons = (courseId, titleVi, titleEn) => [
     duration: 20,
     isFree: false,
     isPublished: true,
+    videoUrl: SAMPLE_VIDEO,
     description: { vi: 'Tổng kết khóa học và giải đáp thắc mắc', en: 'Course summary and answering questions' }
   },
 ];

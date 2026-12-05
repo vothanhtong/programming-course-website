@@ -8,6 +8,7 @@ import messageApi from '../apis/message.api';
 import progressApi from '../apis/progress.api';
 import quizApi from '../apis/quiz.api';
 import paymentApi from '../apis/payment.api';
+import { getCertificate } from '../controllers/learning.controller';
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use('/messages', messageApi);
 router.use('/progress', progressApi);
 router.use('/quizzes', quizApi);
 router.use('/payment', paymentApi);
+router.get('/certificates/:code', getCertificate);
 
 export default router;

@@ -5,13 +5,14 @@ import StudentModel from '../models/student.model';
 import EnrollmentModel from '../models/course.models/enrollment.model';
 import mongoose from 'mongoose';
 import logger from '../config/logger';
+import { ensureProgress, isStudentEnrolled } from './learning.service';
 
 export const progressService = {
   async getMyEnrolledCourses(studentId: string) {
     const student = await StudentModel.findById(studentId)
       .populate({
         path: 'enrolledCourses',
-        select: 'title slug thumbnail rating ratingCount price salePrice level isFree',
+        select: 'title slug thumbnail rating ratingCount price salePrice level isFree totalLessons',
       })
       .lean();
 
@@ -33,7 +34,8 @@ export const progressService = {
         progressPercentage: progress?.progressPercentage || 0,
         isCompleted: progress?.isCompleted || false,
         completedLessons: progress?.completedLessons || 0,
-        totalLessons: progress?.totalLessons || 0,
+        totalLessons: progress?.totalLessons || course.totalLessons || 0,
+        progressId: progress?._id ?? null,
       };
     });
 
@@ -58,62 +60,20 @@ export const progressService = {
   },
 
   async updateLessonProgress(studentId: string, courseId: string, lessonId: string, data: any) {
-    const student = await StudentModel.findById(studentId).select('enrolledCourses email').lean();
-    if (!student) {
-      const err: any = new Error('Học viên không tồn tại');
-      err.status = 404;
+    if (!(await isStudentEnrolled(studentId, courseId))) {
+      const err: any = new Error('Bạn chưa đăng ký khóa học này');
+      err.status = 403;
       throw err;
     }
 
-    const isEnrolled = (student.enrolledCourses as any[]).some(
-      (id: any) => id.toString() === courseId
-    );
-
-    if (!isEnrolled) {
-      const paidEnrollment = await EnrollmentModel.findOne({
-        courseId,
-        studentEmail: student.email,
-        paymentStatus: 'paid',
-      }).lean();
-
-      if (!paidEnrollment) {
-        const err: any = new Error('Bạn chưa đăng ký khóa học này');
-        err.status = 403;
-        throw err;
-      }
-    }
-
-    const lesson = await LessonModel.findById(lessonId).select('duration').lean();
+    const lesson = await LessonModel.findOne({ _id: lessonId, courseId }).select('_id').lean();
     if (!lesson) {
       const err: any = new Error('Bài học không tồn tại');
       err.status = 404;
       throw err;
     }
 
-    let progress = await ProgressModel.findOne({ studentId, courseId });
-    if (!progress) {
-      const course = await CourseModel.findById(courseId).select('title').lean();
-      if (!course) {
-        const err: any = new Error('Khóa học không tồn tại');
-        err.status = 404;
-        throw err;
-      }
-
-      const lessons = await LessonModel.find({ courseId }).select('_id duration').lean();
-      progress = await ProgressModel.create({
-        studentId,
-        courseId,
-        totalLessons: lessons.length,
-        completedLessons: 0,
-        progressPercentage: 0,
-        lessonsProgress: lessons.map((l: any) => ({
-          lessonId: l._id,
-          completed: false,
-          watchedSeconds: 0,
-          totalSeconds: l.duration || 0,
-        })),
-      });
-    }
+    const progress = await ensureProgress(studentId, courseId);
 
     const lessonProgressIndex = (progress.lessonsProgress as any[]).findIndex(
       (lp: any) => lp.lessonId.toString() === lessonId
